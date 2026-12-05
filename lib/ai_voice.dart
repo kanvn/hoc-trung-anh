@@ -119,7 +119,13 @@ class AiVoice {
     if (r.statusCode != 200) throw GeminiError('Giọng Gemini lỗi ${r.statusCode}: ${_err(r)}');
     final j = jsonDecode(utf8.decode(r.bodyBytes));
     final parts = (j['candidates']?[0]?['content']?['parts'] as List?) ?? [];
-    final data = parts.map((p) => p is Map ? p['inlineData']?['data'] : null).firstWhere((d) => d != null, orElse: () => null);
+    dynamic data;
+    for (final p in parts) {
+      if (p is Map && p['inlineData'] is Map) {
+        data = (p['inlineData'] as Map)['data'];
+        break;
+      }
+    }
     if (data == null) throw GeminiError('Giọng Gemini không trả âm thanh.');
     return _wav(base64Decode('$data'), 24000);
   }
