@@ -77,8 +77,13 @@ class Speaker {
   }
 
   /// Danh sách giọng của máy cho 1 vùng (zh-CN / zh-TW / en-US).
-  static Future<List<Map<String, String>>> voicesFor(String locale) async =>
-      (await allVoices()).where((v) => _matches(v, locale)).toList();
+  static Future<List<Map<String, String>>> voicesFor(String locale) async {
+    final seen = <String>{};
+    return [
+      for (final v in await allVoices())
+        if (_matches(v, locale) && seen.add('${v['name']}|${v['locale']}')) v
+    ];
+  }
 
   /// Đoán giới tính giọng: dùng trường gender nếu máy có, nếu không thì theo tên giọng quen thuộc.
   static String? guessGender(Map<String, String> v) {
