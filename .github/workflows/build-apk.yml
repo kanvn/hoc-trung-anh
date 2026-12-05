@@ -20,7 +20,7 @@ jobs:
       - name: Tạo khung Android
         run: flutter create --org com.kan --project-name hoc_trung_anh --platforms android .
       - run: flutter pub get
-      - run: flutter build apk --release
+      - run: flutter build apk --release --target-platform android-arm,android-arm64
       - uses: actions/upload-artifact@v4
         with:
           name: HocTrungAnh-apk

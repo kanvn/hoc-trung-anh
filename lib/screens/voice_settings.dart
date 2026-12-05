@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../ai_voice.dart';
+import 'local_voice_panel.dart';
 import '../data.dart';
 import '../widgets.dart';
 
@@ -172,7 +173,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ai = s.voiceSource != 'device';
+    final ai = s.voiceSource == 'gemini' || s.voiceSource == 'openai';
+    final local = s.voiceSource == 'local';
     final voices = s.voiceSource == 'gemini' ? geminiVoices : openaiVoices;
     final curVoice = s.aiVoice[s.voiceSource];
     return Scaffold(
@@ -188,23 +190,28 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             label: const Text('Nghe thử giọng hiện tại'),
           ),
           const SizedBox(height: 14),
-          _section('1. Nguồn giọng', sub: 'Giọng AI nghe như người thật, không rè, làm được giọng Đài Loan, người già, trẻ em… (tốn chút lượt API, câu đã nghe được lưu lại).', [
+          _section('1. Nguồn giọng', sub: 'AI offline: giọng AI chạy trong máy, tải 1 lần, không cần mạng (khuyên dùng). Gemini/ChatGPT: giọng online, cần key, Gemini miễn phí chỉ ~10 câu/ngày.', [
             SegmentedButton<String>(
               segments: const [
-                ButtonSegment(value: 'device', label: Text('Máy (offline)')),
-                ButtonSegment(value: 'gemini', label: Text('AI Gemini')),
-                ButtonSegment(value: 'openai', label: Text('AI ChatGPT')),
+                ButtonSegment(value: 'device', label: Text('Máy')),
+                ButtonSegment(value: 'local', label: Text('AI offline')),
+                ButtonSegment(value: 'gemini', label: Text('Gemini')),
+                ButtonSegment(value: 'openai', label: Text('ChatGPT')),
               ],
               selected: {s.voiceSource},
               showSelectedIcon: false,
               onSelectionChanged: (v) {
                 s.voiceSource = v.first;
                 _save();
-                if ((s.keys[v.first == 'device' ? 'x' : v.first] ?? '').isEmpty && v.first != 'device') {
+                if ((v.first == 'gemini' || v.first == 'openai') && (s.keys[v.first] ?? '').isEmpty) {
                   toast(context, 'Cần API key ${v.first == 'gemini' ? 'Google Gemini' : 'OpenAI'} — nhập ở Cài đặt → Mô hình AI.');
                 }
               },
             ),
+            if (local) ...[
+              const SizedBox(height: 12),
+              LocalVoicePanel(onChanged: () => setState(() {})),
+            ],
             if (ai) ...[
               const SizedBox(height: 12),
               const Text('Chọn giọng AI', style: TextStyle(fontSize: 13, color: C.muted)),
@@ -330,7 +337,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               },
             ),
           ]),
-          if (!ai)
+          if (!ai && !local)
             _section('${ai ? 7 : 6}. Giọng & bộ đọc của máy', sub: 'Giọng bị rè thường do bộ đọc. Chọn "Google" (Dịch vụ lời nói của Google) và giọng chất lượng cao.', [
               if (_engines.length > 1)
                 DropdownButtonFormField<String>(

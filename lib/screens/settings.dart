@@ -7,6 +7,7 @@ import '../gemini.dart';
 import '../widgets.dart';
 import 'notebook.dart';
 import 'voice_settings.dart';
+import 'local_voice_panel.dart';
 import '../ai_voice.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -507,17 +508,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const Text('Nguồn giọng', style: TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),
               SegmentedButton<String>(
-                segments: const [
-                  ButtonSegment(value: 'device', label: Text('Máy')),
-                  ButtonSegment(value: 'gemini', label: Text('AI Gemini')),
-                  ButtonSegment(value: 'openai', label: Text('AI ChatGPT')),
+                segments: [
+                  const ButtonSegment(value: 'device', label: Text('Máy')),
+                  const ButtonSegment(value: 'local', label: Text('AI offline')),
+                  if (s.voiceSource == 'gemini' || s.voiceSource == 'openai')
+                    ButtonSegment(value: s.voiceSource, label: Text(s.voiceSource == 'gemini' ? 'Gemini' : 'ChatGPT')),
                 ],
                 selected: {s.voiceSource},
                 showSelectedIcon: false,
                 onSelectionChanged: (v) {
                   setState(() => s.voiceSource = v.first);
                   s.saveSettings();
-                  if (v.first != 'device' && (s.keys[v.first] ?? '').isEmpty) {
+                  if ((v.first == 'gemini' || v.first == 'openai') && (s.keys[v.first] ?? '').isEmpty) {
                     toast(context, 'Cần API key ${v.first == 'gemini' ? 'Google Gemini' : 'OpenAI'} ở mục Mô hình AI phía trên.');
                   }
                 },
@@ -671,6 +673,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         '${Speaker.lastDeviceVoice.isNotEmpty ? 'Vừa đọc bằng: ${Speaker.lastDeviceVoice}. ' : ''}'
                         'Máy có ${_devVoices.length} giọng cho vùng này. Vẫn rè? Chọn giọng khác ở trên, hoặc cài "Dịch vụ lời nói của Google" và tải gói giọng tiếng Trung chất lượng cao.',
                   style: const TextStyle(fontSize: 12, color: C.muted)),
+              ] else if (s.voiceSource == 'local') ...[
+                const SizedBox(height: 10),
+                LocalVoicePanel(onChanged: () => setState(() {})),
               ] else ...[
                 const SizedBox(height: 10),
                 Row(children: [

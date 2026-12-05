@@ -274,7 +274,8 @@ class Store extends ChangeNotifier {
   bool useAiCache = true; // có giọng AI đã tải trước thì dùng (offline)
   String aiCacheSource = 'gemini';
   bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
-  String voiceSource = 'device'; // device | gemini | openai (giọng AI tự nhiên)
+  String voiceSource = 'device'; // device | local (AI offline) | gemini | openai
+  int localVoice = 3; // giọng AI offline đang chọn (3–57 nữ, 58–102 nam)
   Map<String, String> aiVoice = {'gemini': 'Kore', 'openai': 'nova'};
   Map<String, String> aiTtsModel = {'gemini': 'gemini-3.1-flash-tts-preview', 'openai': 'gpt-4o-mini-tts'};
   String voiceStyle = 'natural'; // kiểu nói cho giọng AI
@@ -348,6 +349,7 @@ class Store extends ChangeNotifier {
     useAiCache = _p.getBool('useAiCache') ?? true;
     aiCacheSource = _p.getString('aiCacheSource') ?? 'gemini';
     voiceSource = _p.getString('voiceSource') ?? 'device';
+    localVoice = _p.getInt('localVoice') ?? 3;
     aiVoice = {...aiVoice, ...Map<String, String>.from(jsonDecode(_p.getString('aiVoice') ?? '{}'))};
     aiTtsModel = {...aiTtsModel, ...Map<String, String>.from(jsonDecode(_p.getString('aiTtsModel') ?? '{}'))};
     if ((aiTtsModel['gemini'] ?? '').contains('2.5-flash-preview-tts')) aiTtsModel['gemini'] = 'gemini-3.1-flash-tts-preview';
@@ -440,6 +442,7 @@ class Store extends ChangeNotifier {
     await _p.setBool('useAiCache', useAiCache);
     await _p.setString('aiCacheSource', aiCacheSource);
     await _p.setString('voiceSource', voiceSource);
+    await _p.setInt('localVoice', localVoice);
     await _p.setString('aiVoice', jsonEncode(aiVoice));
     await _p.setString('aiTtsModel', jsonEncode(aiTtsModel));
     await _p.setString('voiceStyle', voiceStyle);

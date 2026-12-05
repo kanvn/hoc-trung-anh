@@ -85,7 +85,7 @@ class AiVoice {
   /// File giọng AI đã tải sẵn (nếu có) — không gọi mạng.
   static Future<File?> cached(String text, {required String lang, required VoiceProfile v, bool slow = false}) async {
     final s = Store.i;
-    final src = s.voiceSource != 'device' ? s.voiceSource : s.aiCacheSource;
+    final src = (s.voiceSource == 'gemini' || s.voiceSource == 'openai') ? s.voiceSource : s.aiCacheSource;
     for (final sl in [slow, false]) {
       final f = await _file(src, text, lang, v, sl);
       if (await f.exists() && await f.length() > 100) return f;

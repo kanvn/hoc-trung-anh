@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
+import 'local_tts.dart';
 import 'widgets.dart';
 import 'screens/home.dart';
 import 'screens/flashcard.dart';
@@ -11,6 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.i.load();
   Store.i.ensureHsk();
+  if (Store.i.voiceSource == 'local') LocalTts.warmUp();
   Store.i.openReviewIfDue();
   runApp(const App());
 }

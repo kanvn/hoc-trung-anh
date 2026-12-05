@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'ai_voice.dart';
+import 'local_tts.dart';
 import 'data.dart';
 import 'text_util.dart';
 
@@ -197,7 +198,30 @@ class Speaker {
       {required String lang, required double rate, double? pitch, required VoiceProfile v, required bool slow, required bool wait}) async {
     final s = Store.i;
     final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
-    if (s.voiceSource != 'device') {
+    // Giọng AI offline (chạy trong máy, không cần mạng / key)
+    if (s.voiceSource == 'local' && lang == 'zh') {
+      try {
+        if (!await LocalTts.isReady()) throw Exception('Chưa tải giọng AI offline — vào Cài đặt → Giọng đọc để tải (1 lần).');
+        // giọng mặc định: giọng đã chọn; nhân vật (nhóm chat): mỗi người 1 giọng theo giới tính
+        final sid = identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code);
+        final raw = await LocalTts.synth(slow && s.slowSplit ? _split(text) : text, sid: sid, speed: slow ? 0.7 : speed);
+        final f = await AiVoice.boosted(raw, s.voiceVolume);
+        await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
+        await _player.setPlaybackRate(1.0);
+        await _player.play(DeviceFileSource(f.path));
+        if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+        return;
+      } catch (e) {
+        if (_shownError != '$e') {
+          _shownError = '$e';
+          messengerKey.currentState?.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text('$e\nĐang đọc tạm bằng giọng máy.'),
+          ));
+        }
+      }
+    }
+    if (s.voiceSource == 'gemini' || s.voiceSource == 'openai') {
       try {
         final raw = await AiVoice.synth(text, lang: lang, v: v, slow: slow);
         final f = await AiVoice.boosted(raw, s.voiceVolume);
