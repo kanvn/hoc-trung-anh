@@ -4,6 +4,7 @@ import '../data.dart';
 import '../gemini.dart';
 import '../stt.dart';
 import '../widgets.dart';
+import '../text_util.dart';
 
 class Msg {
   final bool me;
@@ -80,9 +81,69 @@ Luôn trả về JSON:
           }
       ];
 
+  // ----- Hội thoại offline theo kịch bản (không cần AI) -----
+  List<Map<String, String>> _script = [];
+  int _si = 0; // vị trí dòng kế tiếp trong kịch bản
+
+  /// Máy nói dòng _si, dòng _si+1 là câu gợi ý cho anh nói.
+  void _botScriptTurn({Map<String, dynamic>? fix}) {
+    if (_si >= _script.length) {
+      _msgs.add(Msg(false, _lang == 'zh' ? '今天就练到这里，辛苦了！' : 'Great job today!',
+          vi: 'Hết kịch bản — bấm ⟳ để luyện bài khác.', fix: fix));
+      return;
+    }
+    final line = _script[_si];
+    final next = _si + 1 < _script.length ? _script[_si + 1] : null;
+    _msgs.add(Msg(false, line['text']!,
+        reading: line['reading'] ?? '', vi: line['vi'] ?? '', fix: fix,
+        question: next == null ? '' : 'Gợi ý: ${next['text']}', qReading: next?['reading'] ?? '', qVi: next?['vi'] ?? ''));
+    _si += 1;
+  }
+
+  Future<void> _offlineSend(String text, bool preset) async {
+    setState(() {
+      if (preset) {
+        _script = Store.i.offlineDialogue(_topic);
+        _si = 0;
+        _msgs.clear();
+      } else {
+        _msgs.add(Msg(true, text));
+      }
+    });
+    if (_script.length < 2) {
+      setState(() => _msgs.add(Msg(false, 'Chưa có hội thoại mẫu offline.',
+          vi: 'Hãy tạo bài học hằng ngày hoặc Kho 500 câu (Chủ đề) để có kịch bản luyện không cần AI.')));
+      return;
+    }
+    Map<String, dynamic>? fix;
+    if (!preset && _si < _script.length) {
+      // anh nói dòng _si → chấm so với câu mẫu, rồi máy nói dòng tiếp
+      final expect = _script[_si];
+      final r = offlineSpeakScore(expect['text']!, text, _lang);
+      final sc = (r['score'] as num).round();
+      if (sc < 85) {
+        fix = {'score': (sc / 10).round(), 'better': expect['text'], 'explain': 'Câu mẫu theo kịch bản. ${r['tips']}'};
+        if (sc < 60) await Store.i.addMistake('$text → ${expect['text']}');
+      }
+      _si += 1;
+    }
+    setState(() => _botScriptTurn(fix: fix));
+    await Store.i.markStudied();
+    _toEnd();
+  }
+
   Future<void> _send([String? preset]) async {
     final text = (preset ?? _input.text).trim();
     if (text.isEmpty || _busy) return;
+    if (!Store.i.aiOn) {
+      _input.clear();
+      if (preset != null) {
+        toast(context, 'Tính năng này cần AI (đang dùng chế độ không AI).');
+        return;
+      }
+      await _offlineSend(text, false);
+      return;
+    }
     _input.clear();
     setState(() {
       _msgs.add(Msg(true, text));
@@ -122,6 +183,10 @@ Luôn trả về JSON:
 
   Future<void> _suggest() async {
     if (_busy) return;
+    if (!Store.i.aiOn) {
+      if (_si < _script.length) _input.text = _script[_si]['text'] ?? '';
+      return;
+    }
     setState(() => _busy = true);
     try {
       final last = _msgs.lastWhere((m) => !m.me, orElse: () => Msg(false, '')).text;
@@ -154,6 +219,10 @@ Luôn trả về JSON:
       });
 
   void _restart() {
+    if (!Store.i.aiOn) {
+      _offlineSend('', true);
+      return;
+    }
     setState(() => _msgs.clear());
     _send(_lang == 'zh' ? '你好！（Bắt đầu hội thoại, bạn nói trước nhé）' : 'Hello! (Bắt đầu hội thoại, bạn nói trước nhé)');
   }

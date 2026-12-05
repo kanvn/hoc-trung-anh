@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../ai_voice.dart';
 import '../data.dart';
 import '../widgets.dart';
@@ -16,6 +17,56 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   List<Map<String, String>> _devVoices = [];
   List<String> _engines = [];
   bool _testing = false;
+  // tải trước giọng AI
+  bool _pre = false;
+  int _preDone = 0, _preTotal = 0, _cachedN = -1;
+
+  /// Câu cần tải: từ trong thẻ, câu ví dụ, kho câu (tiếng Trung).
+  List<String> get _preTexts {
+    final out = <String>{};
+    for (final c in s.cards) {
+      if (c.lang != 'zh') continue;
+      out.add(c.term);
+      if (c.ex.isNotEmpty) out.add(c.ex);
+    }
+    for (final x in s.sentences) {
+      if (x.lang == 'zh') out.add(x.text);
+    }
+    return out.toList();
+  }
+
+  Future<void> _count() async {
+    final n = await AiVoice.countCached(_preTexts, s.aiCacheSource);
+    if (mounted) setState(() => _cachedN = n);
+  }
+
+  Future<void> _prefetch() async {
+    if (_pre) {
+      setState(() => _pre = false);
+      return;
+    }
+    if ((s.keys[s.aiCacheSource] ?? '').isEmpty) {
+      toast(context, 'Cần API key ${s.aiCacheSource == 'gemini' ? 'Google Gemini' : 'OpenAI'} để tải giọng.');
+      return;
+    }
+    final texts = _preTexts;
+    setState(() {
+      _pre = true;
+      _preDone = 0;
+      _preTotal = texts.length;
+    });
+    try {
+      final n = await AiVoice.prefetch(texts,
+          source: s.aiCacheSource,
+          onProgress: (d, t) => mounted ? setState(() => _preDone = d) : null,
+          cancelled: () => !_pre || !mounted);
+      if (mounted) toast(context, 'Đã tải thêm $n câu. Từ giờ nghe offline, không tốn lượt.');
+    } catch (e) {
+      if (mounted) toast(context, 'Dừng tải: $e');
+    }
+    if (mounted) setState(() => _pre = false);
+    _count();
+  }
 
   static const _sample = {
     'cn': '你好！欢迎来我们工厂。今天的样品已经准备好了，你先看一下吧。',
@@ -27,6 +78,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   void initState() {
     super.initState();
     _load();
+    _count();
   }
 
   Future<void> _load() async {
@@ -343,14 +395,61 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                   },
                 ),
             ]),
-          if (ai)
-            TextButton.icon(
+          _section('Tải trước giọng AI · nghe offline mãi',
+              sub: 'Khi còn lượt, app tạo sẵn giọng AI cho từ, câu ví dụ, kho câu và lưu luôn trên máy. Sau đó dù chọn "Máy (offline)" vẫn nghe giọng AI cho các câu đã tải, '
+                  'không cần mạng, không tốn lượt. Gemini miễn phí chỉ ~10 câu/ngày (mỗi ngày bấm tải tiếp); ChatGPT trả phí thì tải hết một lần.', [
+            SegmentedButton<String>(
+              segments: const [ButtonSegment(value: 'gemini', label: Text('Gemini')), ButtonSegment(value: 'openai', label: Text('ChatGPT'))],
+              selected: {s.aiCacheSource},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) {
+                s.aiCacheSource = v.first;
+                _save();
+                _count();
+              },
+            ),
+            const SizedBox(height: 8),
+            Text(_cachedN < 0 ? 'Đang đếm…' : 'Đã có giọng AI: $_cachedN / ${_preTexts.length} câu (giọng ${s.aiVoice[s.aiCacheSource]}, ${s.voice.label})',
+                style: const TextStyle(fontSize: 13)),
+            if (_pre) ...[
+              const SizedBox(height: 6),
+              LinearProgressIndicator(value: _preTotal == 0 ? 0 : _preDone / _preTotal),
+            ],
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              onPressed: _prefetch,
+              icon: Icon(_pre ? Icons.stop : Icons.download, size: 18),
+              label: Text(_pre ? 'Dừng tải ($_preDone/$_preTotal)' : 'Tải trước giọng AI'),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Dùng giọng AI đã tải khi có', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+              subtitle: const Text('Câu chưa tải thì đọc bằng giọng máy', style: TextStyle(fontSize: 12)),
+              value: s.useAiCache,
+              onChanged: (v) {
+                s.useAiCache = v;
+                _save();
+              },
+            ),
+            const Text('Lưu ý: đổi giọng / vùng / tuổi / kiểu nói thì cần tải lại cho giọng mới.', style: TextStyle(fontSize: 12, color: C.muted)),
+          ]),
+          if (!ai)
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
+              onPressed: () => launchUrl(Uri.parse('https://play.google.com/store/apps/details?id=com.google.android.tts'),
+                  mode: LaunchMode.externalApplication),
+              icon: const Icon(Icons.shop_outlined),
+              label: const Text('Cài / cập nhật giọng Google (miễn phí, offline, hay hơn)'),
+            ),
+          const SizedBox(height: 8),
+          TextButton.icon(
               onPressed: () async {
                 final n = await AiVoice.clearCache();
-                if (context.mounted) toast(context, 'Đã xoá $n file giọng lưu đệm');
+                if (context.mounted) toast(context, 'Đã xoá $n file giọng AI đã tải');
+                _count();
               },
               icon: const Icon(Icons.delete_outline),
-              label: const Text('Xoá âm thanh đã lưu đệm'),
+              label: const Text('Xoá giọng AI đã tải'),
             ),
         ]),
       ),

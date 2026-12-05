@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _autoLesson() async {
     final s = Store.i;
-    if (s.dailyLesson && s.apiKey.isNotEmpty && s.todayLesson() == null) await _make();
+    if (s.dailyLesson && (s.apiKey.isNotEmpty || s.lang == 'zh') && s.todayLesson() == null) await _make();
   }
 
   Future<void> _make() async {
@@ -204,17 +204,19 @@ class _HomeScreenState extends State<HomeScreen> {
         Row(children: [
           const SIcon(Ico.spark, color: Color(0xFFF2C9C5), size: 16),
           const SizedBox(width: 8),
-          Text('BÀI AI SOẠN HÔM NAY · ${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}',
+          Text('${lesson?['offline'] == true || !s.aiOn ? 'BÀI HÔM NAY (OFFLINE)' : 'BÀI AI SOẠN HÔM NAY'} · ${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}',
               style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFFF2C9C5), letterSpacing: .6)),
         ]),
         const SizedBox(height: 10),
         if (_loading) ...[
-          const Text('AI đang soạn bài cho anh…', style: TextStyle(color: Colors.white, fontSize: 16)),
+          Text(s.aiOn ? 'AI đang soạn bài cho anh…' : 'Đang chuẩn bị bài offline…', style: const TextStyle(color: Colors.white, fontSize: 16)),
           const SizedBox(height: 12),
           const LinearProgressIndicator(color: C.red, backgroundColor: Color(0xFF2C2C33)),
         ] else if (lesson == null) ...[
           Text(
-            s.apiKey.isEmpty
+            s.apiKey.isEmpty && s.lang == 'zh'
+                ? 'Chưa có bài hôm nay. Bấm để tạo bài offline từ bộ từ HSK (không cần AI).'
+                : s.apiKey.isEmpty
                 ? 'Nhập API key (Gemini, ChatGPT, DeepSeek hoặc Qwen) trong Cài đặt để AI soạn bài mới mỗi ngày theo công việc của anh.'
                 : 'Chưa có bài hôm nay cho ${s.langName}.',
             style: const TextStyle(color: Color(0xFFC9C9D1), fontSize: 14, height: 1.5),
@@ -227,10 +229,10 @@ class _HomeScreenState extends State<HomeScreen> {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: s.apiKey.isEmpty
+              onPressed: s.apiKey.isEmpty && s.lang != 'zh'
                   ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))
                   : _make,
-              child: Text(s.apiKey.isEmpty ? 'Mở Cài đặt' : 'Nhờ AI soạn bài'),
+              child: Text(s.apiKey.isEmpty && s.lang != 'zh' ? 'Mở Cài đặt' : (s.aiOn ? 'Nhờ AI soạn bài' : 'Tạo bài offline')),
             ),
           ),
         ] else ...[

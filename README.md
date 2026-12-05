@@ -16,6 +16,8 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Đọc văn bản**: dán đoạn tiếng Trung → pinyin trên đầu chữ (offline theo bộ HSK) hoặc AI tách từ + dịch từng câu; chạm từ để tra, thêm thẻ, xem nét.
 - **Chỉnh giọng nâng cao**: nguồn giọng máy (offline) hoặc **giọng AI Gemini / ChatGPT** (tự nhiên, không rè; làm được giọng Đài Loan, Hồng Kông, người già, trẻ em, kiểu nói giáo viên / phát thanh viên / thân mật / tự mô tả); 8 mẫu giọng nhanh; tốc độ, trầm/bổng, âm lượng; đọc lặp 1–3 lần; nghe chậm ngắt từng chữ; chọn bộ đọc (engine) và từng giọng của máy, nghe thử.
 - **Karaoke**: dán lời bài hát (kèm link YouTube) hoặc AI sáng tác bài mới; lời có pinyin + nghĩa, chạy theo nhạc (canh lời bằng cách bấm theo nhịp), đọc mẫu từng dòng, hát vào micro để chấm điểm.
+- **Chạy không cần AI** (bật trong Cài đặt, hoặc tự chạy khi chưa có key): bài hằng ngày từ bộ HSK; luyện nói lấy câu có sẵn và chấm bằng so chữ máy nghe được; hội thoại theo kịch bản có sẵn (gợi ý câu, sửa theo câu mẫu); giọng máy (thiếu giọng Đài Loan thì tự đọc giọng phổ thông).
+- **Tải trước giọng AI**: khi còn lượt, tạo sẵn giọng AI cho từ, câu ví dụ, kho câu và lưu lâu dài trên máy → nghe offline mãi, không tốn lượt.
 - **Ôn tập mỗi khi mở app**: có thẻ đến hạn thì mở thẳng màn hình ôn (bật/tắt trong Cài đặt).
 - **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.

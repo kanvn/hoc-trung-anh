@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
+import '../text_util.dart';
 import '../gemini.dart';
 import '../stt.dart';
 import '../widgets.dart';
@@ -36,6 +37,20 @@ class _SpeakScreenState extends State<SpeakScreen> {
   Map<String, String> get _cur => _queue.isEmpty ? _fallback : _queue[_i % _queue.length];
 
   Future<void> _newSentence() async {
+    final st = Store.i;
+    if (st.apiKey.isEmpty || st.offlineMode) {
+      final l = st.offlineSentences(_topic, 3);
+      if (l.isEmpty) {
+        toast(context, 'Chưa có câu mẫu offline cho chủ đề này. Vào Chủ đề → Kho 500 câu (cần AI 1 lần) hoặc học thêm thẻ có câu ví dụ.');
+        return;
+      }
+      setState(() {
+        st.speakQueue = l;
+        _i = 0;
+        _reset();
+      });
+      return;
+    }
     setState(() => _busy = true);
     try {
       final s = Store.i;
@@ -88,6 +103,18 @@ class _SpeakScreenState extends State<SpeakScreen> {
     setState(() => _busy = true);
     final s = Store.i;
     final zh = s.lang == 'zh';
+    Future<void> offline() async {
+      _result = offlineSpeakScore('${_cur['text']}', _heard, s.lang);
+      final sc = (_result!['score'] as num).round();
+      await s.addSpeakScore(sc);
+      if (sc < 70) await s.addMistake('Phát âm: ${_cur['text']} (nghe thành: $_heard)');
+    }
+
+    if (s.apiKey.isEmpty || s.offlineMode) {
+      await offline();
+      if (mounted) setState(() => _busy = false);
+      return;
+    }
     try {
       final j = await s.ai.askJson('''
 Chấm phát âm ${zh ? 'tiếng Trung' : 'tiếng Anh'} cho người Việt.
@@ -100,7 +127,8 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
       await s.addSpeakScore(sc);
       if (sc < 70) await s.addMistake('Phát âm: ${_cur['text']} (nghe thành: $_heard)');
     } catch (e) {
-      if (mounted) toast(context, '$e');
+      await offline(); // AI lỗi / hết lượt → chấm offline
+      if (mounted) toast(context, 'AI chưa chấm được, đã chấm offline.');
     }
     if (mounted) setState(() => _busy = false);
   }

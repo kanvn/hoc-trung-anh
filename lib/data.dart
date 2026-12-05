@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
@@ -269,6 +270,9 @@ class Store extends ChangeNotifier {
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
   double voicePitch = 1.0; // <1 trầm, >1 bổng
+  bool offlineMode = false; // không gọi AI (dùng dữ liệu có sẵn)
+  bool useAiCache = true; // có giọng AI đã tải trước thì dùng (offline)
+  String aiCacheSource = 'gemini';
   bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
   String voiceSource = 'device'; // device | gemini | openai (giọng AI tự nhiên)
   Map<String, String> aiVoice = {'gemini': 'Kore', 'openai': 'nova'};
@@ -340,6 +344,9 @@ class Store extends ChangeNotifier {
     voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
     voicePitch = (_p.getDouble('voicePitch') ?? 1.0).clamp(0.85, 1.15).toDouble();
     naturalVoice = _p.getBool('naturalVoice') ?? true;
+    offlineMode = _p.getBool('offlineMode') ?? false;
+    useAiCache = _p.getBool('useAiCache') ?? true;
+    aiCacheSource = _p.getString('aiCacheSource') ?? 'gemini';
     voiceSource = _p.getString('voiceSource') ?? 'device';
     aiVoice = {...aiVoice, ...Map<String, String>.from(jsonDecode(_p.getString('aiVoice') ?? '{}'))};
     aiTtsModel = {...aiTtsModel, ...Map<String, String>.from(jsonDecode(_p.getString('aiTtsModel') ?? '{}'))};
@@ -429,6 +436,9 @@ class Store extends ChangeNotifier {
     await _p.setDouble('voiceSpeed', voiceSpeed);
     await _p.setDouble('voicePitch', voicePitch);
     await _p.setBool('naturalVoice', naturalVoice);
+    await _p.setBool('offlineMode', offlineMode);
+    await _p.setBool('useAiCache', useAiCache);
+    await _p.setString('aiCacheSource', aiCacheSource);
     await _p.setString('voiceSource', voiceSource);
     await _p.setString('aiVoice', jsonEncode(aiVoice));
     await _p.setString('aiTtsModel', jsonEncode(aiTtsModel));
@@ -667,7 +677,74 @@ class Store extends ChangeNotifier {
   // ----- Bài học AI hằng ngày -----
   Map<String, dynamic>? todayLesson() => lessons['${today()}|$lang'] as Map<String, dynamic>?;
 
+  /// Có dùng AI được không (có key và không bật chế độ offline).
+  bool get aiOn => apiKey.isNotEmpty && !offlineMode;
+
+  /// Câu mẫu có sẵn trên máy (kho câu, câu ví dụ trong thẻ, bài học cũ) — không cần AI.
+  List<Map<String, String>> offlineSentences(String topic, int n) {
+    final rnd = Random();
+    final pool = <Map<String, String>>[
+      for (final x in sentences)
+        if (x.lang == lang && (topic.isEmpty || x.topic == topic)) {'text': x.text, 'reading': x.reading, 'vi': x.vi, 'topic': x.topic},
+      for (final c in cards)
+        if (c.lang == lang && c.ex.isNotEmpty && (topic.isEmpty || c.topic == topic)) {'text': c.ex, 'reading': '', 'vi': c.exVi, 'topic': c.topic},
+      for (final l in lessons.values)
+        if (l is Map)
+          for (final sp in (l['speaking'] as List? ?? []))
+            if (sp is Map) {'text': '${sp['text']}', 'reading': '${sp['reading'] ?? ''}', 'vi': '${sp['vi'] ?? ''}', 'topic': '${l['topic'] ?? topic}'},
+    ];
+    if (pool.isEmpty && topic.isNotEmpty) return offlineSentences('', n);
+    pool.shuffle(rnd);
+    return pool.take(n).toList();
+  }
+
+  /// Hội thoại mẫu có sẵn (từ bài học cũ, hoặc ghép câu trong kho) — dùng cho hội thoại offline.
+  List<Map<String, String>> offlineDialogue(String topic) {
+    final rnd = Random();
+    final ds = [
+      for (final l in lessons.values)
+        if (l is Map && (l['dialogue'] as List? ?? []).length >= 4) l
+    ]..shuffle(rnd);
+    final pick = ds.where((l) => '${l['topic']}' == topic).firstOrNull ?? ds.firstOrNull;
+    if (pick != null) {
+      return [
+        for (final d in pick['dialogue'] as List)
+          if (d is Map) {'text': '${d['text']}', 'reading': '${d['reading'] ?? ''}', 'vi': '${d['vi'] ?? ''}'}
+      ];
+    }
+    return [for (final x in offlineSentences(topic, 8)) x];
+  }
+
+  /// Bài học hằng ngày không cần AI: 8 từ HSK mới đúng trình độ + hội thoại / câu luyện nói có sẵn.
+  Future<Map<String, dynamic>> offlineLesson() async {
+    await ensureHsk();
+    final m = RegExp(r'\d').firstMatch(hskLevel);
+    final lv = (m == null ? 3 : int.parse(m.group(0)!)).clamp(1, 7);
+    var words = hskOf(lv).where((w) => !hskAdded(w)).take(8).toList();
+    if (words.length < 8) words = [...words, ...hskOf((lv + 1).clamp(1, 7)).where((w) => !hskAdded(w)).take(8 - words.length)];
+    final dia = offlineDialogue('');
+    final j = <String, dynamic>{
+      'title': 'Bài offline ${hskLevelName(lv)}: ${words.take(3).map((w) => w.term(traditional)).join('、')}…',
+      'topic': 'hsk',
+      'offline': true,
+      'words': [
+        for (final w in words) {'term': w.term(traditional), 'reading': w.p, 'vi': w.en, 'other': w.en, 'ex': '', 'exVi': ''}
+      ],
+      'dialogue': [
+        for (var k = 0; k < dia.length && k < 8; k++) {'who': k.isEven ? 'A' : 'B', ...dia[k]}
+      ],
+      'speaking': offlineSentences('', 3),
+    };
+    await addCards([for (final w in (j['words'] as List)) VCard.fromAi(Map<String, dynamic>.from(w), 'zh', 'hsk')]);
+    lessons['${today()}|$lang'] = j;
+    await _p.setString(_k('lessons'), jsonEncode(lessons));
+    await appendNotebook('### Bài offline: ${j['title']}\n${words.map((w) => '- **${w.term(traditional)}** ${w.p} — ${w.en}').join('\n')}');
+    notifyListeners();
+    return j;
+  }
+
   Future<Map<String, dynamic>> generateLesson() async {
+    if (!aiOn && lang == 'zh') return offlineLesson();
     final recent = mistakes.take(10).join('; ');
     final isZh = lang == 'zh';
     final prompt = '''

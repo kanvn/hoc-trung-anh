@@ -342,6 +342,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: const TextStyle(fontSize: 12, color: C.muted)),
               const SizedBox(height: 6),
               const Text('Mỗi nhà cung cấp lưu key + model riêng; đổi qua lại không mất key.', style: TextStyle(fontSize: 12, color: C.muted)),
+              const Divider(height: 20),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                secondary: const Icon(Icons.cloud_off_outlined, color: C.green),
+                title: const Text('Chế độ không dùng AI', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text(
+                    'Bài hằng ngày lấy từ bộ HSK, chấm nói bằng so chữ máy nghe được, hội thoại theo kịch bản có sẵn, giọng máy + giọng AI đã tải. '
+                    'Không tốn lượt, chạy cả khi mất mạng. (Chưa có key thì app tự chạy kiểu này.)',
+                    style: TextStyle(fontSize: 12)),
+                value: s.offlineMode,
+                onChanged: (v) {
+                  setState(() => s.offlineMode = v);
+                  s.saveSettings();
+                },
+              ),
             ]),
           ),
           const SizedBox(height: 14),

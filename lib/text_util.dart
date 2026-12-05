@@ -160,3 +160,50 @@ List<PySyl> splitPinyin(String s) {
   flushOther();
   return out;
 }
+
+// ---------- Chấm nói không cần AI ----------
+final _hanRe = RegExp(r'[㐀-鿿]');
+
+/// So câu mẫu với chữ máy nghe được (khớp chuỗi con chung dài nhất).
+/// Trả về dạng giống AI: {"score","label","words":[{"w","ok"}],"tips"}.
+Map<String, dynamic> offlineSpeakScore(String target, String heard, String lang) {
+  final zh = lang == 'zh';
+  List<String> units(String s) => zh
+      ? s.split('').where(_hanRe.hasMatch).toList()
+      : s.toLowerCase().replaceAll(RegExp(r"[^a-z0-9' ]"), ' ').split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+  final t = units(target), h = units(heard);
+  if (t.isEmpty) return {'score': 0, 'label': '—', 'words': [], 'tips': ''};
+  final dp = List.generate(t.length + 1, (_) => List.filled(h.length + 1, 0));
+  for (var i = 1; i <= t.length; i++) {
+    for (var j = 1; j <= h.length; j++) {
+      dp[i][j] = t[i - 1] == h[j - 1] ? dp[i - 1][j - 1] + 1 : (dp[i - 1][j] > dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1]);
+    }
+  }
+  // dò ngược để biết đơn vị nào khớp
+  final ok = List.filled(t.length, false);
+  var i = t.length, j = h.length;
+  while (i > 0 && j > 0) {
+    if (t[i - 1] == h[j - 1]) {
+      ok[i - 1] = true;
+      i--;
+      j--;
+    } else if (dp[i - 1][j] >= dp[i][j - 1]) {
+      i--;
+    } else {
+      j--;
+    }
+  }
+  final matched = ok.where((x) => x).length;
+  // trừ nhẹ nếu nói thừa nhiều
+  final extra = (h.length - matched).clamp(0, 99);
+  final score = ((matched / t.length) * 100 - extra * 3).clamp(0, 100).round();
+  final bad = [for (var k = 0; k < t.length; k++) if (!ok[k]) t[k]];
+  return {
+    'score': score,
+    'label': score >= 90 ? 'Rất tốt' : score >= 75 ? 'Khá tốt' : score >= 50 ? 'Cần luyện thêm' : 'Nói lại nhé',
+    'words': [for (var k = 0; k < t.length; k++) {'w': t[k], 'ok': ok[k] ? 'good' : 'bad'}],
+    'tips': bad.isEmpty
+        ? 'Máy nghe đúng cả câu. Giữ thanh điệu rõ ràng như vậy!'
+        : 'Máy chưa nghe đúng: ${bad.take(6).join(zh ? '、' : ', ')}. Bấm nghe chậm rồi đọc lại${zh ? ', chú ý thanh điệu của các chữ này' : ''}. (Chấm offline theo chữ máy nghe được)',
+  };
+}

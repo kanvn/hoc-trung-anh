@@ -67,20 +67,75 @@ class AiVoice {
     return h;
   }
 
-  /// Trả về file âm thanh (đã lưu đệm) cho câu [text].
-  static Future<File> synth(String text, {required String lang, required VoiceProfile v, bool slow = false}) async {
+  static Future<Directory> _dir() async {
+    // thư mục lâu dài (không bị hệ thống tự xoá như thư mục tạm)
+    final d = Directory('${(await getApplicationSupportDirectory()).path}/tts');
+    if (!await d.exists()) await d.create(recursive: true);
+    return d;
+  }
+
+  static Future<File> _file(String src, String text, String lang, VoiceProfile v, bool slow) async {
     final s = Store.i;
-    final src = s.voiceSource;
     final voice = s.aiVoice[src] ?? (src == 'gemini' ? 'Kore' : 'nova');
     final instr = instructions(v, slow: slow, lang: lang);
-    final dir = Directory('${(await getTemporaryDirectory()).path}/tts');
-    if (!await dir.exists()) await dir.create(recursive: true);
-    final key = _fnv('$src|pcm|${s.aiTtsModel[src]}|$voice|$instr|$text').toRadixString(16);
-    final f = File('${dir.path}/$key.wav');
+    final key = _fnv('$src|pcm|$voice|$instr|$text').toRadixString(16);
+    return File('${(await _dir()).path}/$key.wav');
+  }
+
+  /// File giọng AI đã tải sẵn (nếu có) — không gọi mạng.
+  static Future<File?> cached(String text, {required String lang, required VoiceProfile v, bool slow = false}) async {
+    final s = Store.i;
+    final src = s.voiceSource != 'device' ? s.voiceSource : s.aiCacheSource;
+    for (final sl in [slow, false]) {
+      final f = await _file(src, text, lang, v, sl);
+      if (await f.exists() && await f.length() > 100) return f;
+    }
+    return null;
+  }
+
+  /// Trả về file âm thanh (đã lưu đệm) cho câu [text].
+  static Future<File> synth(String text, {required String lang, required VoiceProfile v, bool slow = false, String? source}) async {
+    final s = Store.i;
+    final src = source ?? s.voiceSource;
+    final f = await _file(src, text, lang, v, slow);
     if (await f.exists() && await f.length() > 100) return f;
+    final voice = s.aiVoice[src] ?? (src == 'gemini' ? 'Kore' : 'nova');
+    final instr = instructions(v, slow: slow, lang: lang);
     final bytes = src == 'gemini' ? await _gemini(text, voice, instr) : await _openai(text, voice, instr);
     await f.writeAsBytes(bytes);
+    if (s.aiCacheSource != src) {
+      s.aiCacheSource = src;
+      s.saveSettings(notify: false);
+    }
     return f;
+  }
+
+  /// Tải trước giọng AI cho nhiều câu; dừng khi hết lượt / lỗi. Trả về số câu tải mới.
+  static Future<int> prefetch(List<String> texts,
+      {required String source, required void Function(int done, int total) onProgress, required bool Function() cancelled}) async {
+    final s = Store.i;
+    var done = 0, added = 0;
+    for (final t in texts) {
+      if (cancelled()) break;
+      final f = await _file(source, t, 'zh', s.voice, false);
+      if (!(await f.exists() && await f.length() > 100)) {
+        await synth(t, lang: 'zh', v: s.voice, source: source); // lỗi (hết lượt) sẽ ném ra cho màn hình báo
+        added++;
+      }
+      done++;
+      onProgress(done, texts.length);
+    }
+    return added;
+  }
+
+  /// Đếm số câu đã có giọng AI tải sẵn.
+  static Future<int> countCached(List<String> texts, String source) async {
+    var n = 0;
+    for (final t in texts) {
+      final f = await _file(source, t, 'zh', Store.i.voice, false);
+      if (await f.exists()) n++;
+    }
+    return n;
   }
 
   static String _key(String id) {
@@ -267,7 +322,7 @@ class AiVoice {
 
   /// Xoá file âm thanh lưu đệm.
   static Future<int> clearCache() async {
-    final dir = Directory('${(await getTemporaryDirectory()).path}/tts');
+    final dir = await _dir();
     if (!await dir.exists()) return 0;
     var n = 0;
     await for (final f in dir.list()) {

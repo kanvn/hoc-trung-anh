@@ -204,8 +204,25 @@ class Speaker {
         }
       }
     }
-    final locale = lang == 'zh' ? v.locale : 'en-US';
-    final key = lang == 'zh' ? v.key : 'en-${v.gender}';
+    // Giọng AI đã tải trước → phát offline, không tốn lượt
+    if (s.voiceSource == 'device' && s.useAiCache) {
+      final f = await AiVoice.cached(text, lang: lang, v: v, slow: slow);
+      if (f != null) {
+        final g = await AiVoice.boosted(f, s.voiceVolume);
+        await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
+        await _player.setPlaybackRate(slow ? 0.75 : speed);
+        await _player.play(DeviceFileSource(g.path));
+        if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+        return;
+      }
+    }
+    var locale = lang == 'zh' ? v.locale : 'en-US';
+    var key = lang == 'zh' ? v.key : 'en-${v.gender}';
+    // Máy không có giọng Đài Loan / Hồng Kông → đọc bằng giọng phổ thông đại lục (vẫn đúng tiếng Trung)
+    if (lang == 'zh' && locale != 'zh-CN' && (await voicesFor(locale)).isEmpty && (await voicesFor('zh-CN')).isNotEmpty) {
+      locale = 'zh-CN';
+      key = 'cn-${v.gender}';
+    }
     if (s.ttsEngine.isNotEmpty && s.ttsEngine != _engineSet) {
       try {
         await _tts.setEngine(s.ttsEngine);
