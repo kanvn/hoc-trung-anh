@@ -6,6 +6,7 @@ import '../data.dart';
 import '../gemini.dart';
 import '../widgets.dart';
 import 'notebook.dart';
+import 'voice_settings.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -479,6 +480,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
               const SizedBox(height: 4),
               Text(s.voice.label, style: const TextStyle(fontSize: 12, color: C.muted)),
+              const SizedBox(height: 10),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: C.ink),
+                onPressed: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const VoiceSettingsScreen()));
+                  if (mounted) setState(() {});
+                },
+                icon: const Icon(Icons.tune, size: 18),
+                label: const Text('Chỉnh giọng nâng cao: giọng AI, mẫu giọng, âm lượng…'),
+              ),
               const SizedBox(height: 10),
               if (s.voiceRegion == 'hk')
                 const Padding(

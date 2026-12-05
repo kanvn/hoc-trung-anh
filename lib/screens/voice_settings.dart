@@ -1,0 +1,360 @@
+import 'package:flutter/material.dart';
+import '../ai_voice.dart';
+import '../data.dart';
+import '../widgets.dart';
+
+/// Chỉnh giọng nâng cao: nguồn giọng (máy / AI), mẫu nhanh, kiểu nói, vùng miền, tuổi, tốc độ, cao độ, âm lượng, lặp lại…
+class VoiceSettingsScreen extends StatefulWidget {
+  const VoiceSettingsScreen({super.key});
+  @override
+  State<VoiceSettingsScreen> createState() => _VoiceSettingsScreenState();
+}
+
+class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
+  final s = Store.i;
+  late final _custom = TextEditingController(text: s.voiceStyleCustom);
+  List<Map<String, String>> _devVoices = [];
+  List<String> _engines = [];
+  bool _testing = false;
+
+  static const _sample = {
+    'cn': '你好！欢迎来我们工厂。今天的样品已经准备好了，你先看一下吧。',
+    'tw': '你好！欢迎来我们工厂喔。今天的样品已经好了，要不要先看一下？',
+    'hk': '你好！欢迎嚟我哋工厂。今日嘅样品已经准备好喇。',
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final v = await Speaker.voicesFor(s.voice.locale);
+    final e = await Speaker.engines();
+    if (mounted) {
+      setState(() {
+        _devVoices = v;
+        _engines = e;
+      });
+    }
+  }
+
+  void _save() {
+    s.saveSettings(notify: false);
+    setState(() {});
+  }
+
+  Future<void> _test([String? text]) async {
+    setState(() => _testing = true);
+    await Speaker.say(text ?? _sample[s.voiceRegion] ?? _sample['cn']!, lang: 'zh', wait: true);
+    final err = Speaker.takeAiError();
+    if (mounted) {
+      setState(() => _testing = false);
+      if (err != null) toast(context, '$err — đang dùng tạm giọng máy.');
+    }
+  }
+
+  /// Mẫu giọng nhanh: đổi nhiều thông số cùng lúc.
+  void _preset(String id) {
+    switch (id) {
+      case 'standard':
+        s.voiceSpeed = 1.0;
+        s.voicePitch = 1.0;
+        s.naturalVoice = true;
+        s.voiceStyle = 'natural';
+        s.voiceAge = 'young';
+      case 'teacher':
+        s.voiceSpeed = 0.75;
+        s.voicePitch = 1.0;
+        s.voiceStyle = 'teacher';
+        s.voiceAge = 'adult';
+      case 'native':
+        s.voiceSpeed = 1.3;
+        s.voiceStyle = 'fast';
+        s.voiceAge = 'young';
+      case 'warm':
+        s.voicePitch = 0.92;
+        s.voiceSpeed = 0.95;
+        s.voiceStyle = 'gentle';
+      case 'bright':
+        s.voicePitch = 1.08;
+        s.voiceStyle = 'happy';
+      case 'boss':
+        s.voiceStyle = 'serious';
+        s.voiceAge = 'adult';
+        s.voiceSpeed = 1.0;
+      case 'grandpa':
+        s.voiceAge = 'old';
+        s.voiceSpeed = 0.8;
+        s.voicePitch = 0.92;
+      case 'kid':
+        s.voiceAge = 'child';
+        s.voicePitch = 1.12;
+        s.naturalVoice = false;
+        s.voiceStyle = 'happy';
+    }
+    _save();
+    _test();
+  }
+
+  Widget _section(String title, List<Widget> children, {String? sub}) => Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: Panel(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+            if (sub != null) Text(sub, style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+            const SizedBox(height: 10),
+            ...children,
+          ]),
+        ),
+      );
+
+  Widget _slider(String label, double value, double min, double max, int div, ValueChanged<double> set, {String Function(double)? fmt}) =>
+      Row(children: [
+        SizedBox(width: 120, child: Text('$label ${fmt?.call(value) ?? value.toStringAsFixed(2)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+        Expanded(
+          child: Slider(value: value.clamp(min, max), min: min, max: max, divisions: div, onChanged: (v) => setState(() => set(v)), onChangeEnd: (_) => _save()),
+        ),
+      ]);
+
+  @override
+  Widget build(BuildContext context) {
+    final ai = s.voiceSource != 'device';
+    final voices = s.voiceSource == 'gemini' ? geminiVoices : openaiVoices;
+    final curVoice = s.aiVoice[s.voiceSource];
+    return Scaffold(
+      body: SafeArea(
+        child: ListView(padding: const EdgeInsets.all(20), children: [
+          BackHeader('Chỉnh giọng', sub: s.voice.label, showBack: true),
+          const SizedBox(height: 14),
+          FilledButton.icon(
+            onPressed: _testing ? null : () => _test(),
+            icon: _testing
+                ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                : const Icon(Icons.play_arrow),
+            label: const Text('Nghe thử giọng hiện tại'),
+          ),
+          const SizedBox(height: 14),
+          _section('1. Nguồn giọng', sub: 'Giọng AI nghe như người thật, không rè, làm được giọng Đài Loan, người già, trẻ em… (tốn chút lượt API, câu đã nghe được lưu lại).', [
+            SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'device', label: Text('Máy (offline)')),
+                ButtonSegment(value: 'gemini', label: Text('AI Gemini')),
+                ButtonSegment(value: 'openai', label: Text('AI ChatGPT')),
+              ],
+              selected: {s.voiceSource},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) {
+                s.voiceSource = v.first;
+                _save();
+                if ((s.keys[v.first == 'device' ? 'x' : v.first] ?? '').isEmpty && v.first != 'device') {
+                  toast(context, 'Cần API key ${v.first == 'gemini' ? 'Google Gemini' : 'OpenAI'} — nhập ở Cài đặt → Mô hình AI.');
+                }
+              },
+            ),
+            if (ai) ...[
+              const SizedBox(height: 12),
+              const Text('Chọn giọng AI', style: TextStyle(fontSize: 13, color: C.muted)),
+              const SizedBox(height: 6),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final e in voices.entries)
+                  ChoiceChip(
+                    label: Text('${e.key} · ${e.value}', style: const TextStyle(fontSize: 12)),
+                    selected: curVoice == e.key,
+                    onSelected: (_) {
+                      s.aiVoice[s.voiceSource] = e.key;
+                      s.voiceGender = e.value.startsWith('Nam') ? 'm' : e.value.startsWith('Nữ') ? 'f' : s.voiceGender;
+                      _save();
+                      _test();
+                    },
+                  ),
+              ]),
+              const SizedBox(height: 10),
+              TextFormField(
+                initialValue: s.aiTtsModel[s.voiceSource],
+                decoration: const InputDecoration(labelText: 'Model giọng (để mặc định nếu không rõ)', isDense: true),
+                onChanged: (v) => s.aiTtsModel[s.voiceSource] = v.trim(),
+                onEditingComplete: _save,
+              ),
+            ],
+          ]),
+          _section('2. Mẫu giọng nhanh', [
+            Wrap(spacing: 6, runSpacing: 6, children: [
+              for (final p in const [
+                ('standard', 'Chuẩn'),
+                ('teacher', 'Giáo viên chậm rãi'),
+                ('native', 'Nhanh như bản xứ'),
+                ('warm', 'Trầm ấm'),
+                ('bright', 'Trong trẻo, vui'),
+                ('boss', 'Sếp / khách hàng'),
+                ('grandpa', 'Ông bà'),
+                ('kid', 'Trẻ em'),
+              ])
+                ActionChip(label: Text(p.$2), onPressed: () => _preset(p.$1)),
+            ]),
+          ]),
+          _section('3. Vùng miền · giới tính · tuổi', [
+            VoiceChips(
+              value: s.voice,
+              onChanged: (v) {
+                s.voiceRegion = v.region;
+                s.voiceGender = v.gender;
+                s.voiceAge = v.age;
+                _save();
+                _load();
+              },
+            ),
+            if (!ai) ...[
+              const SizedBox(height: 6),
+              const Text('Giọng máy: tuổi chỉ đổi được chút ít qua tốc độ / cao độ. Muốn giọng già, trẻ em, Đài Loan rõ rệt hãy dùng giọng AI.',
+                  style: TextStyle(fontSize: 12, color: C.muted)),
+            ],
+          ]),
+          if (ai)
+            _section('4. Kiểu nói (giọng AI)', [
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final e in voiceStyles.entries)
+                  ChoiceChip(
+                    label: Text(e.value.$1, style: const TextStyle(fontSize: 12)),
+                    selected: s.voiceStyle == e.key,
+                    onSelected: (_) {
+                      s.voiceStyle = e.key;
+                      _save();
+                    },
+                  ),
+              ]),
+              if (s.voiceStyle == 'custom') ...[
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _custom,
+                  maxLines: 2,
+                  decoration: const InputDecoration(hintText: 'Vd: giọng chị bán hàng Quảng Châu, nói nhanh, hơi lớn tiếng', isDense: true),
+                  onChanged: (v) => s.voiceStyleCustom = v,
+                  onEditingComplete: _save,
+                ),
+              ],
+            ]),
+          _section('${ai ? 5 : 4}. Tốc độ · cao độ · âm lượng', [
+            _slider('Tốc độ', s.voiceSpeed, 0.5, 1.6, 11, (v) => s.voiceSpeed = v, fmt: (v) => '×${v.toStringAsFixed(1)}'),
+            _slider(s.voicePitch < 0.97 ? 'Trầm' : s.voicePitch > 1.03 ? 'Bổng' : 'Cao độ', s.voicePitch, 0.85, 1.15, 6, (v) => s.voicePitch = v,
+                fmt: (v) => v.toStringAsFixed(2)),
+            _slider('Âm lượng', s.voiceVolume, 0.2, 1.0, 8, (v) => s.voiceVolume = v, fmt: (v) => '${(v * 100).round()}%'),
+            if (!ai)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Giọng tự nhiên (không bị rè)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Tắt để giả tuổi / giới tính bằng cao độ (có thể rè)', style: TextStyle(fontSize: 12)),
+                value: s.naturalVoice,
+                onChanged: (v) {
+                  s.naturalVoice = v;
+                  _save();
+                },
+              ),
+          ]),
+          _section('${ai ? 6 : 5}. Cách đọc khi học', [
+            Row(children: [
+              const Expanded(child: Text('Đọc lặp lại mỗi câu', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+              SegmentedButton<int>(
+                segments: const [ButtonSegment(value: 1, label: Text('1')), ButtonSegment(value: 2, label: Text('2')), ButtonSegment(value: 3, label: Text('3'))],
+                selected: {s.voiceRepeat},
+                showSelectedIcon: false,
+                onSelectionChanged: (v) {
+                  s.voiceRepeat = v.first;
+                  _save();
+                },
+              ),
+            ]),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Nghe chậm: ngắt từng chữ', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+              subtitle: const Text('Khi bấm "Nghe chậm", đọc tách từng chữ Hán cho dễ nghe thanh', style: TextStyle(fontSize: 12)),
+              value: s.slowSplit,
+              onChanged: (v) {
+                s.slowSplit = v;
+                _save();
+              },
+            ),
+          ]),
+          if (!ai)
+            _section('${ai ? 7 : 6}. Giọng & bộ đọc của máy', sub: 'Giọng bị rè thường do bộ đọc. Chọn "Google" (Dịch vụ lời nói của Google) và giọng chất lượng cao.', [
+              if (_engines.length > 1)
+                DropdownButtonFormField<String>(
+                  value: _engines.contains(s.ttsEngine) ? s.ttsEngine : '',
+                  isExpanded: true,
+                  decoration: const InputDecoration(labelText: 'Bộ đọc (engine)', isDense: true),
+                  items: [
+                    const DropdownMenuItem(value: '', child: Text('Mặc định của máy')),
+                    for (final e in _engines) DropdownMenuItem(value: e, child: Text(e, overflow: TextOverflow.ellipsis)),
+                  ],
+                  onChanged: (v) {
+                    s.ttsEngine = v ?? '';
+                    _save();
+                    Future.delayed(const Duration(milliseconds: 600), _load);
+                  },
+                ),
+              const SizedBox(height: 8),
+              if (_devVoices.isEmpty)
+                Text('Máy chưa có giọng ${s.voice.locale}. Vào Cài đặt Android → Đầu ra văn bản sang lời nói → Google → tải gói tiếng Trung.',
+                    style: const TextStyle(fontSize: 12, color: C.amber)),
+              RadioListTile<String>(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                value: '',
+                groupValue: s.voiceNames[s.voice.key] ?? '',
+                title: const Text('Tự chọn theo nam / nữ'),
+                onChanged: (_) {
+                  s.voiceNames.remove(s.voice.key);
+                  _save();
+                },
+              ),
+              for (final v in _devVoices)
+                RadioListTile<String>(
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: '${v['name']}|${v['locale']}',
+                  groupValue: s.voiceNames[s.voice.key] ?? '',
+                  title: Text('${v['name']}', overflow: TextOverflow.ellipsis),
+                  subtitle: Text([
+                    if (Speaker.guessGender(v) != null) Speaker.guessGender(v) == 'f' ? 'nữ' : 'nam',
+                    if ((v['quality'] ?? '').isNotEmpty) 'chất lượng ${v['quality']}',
+                    if ((v['network_required'] ?? '') == '1' || (v['name'] ?? '').contains('network')) 'cần mạng' else 'offline',
+                  ].join(' · ')),
+                  secondary: IconButton(
+                    tooltip: 'Nghe giọng này',
+                    icon: const Icon(Icons.play_circle_outline),
+                    onPressed: () {
+                      final old = s.voiceNames[s.voice.key];
+                      s.voiceNames[s.voice.key] = '${v['name']}|${v['locale']}';
+                      final src = s.voiceSource;
+                      s.voiceSource = 'device';
+                      Speaker.say(_sample[s.voiceRegion] ?? _sample['cn']!, lang: 'zh').whenComplete(() {
+                        s.voiceSource = src;
+                        if (old == null) {
+                          s.voiceNames.remove(s.voice.key);
+                        } else {
+                          s.voiceNames[s.voice.key] = old;
+                        }
+                      });
+                    },
+                  ),
+                  onChanged: (x) {
+                    if (x != null) s.voiceNames[s.voice.key] = x;
+                    _save();
+                  },
+                ),
+            ]),
+          if (ai)
+            TextButton.icon(
+              onPressed: () async {
+                final n = await AiVoice.clearCache();
+                if (context.mounted) toast(context, 'Đã xoá $n file giọng lưu đệm');
+              },
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('Xoá âm thanh đã lưu đệm'),
+            ),
+        ]),
+      ),
+    );
+  }
+}

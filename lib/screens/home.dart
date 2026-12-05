@@ -11,6 +11,7 @@ import 'hanzi.dart';
 import 'pinyin.dart';
 import 'hsk.dart';
 import 'reader.dart';
+import 'karaoke.dart';
 import 'youtube.dart';
 import 'dictionary.dart';
 import 'progress.dart';
@@ -138,6 +139,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 _tool(Icons.spellcheck, const Color(0xFF5B4A9E), 'Pinyin', 'đọc, nghe, gõ', const PinyinScreen()),
                 _tool(Icons.school_outlined, C.red, 'HSK 1–9', 'từ có sẵn', const HskScreen()),
                 _tool(Icons.chrome_reader_mode_outlined, const Color(0xFF1C6E75), 'Đọc văn bản', 'pinyin trên chữ', const ReaderScreen()),
+                _tool(Icons.mic_external_on, const Color(0xFFA12A21), 'Karaoke', 'hát & chấm điểm', const KaraokeListScreen()),
                 _tool(Icons.smart_display_outlined, const Color(0xFFA12A21), 'YouTube', 'nghe video', const YoutubeScreen()),
               ],
             ),

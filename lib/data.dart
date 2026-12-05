@@ -270,6 +270,15 @@ class Store extends ChangeNotifier {
   double voiceSpeed = 1.0;
   double voicePitch = 1.0; // <1 trầm, >1 bổng
   bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
+  String voiceSource = 'device'; // device | gemini | openai (giọng AI tự nhiên)
+  Map<String, String> aiVoice = {'gemini': 'Kore', 'openai': 'nova'};
+  Map<String, String> aiTtsModel = {'gemini': 'gemini-2.5-flash-preview-tts', 'openai': 'gpt-4o-mini-tts'};
+  String voiceStyle = 'natural'; // kiểu nói cho giọng AI
+  String voiceStyleCustom = '';
+  double voiceVolume = 1.0;
+  int voiceRepeat = 1; // đọc lặp 1–3 lần
+  bool slowSplit = true; // nghe chậm: ngắt từng chữ
+  String ttsEngine = ''; // engine TTS của máy (Android)
   bool reviewOnOpen = true; // mở app là vào ôn thẻ
   bool pinyinStrict = true; // chấm cả thanh điệu
   bool toneColor = true; // tô màu pinyin theo thanh
@@ -331,6 +340,15 @@ class Store extends ChangeNotifier {
     voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
     voicePitch = (_p.getDouble('voicePitch') ?? 1.0).clamp(0.85, 1.15).toDouble();
     naturalVoice = _p.getBool('naturalVoice') ?? true;
+    voiceSource = _p.getString('voiceSource') ?? 'device';
+    aiVoice = {...aiVoice, ...Map<String, String>.from(jsonDecode(_p.getString('aiVoice') ?? '{}'))};
+    aiTtsModel = {...aiTtsModel, ...Map<String, String>.from(jsonDecode(_p.getString('aiTtsModel') ?? '{}'))};
+    voiceStyle = _p.getString('voiceStyle') ?? 'natural';
+    voiceStyleCustom = _p.getString('voiceStyleCustom') ?? '';
+    voiceVolume = _p.getDouble('voiceVolume') ?? 1.0;
+    voiceRepeat = _p.getInt('voiceRepeat') ?? 1;
+    slowSplit = _p.getBool('slowSplit') ?? true;
+    ttsEngine = _p.getString('ttsEngine') ?? '';
     reviewOnOpen = _p.getBool('reviewOnOpen') ?? true;
     pinyinStrict = _p.getBool('pinyinStrict') ?? true;
     toneColor = _p.getBool('toneColor') ?? true;
@@ -406,6 +424,15 @@ class Store extends ChangeNotifier {
     await _p.setDouble('voiceSpeed', voiceSpeed);
     await _p.setDouble('voicePitch', voicePitch);
     await _p.setBool('naturalVoice', naturalVoice);
+    await _p.setString('voiceSource', voiceSource);
+    await _p.setString('aiVoice', jsonEncode(aiVoice));
+    await _p.setString('aiTtsModel', jsonEncode(aiTtsModel));
+    await _p.setString('voiceStyle', voiceStyle);
+    await _p.setString('voiceStyleCustom', voiceStyleCustom);
+    await _p.setDouble('voiceVolume', voiceVolume);
+    await _p.setInt('voiceRepeat', voiceRepeat);
+    await _p.setBool('slowSplit', slowSplit);
+    await _p.setString('ttsEngine', ttsEngine);
     await _p.setBool('reviewOnOpen', reviewOnOpen);
     await _p.setBool('pinyinStrict', pinyinStrict);
     await _p.setBool('toneColor', toneColor);
@@ -782,6 +809,32 @@ Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví
       i += len;
     }
     return out;
+  }
+
+  // ----- Karaoke: bài hát người dùng tự dán / AI sáng tác -----
+  List<Map<String, dynamic>> get songs {
+    try {
+      return [for (final e in jsonDecode(_p.getString(_k('songs')) ?? '[]') as List) Map<String, dynamic>.from(e as Map)];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveSong(Map<String, dynamic> song) async {
+    final l = songs;
+    final i = l.indexWhere((x) => x['id'] == song['id']);
+    if (i >= 0) {
+      l[i] = song;
+    } else {
+      l.insert(0, song);
+    }
+    await _p.setString(_k('songs'), jsonEncode(l));
+    notifyListeners();
+  }
+
+  Future<void> deleteSong(String id) async {
+    await _p.setString(_k('songs'), jsonEncode(songs.where((x) => x['id'] != id).toList()));
+    notifyListeners();
   }
 
   // ----- Luyện pinyin -----

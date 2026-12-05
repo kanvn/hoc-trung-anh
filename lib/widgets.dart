@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'ai_voice.dart';
 import 'data.dart';
 import 'text_util.dart';
 
@@ -136,14 +138,72 @@ class Speaker {
     return (voice: {'name': v['name'] ?? '', 'locale': v['locale'] ?? locale}, matched: same.isNotEmpty);
   }
 
+  static final AudioPlayer _player = AudioPlayer();
+  static String _engineSet = '';
+  static int _seq = 0; // huỷ lượt đọc cũ khi bấm đọc câu mới
+
+  /// Danh sách engine TTS của máy (Android: Google, Samsung…).
+  static Future<List<String>> engines() async {
+    try {
+      return [for (final e in (await _tts.getEngines as List? ?? [])) '$e'];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /// "这是测试" → "这、是、测、试" để máy ngắt từng chữ khi nghe chậm.
+  static String _split(String t) => t.characters.where((c) => RegExp(r'[㐀-鿿]').hasMatch(c)).join('，');
+
   /// voice: giọng riêng (vd. nhân vật trong nhóm chat); để trống = giọng chung trong Cài đặt.
   static Future<void> say(String text,
       {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, bool wait = false}) async {
     final s = Store.i;
     final v = voice ?? s.voice;
+    final my = ++_seq;
+    final slow = rate < 0.35;
+    await stop();
+    final times = s.voiceRepeat.clamp(1, 3);
+    Future<void> run() async {
+      for (var i = 0; i < times && my == _seq; i++) {
+        if (i > 0) await Future.delayed(const Duration(milliseconds: 700));
+        if (my != _seq) return;
+        await _once(text, lang: lang, rate: rate, pitch: pitch, v: v, slow: slow, wait: wait || times > 1);
+      }
+    }
+
+    if (wait || times == 1) {
+      await run();
+    } else {
+      run(); // đọc lặp chạy nền, không chặn màn hình
+    }
+  }
+
+  static Future<void> _once(String text,
+      {required String lang, required double rate, double? pitch, required VoiceProfile v, required bool slow, required bool wait}) async {
+    final s = Store.i;
+    final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
+    if (s.voiceSource != 'device') {
+      try {
+        final f = await AiVoice.synth(text, lang: lang, v: v, slow: slow);
+        await _player.setVolume(s.voiceVolume);
+        await _player.setPlaybackRate(slow ? speed.clamp(0.5, 1.0).toDouble() : speed);
+        await _player.play(DeviceFileSource(f.path));
+        if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+        return;
+      } catch (e) {
+        _lastAiError = '$e';
+        // lỗi mạng / hết lượt → dùng giọng máy
+      }
+    }
     final locale = lang == 'zh' ? v.locale : 'en-US';
     final key = lang == 'zh' ? v.key : 'en-${v.gender}';
-    await _tts.stop();
+    if (s.ttsEngine.isNotEmpty && s.ttsEngine != _engineSet) {
+      try {
+        await _tts.setEngine(s.ttsEngine);
+        _engineSet = s.ttsEngine;
+        _voices = null;
+      } catch (_) {}
+    }
     await _tts.awaitSpeakCompletion(wait);
     await _tts.setLanguage(locale);
     var matched = false;
@@ -154,15 +214,30 @@ class Speaker {
         matched = picked.matched;
       }
     } catch (_) {}
+    await _tts.setVolume(s.voiceVolume);
     await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
     // Chỉnh cao độ nhiều làm giọng máy bị rè → giữ trong khoảng hẹp.
     var p = s.voicePitch;
     if (!s.naturalVoice) p *= (pitch ?? v.pitch) * (matched ? 1.0 : v.genderShift);
     await _tts.setPitch(p.clamp(0.85, 1.2).toDouble());
-    await _tts.speak(text);
+    await _tts.speak(slow && s.slowSplit && lang == 'zh' ? _split(text) : text);
   }
 
-  static Future<void> stop() => _tts.stop();
+  static String? _lastAiError;
+
+  /// Lỗi giọng AI gần nhất (để màn Cài đặt báo cho người dùng).
+  static String? takeAiError() {
+    final e = _lastAiError;
+    _lastAiError = null;
+    return e;
+  }
+
+  static Future<void> stop() async {
+    await _tts.stop();
+    try {
+      await _player.stop();
+    } catch (_) {}
+  }
 }
 
 class SpeakButton extends StatelessWidget {
