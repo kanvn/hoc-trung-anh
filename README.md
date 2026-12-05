@@ -35,6 +35,8 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Từ điển**: tra bằng tiếng Việt / chữ Hán / pinyin / tiếng Anh (AI), âm Hán Việt, ví dụ, từ liên quan; sổ từ của tôi (lọc chủ đề, sắp xếp, chuyển bộ thẻ, xoá).
 - **Flashcard theo bộ chủ đề**, học trước thẻ sắp đến hạn.
 - **Giọng Hồng Kông (Quảng Đông)**, Đài Loan, đại lục; tuỳ chọn chữ phồn thể.
+- **Phòng thu giọng**: dán chữ để nghe, chỉnh tốc độ / cao độ, tạm dừng, lặp lại liên tục (shadowing), câu mẫu thử thanh điệu.
+- **Giọng Microsoft (Azure Speech)**: 晓晓 Xiaoxiao, 云希 Yunxi, Đài Loan 曉臻 HsiaoChen, Hồng Kông 曉曼 HiuMaan… — chọn ở Cài đặt → Giọng đọc → Microsoft; câu đã đọc lưu trên máy, lỗi thì tự đọc bằng giọng máy.
 - **Tên gia sư AI** tuỳ đặt (vd. A Lý).
 - **Cài đặt**: chọn nhà cung cấp AI (Google Gemini, ChatGPT, DeepSeek, Qwen, Claude, Groq, OpenRouter, Tuỳ chỉnh), nhập key + chọn model riêng cho từng loại. Chép lời YouTube chỉ chạy với Gemini.
 

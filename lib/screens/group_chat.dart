@@ -57,8 +57,9 @@ Nếu câu của ${Store.i.name} sai hoặc chưa tự nhiên, thêm 1 lượt "
 Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName}","text":"","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt"}]}''';
   }
 
+  // Tiết kiệm token: chỉ gửi 12 lượt gần nhất cho AI.
   List<Map<String, dynamic>> _history() => [
-        for (final m in _msgs)
+        for (final m in _msgs.skip(_msgs.length > 12 ? _msgs.length - 12 : 0))
           {
             'role': m.who == 'me' ? 'user' : 'model',
             'parts': [

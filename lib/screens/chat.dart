@@ -71,8 +71,9 @@ Luôn trả về JSON:
 "question":"câu hỏi mở","qReading":"${zh ? 'pinyin có dấu thanh' : ''}","qVi":"dịch tiếng Việt"}''';
   }
 
+  // Tiết kiệm token: chỉ gửi 10 lượt gần nhất cho AI.
   List<Map<String, dynamic>> _history() => [
-        for (final m in _msgs)
+        for (final m in _msgs.skip(_msgs.length > 10 ? _msgs.length - 10 : 0))
           {
             'role': m.me ? 'user' : 'model',
             'parts': [

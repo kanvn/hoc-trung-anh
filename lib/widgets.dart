@@ -5,6 +5,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'ai_voice.dart';
 import 'local_tts.dart';
 import 'data.dart';
+import 'azure_tts.dart';
 import 'text_util.dart';
 
 /// Icon nét vẽ từ SVG (khớp bản thiết kế).
@@ -171,8 +172,9 @@ class Speaker {
   static String _split(String t) => t.characters.where((c) => RegExp(r'[㐀-鿿]').hasMatch(c)).join('，');
 
   /// voice: giọng riêng (vd. nhân vật trong nhóm chat); để trống = giọng chung trong Cài đặt.
+  /// pitchFactor: chỉnh cao độ thêm (Phòng thu giọng).
   static Future<void> say(String text,
-      {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, bool wait = false}) async {
+      {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, bool wait = false, double pitchFactor = 1.0}) async {
     final s = Store.i;
     final v = voice ?? s.voice;
     final my = ++_seq;
@@ -183,7 +185,7 @@ class Speaker {
       for (var i = 0; i < times && my == _seq; i++) {
         if (i > 0) await Future.delayed(const Duration(milliseconds: 700));
         if (my != _seq) return;
-        await _once(text, lang: lang, rate: rate, pitch: pitch, v: v, slow: slow, wait: wait || times > 1);
+        await _once(text, lang: lang, rate: rate, pitch: pitch, v: v, slow: slow, wait: wait || times > 1, pitchFactor: pitchFactor);
       }
     }
 
@@ -195,9 +197,46 @@ class Speaker {
   }
 
   static Future<void> _once(String text,
-      {required String lang, required double rate, double? pitch, required VoiceProfile v, required bool slow, required bool wait}) async {
+      {required String lang,
+      required double rate,
+      double? pitch,
+      required VoiceProfile v,
+      required bool slow,
+      required bool wait,
+      double pitchFactor = 1.0}) async {
     final s = Store.i;
     final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
+    lastAudio = false;
+    // Giọng AI Microsoft (Azure): Xiaoxiao, Yunxi, Đài Loan, Hồng Kông; câu đã đọc lưu trên máy
+    if (s.voiceSource == 'azure') {
+      try {
+        if (s.azureKey.trim().isEmpty) throw Exception('Chưa nhập Azure Speech key — vào Cài đặt → Giọng đọc.');
+        final key = lang == 'zh' ? v.key : 'en-${v.gender}';
+        final raw = await AzureTts.synth(slow && s.slowSplit && lang == 'zh' ? _split(text) : text,
+            key: s.azureKey,
+            region: s.azureRegion,
+            voice: AzureTts.pick(key, v.age, s.azureVoices),
+            rate: slow ? 0.75 : speed,
+            pitch: s.voicePitch * pitchFactor);
+        final f = await AiVoice.boosted(raw, s.voiceVolume);
+        await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
+        await _player.setPlaybackRate(1.0);
+        lastAudio = true;
+        await _player.play(DeviceFileSource(f.path));
+        if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+        return;
+      } catch (e) {
+        lastAudio = false;
+        if (_shownError != '$e') {
+          _shownError = '$e';
+          messengerKey.currentState?.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+            content: Text('$e\nĐang đọc tạm bằng giọng máy.'),
+          ));
+        }
+      }
+    }
     // Giọng AI offline (chạy trong máy, không cần mạng / key)
     if (s.voiceSource == 'local' && lang == 'zh') {
       try {
@@ -208,6 +247,7 @@ class Speaker {
         final f = await AiVoice.boosted(raw, s.voiceVolume);
         await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
         await _player.setPlaybackRate(1.0);
+        lastAudio = true;
         await _player.play(DeviceFileSource(f.path));
         if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
         return;
@@ -227,6 +267,7 @@ class Speaker {
         final f = await AiVoice.boosted(raw, s.voiceVolume);
         await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
         await _player.setPlaybackRate(slow ? speed.clamp(0.5, 1.0).toDouble() : speed);
+        lastAudio = true;
         await _player.play(DeviceFileSource(f.path));
         if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
         return;
@@ -250,6 +291,7 @@ class Speaker {
         final g = await AiVoice.boosted(f, s.voiceVolume);
         await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
         await _player.setPlaybackRate(slow ? 0.75 : speed);
+        lastAudio = true;
         await _player.play(DeviceFileSource(g.path));
         if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
         return;
@@ -285,6 +327,7 @@ class Speaker {
     // Chỉnh cao độ nhiều làm giọng máy bị rè → giữ trong khoảng hẹp.
     var p = s.voicePitch;
     if (!s.naturalVoice) p *= (pitch ?? v.pitch);
+    p *= pitchFactor;
     // máy không có giọng đúng giới tính → hạ / nâng cao độ để vẫn ra giọng nam / nữ
     if (!matched) p *= v.gender == 'm' ? 0.8 : 1.08;
     await _tts.setPitch(p.clamp(0.7, 1.25).toDouble());
@@ -301,6 +344,19 @@ class Speaker {
     _lastAiError = null;
     return e;
   }
+
+  /// Lần đọc gần nhất là file âm thanh (giọng AI) → tạm dừng / tiếp tục được.
+  static bool lastAudio = false;
+
+  static Future<void> pause() async {
+    if (lastAudio) {
+      await _player.pause();
+    } else {
+      await _tts.stop();
+    }
+  }
+
+  static Future<void> resume() => _player.resume();
 
   static Future<void> stop() async {
     await _tts.stop();
