@@ -16,6 +16,8 @@ PLIST=ios/Runner/Info.plist
 if [ -f "$PLIST" ] && [ -x /usr/libexec/PlistBuddy ]; then
   /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'Dùng micro để luyện nói và chấm phát âm.'" "$PLIST" 2>/dev/null || true
   /usr/libexec/PlistBuddy -c "Add :NSSpeechRecognitionUsageDescription string 'Nhận dạng giọng nói để chấm phát âm tiếng Trung / tiếng Anh.'" "$PLIST" 2>/dev/null || true
+  /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Chụp ảnh chữ để AI đọc và dịch.'" "$PLIST" 2>/dev/null || true
+  /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Chọn ảnh chữ để AI đọc và dịch.'" "$PLIST" 2>/dev/null || true
   /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 'Học Trung Anh AI'" "$PLIST" 2>/dev/null || true
 fi
 

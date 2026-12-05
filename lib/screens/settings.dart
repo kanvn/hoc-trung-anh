@@ -159,6 +159,55 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ]),
               ),
               const Divider(height: 1),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Hiện pinyin', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Tắt để luyện đọc chữ Hán không nhìn pinyin', style: TextStyle(fontSize: 12)),
+                value: s.showPinyin,
+                onChanged: (v) {
+                  setState(() => s.showPinyin = v);
+                  s.saveSettings();
+                },
+              ),
+              const Divider(height: 1),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Ngày thi (HSK / IELTS)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: Text(s.examDate.isEmpty ? 'Chưa đặt — trang chủ sẽ đếm ngược' : s.examDate, style: const TextStyle(fontSize: 12)),
+                trailing: const Icon(Icons.event),
+                onTap: () async {
+                  final now = DateTime.now();
+                  final d = await showDatePicker(
+                    context: context,
+                    firstDate: now,
+                    lastDate: now.add(const Duration(days: 730)),
+                    initialDate: DateTime.tryParse(s.examDate) ?? now.add(const Duration(days: 90)),
+                  );
+                  if (d == null) return;
+                  setState(() => s.examDate = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
+                  s.saveSettings();
+                },
+              ),
+              const Divider(height: 1),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(children: [
+                  Expanded(child: Text('Mục tiêu: ${s.dailyGoal} lượt / ngày', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
+                  SizedBox(
+                    width: 150,
+                    child: Slider(
+                      value: s.dailyGoal.toDouble(),
+                      min: 10,
+                      max: 100,
+                      divisions: 9,
+                      label: '${s.dailyGoal}',
+                      onChanged: (v) => setState(() => s.dailyGoal = v.round()),
+                      onChangeEnd: (_) => s.saveSettings(),
+                    ),
+                  ),
+                ]),
+              ),
+              const Divider(height: 1),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 child: TextField(

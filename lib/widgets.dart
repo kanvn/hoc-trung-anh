@@ -47,10 +47,12 @@ class Panel extends StatelessWidget {
 class Speaker {
   Speaker._();
   static final FlutterTts _tts = FlutterTts();
-  static Future<void> say(String text, {required String lang, double rate = 0.45}) async {
+  static Future<void> say(String text, {required String lang, double rate = 0.45, double pitch = 1.0, bool wait = false}) async {
     await _tts.stop();
+    await _tts.awaitSpeakCompletion(wait);
     await _tts.setLanguage(lang == 'zh' ? 'zh-CN' : 'en-US');
     await _tts.setSpeechRate(rate);
+    await _tts.setPitch(pitch);
     await _tts.speak(text);
   }
 }

@@ -27,6 +27,7 @@ class Ico {
   static const cards = '<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/>';
   static const chat = '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>';
   static const mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>';
+  static const headphones = '<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>';
   static const grid = '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>';
   static const spark = '<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>';
   static const flame = '<path d="M12 2c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>';
@@ -166,6 +167,10 @@ class Store extends ChangeNotifier {
   Map<String, dynamic> lessons = {}; // key: 'yyyy-mm-dd|lang'
   int streak = 0;
   String lastStudy = '';
+  Map<String, int> activity = {}; // 'yyyy-mm-dd' -> số lượt học
+  String examDate = ''; // ngày thi HSK / IELTS (yyyy-mm-dd)
+  int dailyGoal = 30; // lượt học / ngày
+  bool showPinyin = true;
 
   // điều hướng
   int tab = 0;
@@ -194,6 +199,10 @@ class Store extends ChangeNotifier {
     speakScores = (_p.getStringList('speak') ?? []).map(int.parse).toList();
     streak = _p.getInt('streak') ?? 0;
     lastStudy = _p.getString('lastStudy') ?? '';
+    activity = Map<String, int>.from(jsonDecode(_p.getString('activity') ?? '{}'));
+    examDate = _p.getString('examDate') ?? '';
+    dailyGoal = _p.getInt('dailyGoal') ?? 30;
+    showPinyin = _p.getBool('showPinyin') ?? true;
     final raw = _p.getString('cards');
     if (raw == null) {
       cards = List.of(_seed);
@@ -220,6 +229,9 @@ class Store extends ChangeNotifier {
     await _p.setString('enLevel', enLevel);
     await _p.setBool('daily', dailyLesson);
     await _p.setStringList('extraModels', extraModels);
+    await _p.setString('examDate', examDate);
+    await _p.setInt('dailyGoal', dailyGoal);
+    await _p.setBool('showPinyin', showPinyin);
     if (notify) notifyListeners();
   }
 
@@ -311,9 +323,31 @@ class Store extends ChangeNotifier {
   int get avgSpeak =>
       speakScores.isEmpty ? 0 : (speakScores.reduce((a, b) => a + b) / speakScores.length).round();
 
-  Future<void> markStudied() async {
+  int get todayCount => activity[today()] ?? 0;
+
+  int? get daysToExam {
+    if (examDate.isEmpty) return null;
+    final d = DateTime.tryParse(examDate);
+    if (d == null) return null;
+    final now = DateTime.now();
+    return DateTime(d.year, d.month, d.day).difference(DateTime(now.year, now.month, now.day)).inDays;
+  }
+
+  /// Ghi 1 lượt học (thẻ, nghe, nói, chat…) + cập nhật chuỗi ngày.
+  Future<void> markStudied([int n = 1]) async {
     final t = today();
-    if (lastStudy == t) return;
+    activity[t] = (activity[t] ?? 0) + n;
+    if (activity.length > 400) {
+      final keys = activity.keys.toList()..sort();
+      for (final k in keys.take(activity.length - 400)) {
+        activity.remove(k);
+      }
+    }
+    await _p.setString('activity', jsonEncode(activity));
+    if (lastStudy == t) {
+      notifyListeners();
+      return;
+    }
     final y = DateTime.now().subtract(const Duration(days: 1));
     final ys = '${y.year}-${y.month.toString().padLeft(2, '0')}-${y.day.toString().padLeft(2, '0')}';
     streak = lastStudy == ys ? streak + 1 : 1;

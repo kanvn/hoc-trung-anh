@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
 import '../widgets.dart';
+import 'topics.dart';
 
 class FlashcardScreen extends StatefulWidget {
   const FlashcardScreen({super.key});
@@ -73,7 +74,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           const SizedBox(height: 6),
           const Text('Vào Chủ đề để AI tạo thêm từ mới.', style: TextStyle(color: C.muted)),
           const SizedBox(height: 16),
-          FilledButton(onPressed: () => Store.i.go(4), child: const Text('Mở Chủ đề')),
+          FilledButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TopicsScreen())), child: const Text('Mở Chủ đề')),
         ]),
       );
 

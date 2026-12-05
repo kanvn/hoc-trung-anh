@@ -84,7 +84,7 @@ class LessonScreen extends StatelessWidget {
                   .map((e) => {'text': '${e['text']}', 'reading': '${e['reading'] ?? ''}', 'vi': '${e['vi']}', 'topic': t.id})
                   .toList();
               Navigator.pop(context);
-              s.go(3);
+              s.go(4);
             },
             child: Text('Luyện nói ${speaking.length} câu'),
           ),

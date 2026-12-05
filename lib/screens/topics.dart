@@ -58,7 +58,8 @@ class _TopicsScreenState extends State<TopicsScreen> {
               onPressed: () {
                 Navigator.pop(ctx);
                 s.chatTopic = t.id;
-                s.go(2);
+                Navigator.of(context).popUntil((r) => r.isFirst);
+                s.go(3);
               },
               icon: const SIcon(Ico.chat, size: 18),
               label: const Text('Hội thoại nhập vai chủ đề này'),
@@ -68,6 +69,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
               style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
               onPressed: () {
                 Navigator.pop(ctx);
+                Navigator.of(context).popUntil((r) => r.isFirst);
                 s.go(1);
               },
               icon: const SIcon(Ico.cards, size: 18),
@@ -89,12 +91,12 @@ class _TopicsScreenState extends State<TopicsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
+    return Scaffold(body: SafeArea(child: ListenableBuilder(
       listenable: Store.i,
       builder: (context, _) {
         final s = Store.i;
         return ListView(padding: const EdgeInsets.all(20), children: [
-          BackHeader('Chủ đề theo ngữ cảnh', sub: 'Từ vựng ${s.langName} cho công việc'),
+          BackHeader('Chủ đề theo ngữ cảnh', sub: 'Từ vựng ${s.langName} cho công việc', showBack: true),
           const SizedBox(height: 16),
           GridView.count(
             crossAxisCount: 2,
@@ -137,6 +139,6 @@ class _TopicsScreenState extends State<TopicsScreen> {
           ),
         ]);
       },
-    );
+    )));
   }
 }

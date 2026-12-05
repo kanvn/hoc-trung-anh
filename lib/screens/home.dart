@@ -4,6 +4,12 @@ import '../widgets.dart';
 import 'lesson.dart';
 import 'notebook.dart';
 import 'settings.dart';
+import 'topics.dart';
+import 'group_chat.dart';
+import 'reading.dart';
+import 'hanzi.dart';
+import 'youtube.dart';
+import 'progress.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -102,10 +108,31 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(children: [
               _stat(Ico.cards, C.red, '${s.dueCards().length}', 'thẻ cần ôn', () => s.go(1)),
               const SizedBox(width: 10),
-              _stat(Ico.chat, C.blue, 'Chat', 'với gia sư AI', () => s.go(2)),
+              _stat(Ico.headphones, C.blue, 'Nghe', 'luyện nghe', () => s.go(2)),
               const SizedBox(width: 10),
-              _stat(Ico.mic, C.green, s.avgSpeak == 0 ? '–' : '${s.avgSpeak}', 'điểm phát âm', () => s.go(3)),
+              _stat(Ico.mic, C.green, s.avgSpeak == 0 ? '–' : '${s.avgSpeak}', 'điểm phát âm', () => s.go(4)),
             ]),
+            const SizedBox(height: 16),
+            const ProgressCard(),
+            const SizedBox(height: 16),
+            const Text('CÔNG CỤ', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted, letterSpacing: .6)),
+            const SizedBox(height: 8),
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.95,
+              children: [
+                _tool(Icons.groups_outlined, const Color(0xFF7A2E8E), 'Nhóm chat', 'AI + 2 bạn', const GroupChatScreen()),
+                _tool(Icons.grid_view_rounded, const Color(0xFF1D4AA8), 'Chủ đề', 'theo công việc', const TopicsScreen()),
+                _tool(Icons.auto_stories_outlined, C.green, 'Truyện AI', 'đọc dễ hiểu', const StoryScreen()),
+                _tool(Icons.document_scanner_outlined, C.amber, 'Chụp dịch', 'nhãn, MSDS…', const PhotoTranslateScreen()),
+                _tool(Icons.draw_outlined, C.red, 'Chữ Hán', 'nét & bộ thủ', const HanziScreen()),
+                _tool(Icons.smart_display_outlined, const Color(0xFFA12A21), 'YouTube', 'nghe video', const YoutubeScreen()),
+              ],
+            ),
             const SizedBox(height: 16),
             Panel(
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotebookScreen())),
@@ -126,6 +153,22 @@ class _HomeScreenState extends State<HomeScreen> {
       },
     );
   }
+
+  Widget _tool(IconData icon, Color c, String title, String sub, Widget page) => Panel(
+        padding: const EdgeInsets.all(10),
+        onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: c.withValues(alpha: .12), borderRadius: BorderRadius.circular(12)),
+            child: Icon(icon, color: c),
+          ),
+          const SizedBox(height: 6),
+          Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13), maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(sub, style: const TextStyle(fontSize: 11, color: C.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
+        ]),
+      );
 
   Widget _stat(String ico, Color c, String big, String small, VoidCallback onTap) => Expanded(
         child: Panel(

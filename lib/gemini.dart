@@ -57,7 +57,7 @@ class Gemini {
                 'x-goog-api-key': apiKey.trim(),
               },
               body: jsonEncode(body))
-          .timeout(const Duration(seconds: 90));
+          .timeout(const Duration(seconds: 180));
     } catch (e) {
       throw GeminiError('Không kết nối được Gemini: $e');
     }
@@ -96,6 +96,20 @@ class Gemini {
             {'text': prompt}
           ]
         }
+      ],
+    );
+    return parseJson(t);
+  }
+
+  /// Gửi nhiều phần (ảnh, video YouTube, chữ), nhận về JSON.
+  /// Ảnh: {'inlineData': {'mimeType': 'image/jpeg', 'data': base64}}
+  /// YouTube: {'fileData': {'fileUri': 'https://www.youtube.com/watch?v=...'}}
+  Future<dynamic> askJsonParts(List<Map<String, dynamic>> parts, {double temperature = 0.4}) async {
+    final t = await generate(
+      json: true,
+      temperature: temperature,
+      contents: [
+        {'role': 'user', 'parts': parts}
       ],
     );
     return parseJson(t);

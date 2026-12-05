@@ -5,7 +5,7 @@ import 'screens/home.dart';
 import 'screens/flashcard.dart';
 import 'screens/chat.dart';
 import 'screens/speak.dart';
-import 'screens/topics.dart';
+import 'screens/listening.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,7 +51,7 @@ class Shell extends StatelessWidget {
       listenable: Store.i,
       builder: (context, _) {
         final s = Store.i;
-        const pages = [HomeScreen(), FlashcardScreen(), ChatScreen(), SpeakScreen(), TopicsScreen()];
+        const pages = [HomeScreen(), FlashcardScreen(), ListeningScreen(), ChatScreen(), SpeakScreen()];
         return Scaffold(
           body: SafeArea(child: IndexedStack(index: s.tab, children: pages)),
           bottomNavigationBar: NavigationBar(
@@ -62,9 +62,9 @@ class Shell extends StatelessWidget {
             destinations: [
               _d(Ico.home, 'Trang chủ'),
               _d(Ico.cards, 'Thẻ từ'),
+              _d(Ico.headphones, 'Luyện nghe'),
               _d(Ico.chat, 'Hội thoại'),
               _d(Ico.mic, 'Luyện nói'),
-              _d(Ico.grid, 'Chủ đề'),
             ],
           ),
         );

@@ -8,6 +8,13 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.
 - **Luyện nói & chấm phát âm**: nói vào micro → Gemini chấm từng từ, gợi ý sửa.
 - **Sổ tay Markdown (.md)**: AI tự ghi từ mới, lỗi sai, câu sửa mỗi ngày; xuất ra Drive/Zalo.
+- **Luyện nghe**: nghe → gõ lại (chữ Hán hoặc pinyin), nghe → chọn nghĩa, sắp xếp chữ, chép chính tả câu (tô xanh/đỏ từng chữ), hội thoại nghe hiểu do AI tạo.
+- **YouTube**: dán link, Gemini chép lời từng câu + pinyin + dịch, mở video đúng giây, chép chính tả.
+- **Nhóm chat 4 người**: Kan + 2 bạn AI (đồng nghiệp TQ, khách Đài Loan / auditor, merchandiser) + Gia sư sửa lỗi; mỗi người một giọng.
+- **Truyện AI**: truyện ngắn dùng từ đã học, chạm từ để tra & thêm thẻ.
+- **Chụp ảnh dịch**: nhãn hoá chất, MSDS, báo cáo test, thực đơn → AI đọc, tóm tắt, tách từ.
+- **Chữ Hán**: bộ thủ, thành phần, âm Hán Việt, mẹo nhớ, xem thứ tự nét và tự viết (Hanzi Writer).
+- **Tiến độ**: mục tiêu lượt học/ngày, lịch hoạt động 15 tuần, đếm ngược ngày thi.
 - **Cài đặt**: nhập Gemini API key (lấy tại https://aistudio.google.com/apikey), chọn model.
 
 ## Cách 1 — Build APK trên Mac
