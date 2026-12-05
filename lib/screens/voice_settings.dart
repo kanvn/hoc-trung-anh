@@ -236,7 +236,9 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             _slider('Tốc độ', s.voiceSpeed, 0.5, 1.6, 11, (v) => s.voiceSpeed = v, fmt: (v) => '×${v.toStringAsFixed(1)}'),
             _slider(s.voicePitch < 0.97 ? 'Trầm' : s.voicePitch > 1.03 ? 'Bổng' : 'Cao độ', s.voicePitch, 0.85, 1.15, 6, (v) => s.voicePitch = v,
                 fmt: (v) => v.toStringAsFixed(2)),
-            _slider('Âm lượng', s.voiceVolume, 0.2, 1.0, 8, (v) => s.voiceVolume = v, fmt: (v) => '${(v * 100).round()}%'),
+            _slider('Âm lượng', s.voiceVolume, 0.2, 1.5, 13, (v) => s.voiceVolume = v, fmt: (v) => '${(v * 100).round()}%'),
+            if (s.voiceVolume > 1.0 && !ai)
+              const Text('Trên 100% chỉ áp dụng cho giọng AI; giọng máy tối đa 100% (tăng âm lượng điện thoại).', style: TextStyle(fontSize: 12, color: C.muted)),
             if (!ai)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,

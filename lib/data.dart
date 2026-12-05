@@ -275,7 +275,7 @@ class Store extends ChangeNotifier {
   Map<String, String> aiTtsModel = {'gemini': 'gemini-3.1-flash-tts-preview', 'openai': 'gpt-4o-mini-tts'};
   String voiceStyle = 'natural'; // kiểu nói cho giọng AI
   String voiceStyleCustom = '';
-  double voiceVolume = 1.0;
+  double voiceVolume = 1.2; // >1 = khuếch đại (giọng AI)
   int voiceRepeat = 1; // đọc lặp 1–3 lần
   bool slowSplit = true; // nghe chậm: ngắt từng chữ
   String ttsEngine = ''; // engine TTS của máy (Android)
@@ -346,7 +346,11 @@ class Store extends ChangeNotifier {
     if ((aiTtsModel['gemini'] ?? '').contains('2.5-flash-preview-tts')) aiTtsModel['gemini'] = 'gemini-3.1-flash-tts-preview';
     voiceStyle = _p.getString('voiceStyle') ?? 'natural';
     voiceStyleCustom = _p.getString('voiceStyleCustom') ?? '';
-    voiceVolume = _p.getDouble('voiceVolume') ?? 1.0;
+    voiceVolume = _p.getDouble('voiceVolume') ?? 1.2;
+    if (_p.getBool('volBoost') != true) {
+      if (voiceVolume == 1.0) voiceVolume = 1.2; // mặc định mới: 120%
+      _p.setBool('volBoost', true);
+    }
     voiceRepeat = _p.getInt('voiceRepeat') ?? 1;
     slowSplit = _p.getBool('slowSplit') ?? true;
     ttsEngine = _p.getString('ttsEngine') ?? '';

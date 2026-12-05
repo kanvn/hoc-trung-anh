@@ -500,46 +500,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   }
                 },
               ),
-              if (s.voiceSource != 'device') ...[
-                const SizedBox(height: 10),
-                Row(children: [
-                  Expanded(
-                    child: DropdownButtonFormField<String>(
-                      value: (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).containsKey(s.aiVoice[s.voiceSource])
-                          ? s.aiVoice[s.voiceSource]
-                          : null,
-                      isExpanded: true,
-                      decoration: const InputDecoration(labelText: 'Giọng AI', isDense: true),
-                      items: [
-                        for (final e in (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).entries)
-                          DropdownMenuItem(value: e.key, child: Text('${e.key} · ${e.value}', overflow: TextOverflow.ellipsis)),
-                      ],
-                      onChanged: (v) {
-                        if (v == null) return;
-                        final desc = (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices)[v] ?? '';
-                        setState(() {
-                          s.aiVoice[s.voiceSource] = v;
-                          if (desc.startsWith('Nam')) s.voiceGender = 'm';
-                          if (desc.startsWith('Nữ')) s.voiceGender = 'f';
-                        });
-                        s.saveSettings();
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    tooltip: 'Nghe thử',
-                    onPressed: () => Speaker.say('你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh'),
-                    icon: const Icon(Icons.play_arrow),
-                  ),
-                ]),
-                const SizedBox(height: 6),
-                Text(
-                    s.voiceSource == 'gemini'
-                        ? 'Gemini miễn phí chỉ khoảng 10 câu/ngày (câu đã nghe được lưu lại, nghe lại không tốn lượt). Hết lượt app tự đọc bằng giọng máy.'
-                        : 'ChatGPT tính phí theo số chữ (rất rẻ cho câu ngắn), cần key OpenAI có nạp tiền.',
-                    style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
-              ],
               const SizedBox(height: 10),
               FilledButton.icon(
                 style: FilledButton.styleFrom(backgroundColor: C.ink),
@@ -613,6 +573,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const Text('bổng', style: TextStyle(fontSize: 12, color: C.muted)),
               ]),
+              Row(children: [
+                Text('Âm lượng ${(s.voiceVolume * 100).round()}%', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                Expanded(
+                  child: Slider(
+                    value: s.voiceVolume.clamp(0.2, 1.5).toDouble(),
+                    min: 0.2,
+                    max: 1.5,
+                    divisions: 13,
+                    label: '${(s.voiceVolume * 100).round()}%',
+                    onChanged: (v) => setState(() => s.voiceVolume = v),
+                    onChangeEnd: (_) => s.saveSettings(),
+                  ),
+                ),
+              ]),
+              if (s.voiceVolume > 1.0 && s.voiceSource == 'device')
+                const Text('Trên 100% chỉ áp dụng cho giọng AI; giọng máy tối đa 100%.', style: TextStyle(fontSize: 12, color: C.muted)),
+              if (s.voiceSource == 'device') ...[
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('Giọng tự nhiên (không bị rè)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
@@ -667,6 +644,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ? 'Máy chưa có giọng ${s.voiceRegion == 'tw' ? 'Đài Loan (zh-TW)' : 'Trung Quốc (zh-CN)'}. Vào Cài đặt Android → Đầu ra văn bản sang lời nói → Google → tải gói giọng tiếng Trung.'
                       : 'Máy có ${_devVoices.length} giọng cho vùng này. Vẫn rè? Chọn giọng khác ở trên, hoặc cài "Dịch vụ lời nói của Google" và tải gói giọng tiếng Trung chất lượng cao.',
                   style: const TextStyle(fontSize: 12, color: C.muted)),
+              ] else ...[
+                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      value: (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).containsKey(s.aiVoice[s.voiceSource])
+                          ? s.aiVoice[s.voiceSource]
+                          : null,
+                      isExpanded: true,
+                      decoration: const InputDecoration(labelText: 'Giọng AI', isDense: true),
+                      items: [
+                        for (final e in (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).entries)
+                          DropdownMenuItem(value: e.key, child: Text('${e.key} · ${e.value}', overflow: TextOverflow.ellipsis)),
+                      ],
+                      onChanged: (v) {
+                        if (v == null) return;
+                        final desc = (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices)[v] ?? '';
+                        setState(() {
+                          s.aiVoice[s.voiceSource] = v;
+                          if (desc.startsWith('Nam')) s.voiceGender = 'm';
+                          if (desc.startsWith('Nữ')) s.voiceGender = 'f';
+                        });
+                        s.saveSettings();
+                      },
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: 6),
+                Text(
+                    s.voiceSource == 'gemini'
+                        ? 'Gemini miễn phí chỉ khoảng 10 câu/ngày (câu đã nghe được lưu lại, nghe lại không tốn lượt). Hết lượt app tự đọc bằng giọng máy.'
+                        : 'ChatGPT tính phí theo số chữ (rất rẻ cho câu ngắn), cần key OpenAI có nạp tiền.',
+                    style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46)),
+                  onPressed: () => Speaker.say(s.voiceRegion == 'tw' ? '你好！今天的样品已经好了，要不要先看一下？' : '你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh'),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('Nghe thử giọng AI'),
+                ),
+              ],
             ]),
           ),
           const SizedBox(height: 14),

@@ -184,8 +184,9 @@ class Speaker {
     final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
     if (s.voiceSource != 'device') {
       try {
-        final f = await AiVoice.synth(text, lang: lang, v: v, slow: slow);
-        await _player.setVolume(s.voiceVolume);
+        final raw = await AiVoice.synth(text, lang: lang, v: v, slow: slow);
+        final f = await AiVoice.boosted(raw, s.voiceVolume);
+        await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
         await _player.setPlaybackRate(slow ? speed.clamp(0.5, 1.0).toDouble() : speed);
         await _player.play(DeviceFileSource(f.path));
         if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
@@ -222,7 +223,7 @@ class Speaker {
         matched = picked.matched;
       }
     } catch (_) {}
-    await _tts.setVolume(s.voiceVolume);
+    await _tts.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble()); // giọng máy tối đa 100%
     await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
     // Chỉnh cao độ nhiều làm giọng máy bị rè → giữ trong khoảng hẹp.
     var p = s.voicePitch;

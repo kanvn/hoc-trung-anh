@@ -75,8 +75,8 @@ class AiVoice {
     final instr = instructions(v, slow: slow, lang: lang);
     final dir = Directory('${(await getTemporaryDirectory()).path}/tts');
     if (!await dir.exists()) await dir.create(recursive: true);
-    final key = _fnv('$src|${s.aiTtsModel[src]}|$voice|$instr|$text').toRadixString(16);
-    final f = File('${dir.path}/$key.${src == 'gemini' ? 'wav' : 'mp3'}');
+    final key = _fnv('$src|pcm|${s.aiTtsModel[src]}|$voice|$instr|$text').toRadixString(16);
+    final f = File('${dir.path}/$key.wav');
     if (await f.exists() && await f.length() > 100) return f;
     final bytes = src == 'gemini' ? await _gemini(text, voice, instr) : await _openai(text, voice, instr);
     await f.writeAsBytes(bytes);
@@ -205,12 +205,12 @@ class AiVoice {
             'voice': voice,
             'input': text,
             if (!model.startsWith('tts-1')) 'instructions': instr,
-            'response_format': 'mp3',
+            'response_format': 'pcm', // 24 kHz 16-bit mono → bọc WAV, khuếch đại được
           }),
         )
         .timeout(const Duration(seconds: 90));
     if (r.statusCode != 200) throw GeminiError('Giọng ChatGPT lỗi ${r.statusCode}: ${_err(r)}');
-    return r.bodyBytes;
+    return _wav(r.bodyBytes, 24000);
   }
 
   static String _err(http.Response r) {
@@ -219,6 +219,27 @@ class AiVoice {
     } catch (_) {
       return utf8.decode(r.bodyBytes, allowMalformed: true);
     }
+  }
+
+  /// Bản khuếch đại (vd. 120%) của file WAV, có chống vỡ tiếng (giới hạn biên độ).
+  static Future<File> boosted(File wav, double gain) async {
+    if (gain <= 1.01) return wav;
+    final pct = (gain * 100).round();
+    final out = File(wav.path.replaceFirst('.wav', '_g$pct.wav'));
+    if (await out.exists()) return out;
+    final b = await wav.readAsBytes();
+    if (b.length <= 44) return wav;
+    final data = ByteData.sublistView(Uint8List.fromList(b));
+    for (var i = 44; i + 1 < b.length; i += 2) {
+      var v = (data.getInt16(i, Endian.little) * gain).round();
+      // nén mềm phần vượt ngưỡng để không rè
+      const lim = 30000;
+      if (v > lim) v = lim + ((v - lim) ~/ 4);
+      if (v < -lim) v = -lim + ((v + lim) ~/ 4);
+      data.setInt16(i, v.clamp(-32768, 32767), Endian.little);
+    }
+    await out.writeAsBytes(data.buffer.asUint8List());
+    return out;
   }
 
   /// Bọc PCM 16-bit mono thành file WAV.
