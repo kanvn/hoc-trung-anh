@@ -91,8 +91,72 @@ class AiVoice {
     return k.trim();
   }
 
+  /// Model giọng Gemini thử lần lượt (Google hay đổi tên model preview).
+  static const geminiTtsModels = [
+    'gemini-3.1-flash-tts-preview',
+    'gemini-2.5-flash-preview-tts',
+    'gemini-2.5-flash-tts',
+    'gemini-2.5-pro-preview-tts',
+  ];
+
+  /// Model đã hết lượt miễn phí → thời điểm được dùng lại (không gọi lại vô ích).
+  static final Map<String, DateTime> _exhausted = {};
+
+  static Duration? _retryIn(String msg) {
+    final m = RegExp(r'retry in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?').firstMatch(msg);
+    if (m == null) return null;
+    return Duration(
+        hours: int.tryParse(m.group(1) ?? '') ?? 0,
+        minutes: int.tryParse(m.group(2) ?? '') ?? 0,
+        seconds: (double.tryParse(m.group(3) ?? '') ?? 0).round());
+  }
+
+  static String _hm(Duration d) => d.inHours > 0 ? '${d.inHours} giờ ${d.inMinutes % 60} phút' : '${d.inMinutes} phút';
+
   static Future<Uint8List> _gemini(String text, String voice, String instr) async {
-    final model = Store.i.aiTtsModel['gemini'] ?? 'gemini-2.5-flash-preview-tts';
+    final s = Store.i;
+    final first = (s.aiTtsModel['gemini'] ?? '').trim();
+    final models = [if (first.isNotEmpty) first, ...geminiTtsModels.where((m) => m != first)];
+    GeminiError? last;
+    var quota = false;
+    DateTime? soonest;
+    for (final model in models) {
+      final until = _exhausted[model];
+      if (until != null && until.isAfter(DateTime.now())) {
+        quota = true;
+        if (soonest == null || until.isBefore(soonest)) soonest = until;
+        continue;
+      }
+      try {
+        final out = await _geminiOnce(model, text, voice, instr);
+        if (model != first) {
+          s.aiTtsModel['gemini'] = model; // nhớ model chạy được
+          s.saveSettings(notify: false);
+        }
+        return out;
+      } on GeminiError catch (e) {
+        last = e;
+        if (e.message.contains('429')) {
+          // hết lượt miễn phí của model này → ghi nhớ, thử model khác
+          quota = true;
+          final until = DateTime.now().add(_retryIn(e.message) ?? const Duration(hours: 1));
+          _exhausted[model] = until;
+          if (soonest == null || until.isBefore(soonest)) soonest = until;
+          continue;
+        }
+        // thử model khác khi model không tồn tại / không hỗ trợ
+        if (!(e.message.contains('404') || e.message.contains('not found') || e.message.contains('not supported'))) rethrow;
+      }
+    }
+    if (quota) {
+      final left = soonest?.difference(DateTime.now());
+      throw GeminiError('Hết lượt giọng AI Gemini miễn phí hôm nay (khoảng 10 câu/ngày)'
+          '${left != null ? ', dùng lại sau ${_hm(left)}' : ''}. Có thể chuyển sang giọng ChatGPT hoặc bật trả phí cho key Gemini.');
+    }
+    throw last ?? GeminiError('Giọng Gemini lỗi.');
+  }
+
+  static Future<Uint8List> _geminiOnce(String model, String text, String voice, String instr) async {
     final r = await http
         .post(
           Uri.parse('https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent'),

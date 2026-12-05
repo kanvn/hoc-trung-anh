@@ -7,6 +7,7 @@ import '../gemini.dart';
 import '../widgets.dart';
 import 'notebook.dart';
 import 'voice_settings.dart';
+import '../ai_voice.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -480,6 +481,65 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ]),
               const SizedBox(height: 4),
               Text(s.voice.label, style: const TextStyle(fontSize: 12, color: C.muted)),
+              const SizedBox(height: 10),
+              const Text('Nguồn giọng', style: TextStyle(fontSize: 13, color: C.muted)),
+              const SizedBox(height: 6),
+              SegmentedButton<String>(
+                segments: const [
+                  ButtonSegment(value: 'device', label: Text('Máy')),
+                  ButtonSegment(value: 'gemini', label: Text('AI Gemini')),
+                  ButtonSegment(value: 'openai', label: Text('AI ChatGPT')),
+                ],
+                selected: {s.voiceSource},
+                showSelectedIcon: false,
+                onSelectionChanged: (v) {
+                  setState(() => s.voiceSource = v.first);
+                  s.saveSettings();
+                  if (v.first != 'device' && (s.keys[v.first] ?? '').isEmpty) {
+                    toast(context, 'Cần API key ${v.first == 'gemini' ? 'Google Gemini' : 'OpenAI'} ở mục Mô hình AI phía trên.');
+                  }
+                },
+              ),
+              if (s.voiceSource != 'device') ...[
+                const SizedBox(height: 10),
+                Row(children: [
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      value: (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).containsKey(s.aiVoice[s.voiceSource])
+                          ? s.aiVoice[s.voiceSource]
+                          : null,
+                      isExpanded: true,
+                      decoration: const InputDecoration(labelText: 'Giọng AI', isDense: true),
+                      items: [
+                        for (final e in (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices).entries)
+                          DropdownMenuItem(value: e.key, child: Text('${e.key} · ${e.value}', overflow: TextOverflow.ellipsis)),
+                      ],
+                      onChanged: (v) {
+                        if (v == null) return;
+                        final desc = (s.voiceSource == 'gemini' ? geminiVoices : openaiVoices)[v] ?? '';
+                        setState(() {
+                          s.aiVoice[s.voiceSource] = v;
+                          if (desc.startsWith('Nam')) s.voiceGender = 'm';
+                          if (desc.startsWith('Nữ')) s.voiceGender = 'f';
+                        });
+                        s.saveSettings();
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                    tooltip: 'Nghe thử',
+                    onPressed: () => Speaker.say('你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh'),
+                    icon: const Icon(Icons.play_arrow),
+                  ),
+                ]),
+                const SizedBox(height: 6),
+                Text(
+                    s.voiceSource == 'gemini'
+                        ? 'Gemini miễn phí chỉ khoảng 10 câu/ngày (câu đã nghe được lưu lại, nghe lại không tốn lượt). Hết lượt app tự đọc bằng giọng máy.'
+                        : 'ChatGPT tính phí theo số chữ (rất rẻ cho câu ngắn), cần key OpenAI có nạp tiền.',
+                    style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+              ],
               const SizedBox(height: 10),
               FilledButton.icon(
                 style: FilledButton.styleFrom(backgroundColor: C.ink),

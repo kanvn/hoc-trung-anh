@@ -48,11 +48,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   Future<void> _test([String? text]) async {
     setState(() => _testing = true);
     await Speaker.say(text ?? _sample[s.voiceRegion] ?? _sample['cn']!, lang: 'zh', wait: true);
-    final err = Speaker.takeAiError();
-    if (mounted) {
-      setState(() => _testing = false);
-      if (err != null) toast(context, '$err — đang dùng tạm giọng máy.');
-    }
+    Speaker.takeAiError(); // lỗi đã được báo bằng thanh thông báo chung
+    if (mounted) setState(() => _testing = false);
   }
 
   /// Mẫu giọng nhanh: đổi nhiều thông số cùng lúc.

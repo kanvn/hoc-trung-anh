@@ -20,6 +20,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      scaffoldMessengerKey: messengerKey,
       title: 'Học Trung Anh AI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

@@ -272,7 +272,7 @@ class Store extends ChangeNotifier {
   bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
   String voiceSource = 'device'; // device | gemini | openai (giọng AI tự nhiên)
   Map<String, String> aiVoice = {'gemini': 'Kore', 'openai': 'nova'};
-  Map<String, String> aiTtsModel = {'gemini': 'gemini-2.5-flash-preview-tts', 'openai': 'gpt-4o-mini-tts'};
+  Map<String, String> aiTtsModel = {'gemini': 'gemini-3.1-flash-tts-preview', 'openai': 'gpt-4o-mini-tts'};
   String voiceStyle = 'natural'; // kiểu nói cho giọng AI
   String voiceStyleCustom = '';
   double voiceVolume = 1.0;
@@ -343,6 +343,7 @@ class Store extends ChangeNotifier {
     voiceSource = _p.getString('voiceSource') ?? 'device';
     aiVoice = {...aiVoice, ...Map<String, String>.from(jsonDecode(_p.getString('aiVoice') ?? '{}'))};
     aiTtsModel = {...aiTtsModel, ...Map<String, String>.from(jsonDecode(_p.getString('aiTtsModel') ?? '{}'))};
+    if ((aiTtsModel['gemini'] ?? '').contains('2.5-flash-preview-tts')) aiTtsModel['gemini'] = 'gemini-3.1-flash-tts-preview';
     voiceStyle = _p.getString('voiceStyle') ?? 'natural';
     voiceStyleCustom = _p.getString('voiceStyleCustom') ?? '';
     voiceVolume = _p.getDouble('voiceVolume') ?? 1.0;

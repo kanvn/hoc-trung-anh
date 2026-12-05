@@ -192,7 +192,15 @@ class Speaker {
         return;
       } catch (e) {
         _lastAiError = '$e';
-        // lỗi mạng / hết lượt → dùng giọng máy
+        // lỗi mạng / hết lượt → dùng giọng máy, báo 1 lần cho mỗi lỗi khác nhau
+        if (_shownError != '$e') {
+          _shownError = '$e';
+          messengerKey.currentState?.showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+            content: Text('$e\nĐang đọc tạm bằng giọng máy.'),
+          ));
+        }
       }
     }
     final locale = lang == 'zh' ? v.locale : 'en-US';
@@ -224,6 +232,7 @@ class Speaker {
   }
 
   static String? _lastAiError;
+  static String _shownError = '';
 
   /// Lỗi giọng AI gần nhất (để màn Cài đặt báo cho người dùng).
   static String? takeAiError() {
@@ -260,6 +269,9 @@ class SpeakButton extends StatelessWidget {
     );
   }
 }
+
+/// Dùng để báo lỗi từ chỗ không có BuildContext (vd. giọng AI).
+final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
 void toast(BuildContext context, String msg) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg), behavior: SnackBarBehavior.floating));
