@@ -6,7 +6,8 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Bài AI hằng ngày**: Gemini tự soạn 8 từ + hội thoại + 3 câu luyện nói, bám theo lỗi sai gần đây.
 - **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
 - **Lịch sử học thẻ**: lưu mọi lượt ôn (ngày giờ, Quên/Khó/Nhớ/Dễ), tỉ lệ nhớ 7 ngày, danh sách thẻ hay quên, lịch sử từng thẻ.
-- **Kho 500 câu mỗi chủ đề**: AI soạn dần 25 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
+- **Chủ đề**: Công ty, Bán hàng, Sản xuất, Giày, Vải, Thực phẩm, Dung môi, Lab/QA, **Hệ thống ISO, Kiểm xưởng, Bán vải, Bán thực phẩm, Nhựa, Túi xách · ba lô, Bán giày, Phụ kiện**, HSK.
+- **Kho 500 câu mỗi chủ đề**: AI soạn dần 40 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
 - **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, trầm/bổng, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
 - **Luyện pinyin & viết**: bảng thanh mẫu, vận mẫu, 4 thanh (chạm để nghe); nhìn chữ Hán → gõ pinyin; nghe → gõ pinyin (gõ số hoặc bấm nút dấu thanh); sai tự ghi sổ lỗi; luyện viết theo thứ tự nét.
 - **Gia sư 3 phần** (Hội thoại): mỗi lượt AI (1) sửa lỗi câu vừa nói, (2) trả lời tự nhiên kèm pinyin, (3) hỏi một câu mở để nói tiếp; có chế độ "Giáo viên bản xứ · nói chuyện tự do".

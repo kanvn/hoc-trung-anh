@@ -69,6 +69,15 @@ class Gemini {
     return _openai(system, contents, json, temperature);
   }
 
+  /// Cấu hình suy nghĩ để trả lời nhanh (bản pro không tắt hẳn được).
+  Map<String, dynamic>? get _thinking {
+    final m = model.toLowerCase();
+    if (m.startsWith('gemini-3')) return {'thinkingLevel': m.contains('pro') ? 'low' : 'minimal'};
+    if (m.contains('2.5') && !m.contains('pro')) return {'thinkingBudget': 0};
+    if (m.contains('2.5') && m.contains('pro')) return {'thinkingBudget': 128};
+    return null;
+  }
+
   Future<String> _gemini(String? system, List<Map<String, dynamic>> contents, bool json, double temperature) async {
     final uri = Uri.parse('$_base/models/$model:generateContent');
     final body = <String, dynamic>{
@@ -82,15 +91,21 @@ class Gemini {
       'generationConfig': {
         'temperature': temperature,
         if (json) 'responseMimeType': 'application/json',
+        // Trả lời nhanh: tắt / giảm "suy nghĩ" (model 2.5 và 3.x mặc định suy nghĩ lâu)
+        if (_thinking != null) 'thinkingConfig': _thinking,
       },
     };
+    Future<http.Response> send() => http
+        .post(uri, headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey.trim()}, body: jsonEncode(body))
+        .timeout(const Duration(seconds: 120));
     http.Response r;
     try {
-      r = await http
-          .post(uri,
-              headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey.trim()},
-              body: jsonEncode(body))
-          .timeout(const Duration(seconds: 180));
+      r = await send();
+      // model không nhận cấu hình suy nghĩ → gửi lại không có
+      if (r.statusCode == 400 && utf8.decode(r.bodyBytes).toLowerCase().contains('think')) {
+        (body['generationConfig'] as Map).remove('thinkingConfig');
+        r = await send();
+      }
     } catch (e) {
       throw GeminiError('Không kết nối được Gemini: $e');
     }

@@ -51,6 +51,22 @@ class _ChatScreenState extends State<ChatScreen> {
         return 'nhà cung cấp hoá chất/dung môi và keo';
       case 'qa':
         return 'chuyên gia đánh giá (auditor) của brand đến kiểm tra lab và hệ thống ISO';
+      case 'iso':
+        return 'chuyên gia đánh giá chứng nhận ISO (9001/14001/45001/17025) đang đánh giá hệ thống của công ty';
+      case 'audit':
+        return 'auditor của brand đi kiểm xưởng (an toàn, lao động, PCCC, hồ sơ)';
+      case 'sell_fabric':
+        return 'khách hàng Trung Quốc muốn mua vải, hỏi giá, mẫu, MOQ';
+      case 'sell_food':
+        return 'nhà nhập khẩu thực phẩm Đài Loan muốn mua hàng của anh';
+      case 'plastic':
+        return 'nhà cung cấp hạt nhựa / bao bì nhựa đến từ Thâm Quyến';
+      case 'bags':
+        return 'khách đặt hàng túi xách, ba lô, hỏi về mẫu, chất liệu, giá';
+      case 'sell_shoes':
+        return 'khách buôn giày muốn đặt đơn hàng, hỏi size, giá FOB, MOQ';
+      case 'accessory':
+        return 'nhà cung cấp phụ liệu (khoá kéo, nút, nhãn) đến từ Chiết Giang';
       default:
         return 'đồng nghiệp văn phòng trong công ty';
     }

@@ -169,7 +169,7 @@ class LocalTts {
             lexicon: '$d/lexicon-us-en.txt,$d/lexicon-zh.txt',
             dataDir: Directory('$d/espeak-ng-data').existsSync() ? '$d/espeak-ng-data' : '',
           ),
-          numThreads: Platform.numberOfProcessors >= 8 ? 4 : 2,
+          numThreads: Platform.numberOfProcessors >= 6 ? 4 : 2,
         ),
         ruleFsts: '$d/phone-zh.fst,$d/date-zh.fst,$d/number-zh.fst',
         maxNumSentences: 2,
@@ -216,11 +216,43 @@ class LocalTts {
     return f;
   }
 
+  /// Tách câu dài thành đoạn ngắn (theo dấu câu) để đọc được ngay đoạn đầu.
+  static List<String> chunks(String text) {
+    final parts = <String>[];
+    final b = StringBuffer();
+    for (final ch in text.split('')) {
+      b.write(ch);
+      final hard = '。！？!?；;\n'.contains(ch);
+      final soft = '，,、：:'.contains(ch) && b.length >= 14;
+      if (hard || soft) {
+        if (b.toString().trim().isNotEmpty) parts.add(b.toString().trim());
+        b.clear();
+      }
+    }
+    if (b.toString().trim().isNotEmpty) parts.add(b.toString().trim());
+    // gộp mẩu quá ngắn vào đoạn trước
+    final out = <String>[];
+    for (final p in parts) {
+      if (out.isNotEmpty && p.length < 4) {
+        out[out.length - 1] += p;
+      } else {
+        out.add(p);
+      }
+    }
+    return out.isEmpty ? [text] : out;
+  }
+
   /// Khởi động sẵn mô hình (gọi khi mở app để lần đọc đầu nhanh hơn).
-  static Future<void> warmUp() async {
+  static Future<void> warmUp({int? sid, String? sample}) async {
     if (await isReady()) {
       try {
         await _start();
+        // tạo sẵn câu nghe thử → bấm "Nghe thử" phát ngay
+        if (sid != null && sample != null) {
+          for (final c in chunks(sample)) {
+            await synth(c, sid: sid);
+          }
+        }
       } catch (_) {}
     }
   }

@@ -48,6 +48,11 @@ class Ico {
   static const food = '<path d="M3 12h18a9 9 0 01-18 0z"/><path d="M14 3l-3 8M19 3l-5 8"/>';
   static const solvent = '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/>';
   static const qa = '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>';
+  static const iso = '<circle cx="12" cy="9" r="6"/><path d="M9 14l-2 7 5-3 5 3-2-7"/><path d="M9.5 9l2 2 3-3.5"/>';
+  static const plastic = '<path d="M10 2h4v3l2 3v12a2 2 0 01-2 2h-4a2 2 0 01-2-2V8l2-3z"/><path d="M8 12h8M8 16h8"/>';
+  static const bag = '<path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M9 13h6"/>';
+  static const accessory = '<circle cx="7" cy="7" r="3"/><path d="M6 6h.01M8 8h.01"/><path d="M14 3v18M12 6h4M12 10h4M12 14h4M12 18h4"/>';
+  static const audit = '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M8 11l2 2 4-4M8 17h8"/>';
 }
 
 class Topic {
@@ -73,6 +78,22 @@ const topics = <Topic>[
       'dung môi, keo, MSDS/SDS, RSL, VOC, lưu kho hoá chất, an toàn'),
   Topic('qa', 'Lab · QA/QC · ISO', '质检', 'Quality', Ico.qa, Color(0xFF3A3A44), Color(0xFFEDEDF0),
       'phòng lab, test vật liệu, kiểm hàng, AQL, ISO, báo cáo test'),
+  Topic('iso', 'Hệ thống ISO · tuân thủ', '体系认证', 'ISO systems', Ico.iso, Color(0xFF2B5C8A), Color(0xFFE5EEF7),
+      'ISO 9001, 14001, 45001, 17025, đánh giá nội bộ, đánh giá chứng nhận, CAPA, kiểm soát tài liệu, rủi ro, hồ sơ, BSCI/Higg/ZDHC'),
+  Topic('audit', 'Kiểm xưởng · audit nhà máy', '验厂', 'Factory audit', Ico.audit, Color(0xFF6B3E1F), Color(0xFFF6ECE4),
+      'kiểm xưởng của khách / brand, an toàn PCCC, lao động, giờ làm, hồ sơ, đi xưởng, phát hiện lỗi, kế hoạch khắc phục'),
+  Topic('sell_fabric', 'Bán vải', '卖面料', 'Selling fabric', Ico.fabric, Color(0xFF16707A), Color(0xFFE3F3F4),
+      'chào bán vải, mẫu vải, thành phần, khổ, định lượng, màu, MOQ, giá theo mét/yard, thời gian giao, test vải'),
+  Topic('sell_food', 'Bán thực phẩm', '卖食品', 'Selling food', Ico.food, Color(0xFF2E7D32), Color(0xFFE6F4E7),
+      'chào bán thực phẩm, nông sản, hạn sử dụng, đóng gói, chứng nhận HACCP/ISO 22000, giá sỉ, vận chuyển lạnh'),
+  Topic('plastic', 'Nhựa · bao bì nhựa', '塑料', 'Plastics', Ico.plastic, Color(0xFF00838F), Color(0xFFE0F4F6),
+      'hạt nhựa, PVC/PE/PP/TPU, ép phun, bao bì nhựa, độ dày, màu, test REACH/RoHS, báo giá theo kg'),
+  Topic('bags', 'Túi xách · ba lô', '箱包', 'Bags', Ico.bag, Color(0xFF8E3B5E), Color(0xFFF7E8EF),
+      'túi xách, ba lô, vali, vải/da, khoá kéo, quai, đường may, chịu lực, mẫu, đơn hàng, kiểm hàng túi'),
+  Topic('sell_shoes', 'Bán giày', '卖鞋', 'Selling shoes', Ico.shoe, Color(0xFFB23A2E), Color(0xFFFBEAE8),
+      'chào bán giày, size, form, màu, chất liệu, giá FOB, MOQ, mẫu chào, khách đặt hàng, đổi trả'),
+  Topic('accessory', 'Phụ kiện · nguyên phụ liệu', '辅料', 'Trims & accessories', Ico.accessory, Color(0xFF6A4C93), Color(0xFFF0EBF7),
+      'khoá kéo, nút, nhãn, dây, khoen, móc, chỉ, băng dính, mút, phụ liệu giày và may mặc, test phụ liệu'),
   Topic('hsk', 'Từ vựng HSK 1–9', '汉语水平', 'HSK', Ico.cards, Color(0xFFC8372D), Color(0xFFFBEAE8),
       'từ vựng chuẩn HSK 3.0, giao tiếp hằng ngày'),
 ];
@@ -987,12 +1008,12 @@ Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví
   }
 
   /// AI soạn thêm [n] câu cho chủ đề (tối đa 500). Trả về số câu mới.
-  Future<int> generateSentences(Topic t, {int n = 25}) async {
+  Future<int> generateSentences(Topic t, {int n = 40}) async {
     final isZh = lang == 'zh';
     final have = sentencesOf(t.id);
     if (have.length >= sentenceTarget) return 0;
     n = n.clamp(1, sentenceTarget - have.length);
-    final sit = _situations[(have.length ~/ 25) % _situations.length];
+    final sit = _situations[(have.length ~/ 40) % _situations.length];
     final avoid = have.reversed.take(60).map((e) => e.text).join(' | ');
     final prompt = """
 Soạn đúng $n câu ${isZh ? 'tiếng Trung chữ ${zhScript.toUpperCase()}' : 'tiếng Anh'} giao tiếp thực tế, chủ đề "${t.name}" (${t.hint}), tình huống: $sit.

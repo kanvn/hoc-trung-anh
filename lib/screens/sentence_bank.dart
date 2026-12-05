@@ -183,7 +183,7 @@ class _SentenceBankScreenState extends State<SentenceBankScreen> {
                           icon: _busy && !_auto
                               ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                               : const SIcon(Ico.spark, color: Colors.white, size: 18),
-                          label: const Text('AI soạn 25 câu'),
+                          label: const Text('AI soạn 40 câu'),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -218,7 +218,7 @@ class _SentenceBankScreenState extends State<SentenceBankScreen> {
                           padding: const EdgeInsets.all(24),
                           child: Text(
                             all.isEmpty
-                                ? 'Chưa có câu nào. Bấm “AI soạn 25 câu” — mỗi lần AI soạn thêm 25 câu theo một tình huống khác nhau cho tới đủ 500 câu.'
+                                ? 'Chưa có câu nào. Bấm “AI soạn 40 câu” — mỗi lần AI soạn thêm 40 câu theo một tình huống khác nhau cho tới đủ 500 câu.'
                                 : 'Không có câu trong mục này.',
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: C.muted),

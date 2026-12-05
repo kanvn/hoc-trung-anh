@@ -25,8 +25,13 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
     _check();
   }
 
+  static const _sampleCn = '你好！欢迎来我们工厂，今天的样品已经准备好了。';
+  static const _sampleTw = '你好！今天的样品已经好了，要不要先看一下？';
+  String get _sample => s.voiceRegion == 'tw' ? _sampleTw : _sampleCn;
+
   Future<void> _check() async {
     final r = await LocalTts.isReady();
+    if (r) LocalTts.warmUp(sid: s.localVoice, sample: _sample); // mở mô hình sẵn khi vào màn này
     final sz = r ? await LocalTts.sizeOnDisk() : 0;
     if (mounted) {
       setState(() {
@@ -70,7 +75,7 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
     setState(() => _testing = true);
     final src = s.voiceSource;
     s.voiceSource = 'local';
-    await Speaker.say(s.voiceRegion == 'tw' ? '你好！今天的样品已经好了，要不要先看一下？' : '你好！欢迎来我们工厂，今天的样品已经准备好了。', lang: 'zh', wait: true);
+    await Speaker.say(_sample, lang: 'zh', wait: true);
     s.voiceSource = src;
     if (sid != null) s.localVoice = old;
     if (mounted) setState(() => _testing = false);

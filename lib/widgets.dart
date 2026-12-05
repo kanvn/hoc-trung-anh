@@ -204,12 +204,32 @@ class Speaker {
         if (!await LocalTts.isReady()) throw Exception('Chưa tải giọng AI offline — vào Cài đặt → Giọng đọc để tải (1 lần).');
         // giọng mặc định: giọng đã chọn; nhân vật (nhóm chat): mỗi người 1 giọng theo giới tính
         final sid = identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code);
-        final raw = await LocalTts.synth(slow && s.slowSplit ? _split(text) : text, sid: sid, speed: slow ? 0.7 : speed);
-        final f = await AiVoice.boosted(raw, s.voiceVolume);
-        await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
-        await _player.setPlaybackRate(1.0);
-        await _player.play(DeviceFileSource(f.path));
-        if (wait) await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+        // Chia câu dài thành đoạn ngắn: tạo xong đoạn đầu là đọc ngay, các đoạn sau tạo trong lúc đang đọc.
+        final chunks = LocalTts.chunks(slow && s.slowSplit ? _split(text) : text);
+        final sp = slow ? 0.7 : speed;
+        final jobs = [for (final c in chunks) LocalTts.synth(c, sid: sid, speed: sp)];
+        final my = _seq;
+        Future<void> playAll() async {
+          for (final j in jobs) {
+            final raw = await j;
+            if (my != _seq) return; // đã bấm đọc câu khác
+            final f = await AiVoice.boosted(raw, s.voiceVolume);
+            await _player.setVolume(s.voiceVolume.clamp(0.0, 1.0).toDouble());
+            await _player.setPlaybackRate(1.0);
+            await _player.play(DeviceFileSource(f.path));
+            if (jobs.length > 1 || wait) {
+              await _player.onPlayerComplete.first.timeout(const Duration(minutes: 2), onTimeout: () {});
+            }
+          }
+        }
+
+        if (wait || jobs.length == 1) {
+          await jobs.first; // lỗi (chưa mở được mô hình) sẽ rơi xuống giọng máy
+          await playAll();
+        } else {
+          await jobs.first;
+          playAll();
+        }
         return;
       } catch (e) {
         if (_shownError != '$e') {
