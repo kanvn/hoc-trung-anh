@@ -66,6 +66,7 @@ class _PinyinScreenState extends State<PinyinScreen> {
                   ButtonSegment(value: 1, label: Text('Đọc chữ')),
                   ButtonSegment(value: 2, label: Text('Nghe')),
                   ButtonSegment(value: 3, label: Text('Thanh')),
+                  ButtonSegment(value: 4, label: Text('Ghép')),
                 ],
                 selected: {_tab},
                 showSelectedIcon: false,
@@ -74,7 +75,7 @@ class _PinyinScreenState extends State<PinyinScreen> {
             ]),
           ),
           Expanded(
-            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true), _ToneQuiz()]),
+            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true), _ToneQuiz(), _Blend()]),
           ),
         ]),
       ),
@@ -552,5 +553,333 @@ class _ToneQuizState extends State<_ToneQuiz> {
         style: TextStyle(fontSize: 12, color: C.muted, height: 1.5),
       ),
     ]);
+  }
+}
+
+
+// ---------- Ghép âm (thanh mẫu) + vần (vận mẫu) + thanh điệu ----------
+const _bIni = ['', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'zh', 'ch', 'sh', 'r', 'z', 'c', 's', 'y', 'w'];
+const _bFin = [
+  'a', 'o', 'e', 'i', 'u', 'ü', 'ai', 'ei', 'ao', 'ou', 'an', 'en', 'ang', 'eng', 'ong', 'er', //
+  'ia', 'ie', 'iao', 'iu', 'ian', 'in', 'iang', 'ing', 'iong', 'ua', 'uo', 'uai', 'ui', 'un', 'uan', 'uang', 'üe', 'üan', 'ün',
+];
+
+/// Ghép theo quy tắc viết: j/q/x/y + ü → u (ju, xue, yuan).
+String _joinPy(String ini, String fin) {
+  var f = fin;
+  if (['j', 'q', 'x', 'y'].contains(ini) && f.startsWith('ü')) f = 'u${f.substring(1)}';
+  return '$ini$f';
+}
+
+/// Đặt dấu thanh: a/e trước, "ou" → o, còn lại nguyên âm cuối.
+String _markPy(String syl, int tone) {
+  if (tone < 1 || tone > 4) return syl;
+  const m = {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'ü': 'ǖǘǚǜ'};
+  int idx = -1;
+  if (syl.contains('a')) {
+    idx = syl.indexOf('a');
+  } else if (syl.contains('e')) {
+    idx = syl.indexOf('e');
+  } else if (syl.contains('ou')) {
+    idx = syl.indexOf('o');
+  } else {
+    idx = syl.lastIndexOf(RegExp('[iouü]'));
+  }
+  if (idx < 0) return syl;
+  return syl.substring(0, idx) + m[syl[idx]]![tone - 1] + syl.substring(idx + 1);
+}
+
+/// Âm tiết (không dấu, ü = v) + thanh → chữ ví dụ, lấy từ bộ từ HSK (chữ đơn, cấp thấp trước).
+Map<String, HskWord> _sylMap() {
+  final out = <String, HskWord>{};
+  for (final w in Store.i.hsk) {
+    if (w.s.length != 1) continue;
+    final t = toneSeq(w.p);
+    final key = '${plainPinyin(w.p)}${t.isEmpty ? 5 : t.first}';
+    final old = out[key];
+    if (old == null || w.level < old.level) out[key] = w;
+  }
+  return out;
+}
+
+class _Blend extends StatefulWidget {
+  const _Blend();
+  @override
+  State<_Blend> createState() => _BlendState();
+}
+
+class _BlendState extends State<_Blend> {
+  Map<String, HskWord> _map = {};
+  bool _quiz = false;
+  String _ini = 'm', _fin = 'a';
+  int _tone = 1;
+  // chế độ nghe & ghép
+  final _rnd = Random();
+  String? _qKey; // vd. "ma3"
+  String? _pIni, _pFin;
+  int? _pTone;
+  bool? _ok;
+  int _right = 0, _total = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Store.i.ensureHsk().then((_) {
+      if (mounted) setState(() => _map = _sylMap());
+    });
+  }
+
+  String get _plain => plainPinyin(_joinPy(_ini, _fin));
+  HskWord? _char(int tone) => _map['$_plain$tone'];
+  bool get _valid => [1, 2, 3, 4, 5].any((t) => _map.containsKey('$_plain$t'));
+
+  void _say(HskWord? w) {
+    if (w != null) Speaker.say(w.term(Store.i.traditional), lang: 'zh', rate: 0.35);
+  }
+
+  // ----- quiz -----
+  void _nextQ() {
+    final keys = _map.entries.where((e) => e.value.level <= 3 && !e.key.endsWith('5')).map((e) => e.key).toList();
+    if (keys.isEmpty) return;
+    setState(() {
+      _qKey = keys[_rnd.nextInt(keys.length)];
+      _pIni = _pFin = null;
+      _pTone = null;
+      _ok = null;
+    });
+    Future.delayed(const Duration(milliseconds: 250), () => _say(_map[_qKey]));
+  }
+
+  /// Tách đáp án "xue2" → thanh mẫu "x", vần "üe" (theo bảng chọn).
+  (String, String, int) _split(String key) {
+    final tone = int.parse(key.substring(key.length - 1));
+    final plain = key.substring(0, key.length - 1);
+    for (final ini in _bIni.where((e) => e.isNotEmpty).toList()..sort((a, b) => b.length.compareTo(a.length))) {
+      if (plain.startsWith(ini)) {
+        for (final fin in _bFin) {
+          if (plainPinyin(_joinPy(ini, fin)) == plain) return (ini, fin, tone);
+        }
+      }
+    }
+    for (final fin in _bFin) {
+      if (plainPinyin(fin) == plain) return ('', fin, tone);
+    }
+    return ('', plain, tone);
+  }
+
+  Future<void> _check() async {
+    final k = _qKey;
+    if (k == null || _pFin == null || _pTone == null) return;
+    final ans = '${plainPinyin(_joinPy(_pIni ?? '', _pFin!))}$_pTone';
+    final ok = ans == k;
+    setState(() {
+      _ok = ok;
+      _total++;
+      if (ok) _right++;
+    });
+    final w = _map[k]!;
+    await Store.i.addPinyinResult(ok, 'Ghép vần ${w.s} = ${w.p} (ghép: ${_markPy(_joinPy(_pIni ?? '', _pFin!), _pTone!)})');
+  }
+
+  Widget _chips(List<String> items, String? cur, ValueChanged<String> pick, {Color color = C.blue, String empty = '∅'}) => Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final x in items)
+            ChoiceChip(
+              label: Text(x.isEmpty ? empty : x, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: cur == x ? Colors.white : color)),
+              selected: cur == x,
+              selectedColor: color,
+              showCheckmark: false,
+              visualDensity: VisualDensity.compact,
+              onSelected: (_) => pick(x),
+            ),
+        ],
+      );
+
+  Widget _toneRow(int? cur, ValueChanged<int> pick) => Row(children: [
+        for (var t = 1; t <= 5; t++) ...[
+          Expanded(
+            child: OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(40, 46),
+                padding: EdgeInsets.zero,
+                backgroundColor: cur == t ? toneColor(t).withValues(alpha: .15) : null,
+                side: BorderSide(color: cur == t ? toneColor(t) : C.line, width: cur == t ? 2 : 1),
+              ),
+              onPressed: () => pick(t),
+              child: Text(t == 5 ? 'nhẹ' : ['ˉ', 'ˊ', 'ˇ', 'ˋ'][t - 1], style: TextStyle(fontSize: t == 5 ? 13 : 22, color: toneColor(t))),
+            ),
+          ),
+          if (t < 5) const SizedBox(width: 6),
+        ],
+      ]);
+
+  @override
+  Widget build(BuildContext context) {
+    if (_map.isEmpty) return const Center(child: CircularProgressIndicator());
+    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+      SegmentedButton<bool>(
+        segments: const [ButtonSegment(value: false, label: Text('Tự ghép & nghe')), ButtonSegment(value: true, label: Text('Nghe rồi ghép'))],
+        selected: {_quiz},
+        showSelectedIcon: false,
+        onSelectionChanged: (v) {
+          setState(() => _quiz = v.first);
+          if (_quiz && _qKey == null) _nextQ();
+        },
+      ),
+      const SizedBox(height: 12),
+      if (!_quiz) ..._builder() else ..._quizView(),
+    ]);
+  }
+
+  List<Widget> _builder() {
+    final syl = _joinPy(_ini, _fin);
+    final w = _char(_tone);
+    return [
+      Panel(
+        padding: const EdgeInsets.all(16),
+        child: Column(children: [
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(_ini.isEmpty ? '∅' : _ini, style: const TextStyle(fontSize: 22, color: C.blue, fontWeight: FontWeight.w700)),
+            const Text('  +  ', style: TextStyle(fontSize: 18, color: C.muted)),
+            Text(_fin, style: const TextStyle(fontSize: 22, color: C.red, fontWeight: FontWeight.w700)),
+            const Text('  +  ', style: TextStyle(fontSize: 18, color: C.muted)),
+            Text(_tone == 5 ? 'nhẹ' : 'thanh $_tone', style: TextStyle(fontSize: 16, color: toneColor(_tone), fontWeight: FontWeight.w700)),
+          ]),
+          const SizedBox(height: 6),
+          Text(_markPy(syl, _tone), style: TextStyle(fontSize: 46, fontWeight: FontWeight.w700, color: toneColor(_tone))),
+          if (!_valid)
+            const Text('Âm này không có trong tiếng phổ thông (hoặc rất hiếm).', textAlign: TextAlign.center, style: TextStyle(color: C.red, fontSize: 13))
+          else if (w == null)
+            const Text('Có âm này nhưng chưa có chữ ví dụ ở thanh này — thử thanh khác.', textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 13))
+          else
+            InkWell(
+              onTap: () => _say(w),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Column(children: [
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(w.term(Store.i.traditional), style: const TextStyle(fontSize: 34)),
+                    const SizedBox(width: 8),
+                    const SIcon(Ico.speaker, color: C.red),
+                  ]),
+                  Text(w.en, maxLines: 2, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: C.muted)),
+                ]),
+              ),
+            ),
+          if (_valid) ...[
+            const SizedBox(height: 8),
+            // đủ 4 thanh của âm này
+            Row(children: [
+              for (var t = 1; t <= 4; t++)
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      setState(() => _tone = t);
+                      _say(_char(t));
+                    },
+                    child: Column(children: [
+                      Text(_markPy(syl, t), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: toneColor(t))),
+                      Text(_char(t)?.term(Store.i.traditional) ?? '—', style: const TextStyle(fontSize: 16)),
+                    ]),
+                  ),
+                ),
+            ]),
+          ],
+        ]),
+      ),
+      const SizedBox(height: 12),
+      const Text('THANH MẪU (âm đầu) — ∅ = không có', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _chips(_bIni, _ini, (x) {
+        setState(() => _ini = x);
+        _say(_char(_tone));
+      }),
+      const SizedBox(height: 12),
+      const Text('VẬN MẪU (vần)', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _chips(_bFin, _fin, (x) {
+        setState(() => _fin = x);
+        _say(_char(_tone));
+      }, color: C.red),
+      const SizedBox(height: 12),
+      const Text('THANH ĐIỆU', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _toneRow(_tone, (t) {
+        setState(() => _tone = t);
+        _say(_char(t));
+      }),
+      const SizedBox(height: 12),
+      Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: const Color(0xFFFFF8EC), borderRadius: BorderRadius.circular(14)),
+        child: const Text(
+          'Quy tắc ghép: j, q, x, y đi với ü thì bỏ 2 chấm (ju, xue, yuan). iu = iou, ui = uei, un = uen. '
+          'Dấu thanh đặt trên a/e trước, "ou" đặt trên o, còn lại đặt trên nguyên âm cuối (guǐ, liù).',
+          style: TextStyle(fontSize: 12, height: 1.5, color: Color(0xFF5A3A00)),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _quizView() {
+    final k = _qKey;
+    if (k == null) return [const Center(child: CircularProgressIndicator())];
+    final w = _map[k]!;
+    final ans = _split(k);
+    final done = _ok != null;
+    return [
+      Panel(
+        padding: const EdgeInsets.all(16),
+        child: Column(children: [
+          Text(_total == 0 ? 'Nghe âm rồi ghép: âm đầu + vần + thanh' : 'Đúng $_right / $_total', style: const TextStyle(color: C.muted, fontSize: 13)),
+          const SizedBox(height: 10),
+          if (!done)
+            IconButton.filled(
+              iconSize: 36,
+              style: IconButton.styleFrom(backgroundColor: C.redBg, minimumSize: const Size(76, 76)),
+              onPressed: () => _say(w),
+              icon: const SIcon(Ico.speaker, color: C.red, size: 36),
+            )
+          else ...[
+            Text(w.term(Store.i.traditional), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700)),
+            PinyinText(w.p, size: 24, weight: FontWeight.w700),
+            Text('= ${ans.$1.isEmpty ? '∅' : ans.$1} + ${ans.$2} + thanh ${ans.$3}', style: const TextStyle(fontSize: 13, color: C.muted)),
+          ],
+          const SizedBox(height: 8),
+          Text(
+            _markPy(_joinPy(_pIni ?? '', _pFin ?? '?'), _pTone ?? 0),
+            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w700, color: _pTone == null ? C.muted : toneColor(_pTone!)),
+          ),
+        ]),
+      ),
+      const SizedBox(height: 12),
+      const Text('Âm đầu', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _chips(_bIni, _pIni, (x) {
+        if (!done) setState(() => _pIni = x);
+      }),
+      const SizedBox(height: 10),
+      const Text('Vần', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _chips(_bFin, _pFin, (x) {
+        if (!done) setState(() => _pFin = x);
+      }, color: C.red),
+      const SizedBox(height: 10),
+      const Text('Thanh', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.muted)),
+      const SizedBox(height: 6),
+      _toneRow(_pTone, (t) {
+        if (!done) setState(() => _pTone = t);
+      }),
+      const SizedBox(height: 12),
+      if (!done)
+        FilledButton(onPressed: _pFin == null || _pTone == null ? null : _check, child: const Text('Kiểm tra'))
+      else ...[
+        Text(_ok! ? 'Đúng rồi!' : 'Chưa đúng — đáp án: ${w.p}', textAlign: TextAlign.center, style: TextStyle(color: _ok! ? C.green : C.red, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 8),
+        FilledButton(onPressed: _nextQ, child: const Text('Câu tiếp')),
+      ],
+    ];
   }
 }

@@ -9,7 +9,7 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Chủ đề**: Công ty, Bán hàng, Sản xuất, Giày, Vải, Thực phẩm, Dung môi, Lab/QA, **Hệ thống ISO, Kiểm xưởng, Bán vải, Bán thực phẩm, Nhựa, Túi xách · ba lô, Bán giày, Phụ kiện**, HSK.
 - **Kho 500 câu mỗi chủ đề**: AI soạn dần 40 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
 - **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, trầm/bổng, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
-- **Luyện pinyin & viết**: bảng thanh mẫu, vận mẫu, 4 thanh (chạm để nghe); nhìn chữ Hán → gõ pinyin; nghe → gõ pinyin (gõ số hoặc bấm nút dấu thanh); sai tự ghi sổ lỗi; luyện viết theo thứ tự nét.
+- **Luyện pinyin & viết**: bảng thanh mẫu, vận mẫu, 4 thanh (chạm để nghe); **ghép âm + vần + thanh** (tự ghép, xem chữ ví dụ, nghe đủ 4 thanh; hoặc nghe rồi ghép để kiểm tra); nhìn chữ Hán → gõ pinyin; nghe → gõ pinyin (gõ số hoặc bấm nút dấu thanh); sai tự ghi sổ lỗi; luyện viết theo thứ tự nét.
 - **Gia sư 3 phần** (Hội thoại): mỗi lượt AI (1) sửa lỗi câu vừa nói, (2) trả lời tự nhiên kèm pinyin, (3) hỏi một câu mở để nói tiếp; có chế độ "Giáo viên bản xứ · nói chuyện tự do".
 - **Từ vựng HSK 3.0 có sẵn** (10.969 từ, cấp 1–6 và 7–9, không cần mạng): tìm theo chữ/pinyin/tiếng Anh, "Học 20 từ" đưa vào thẻ (có API key thì AI thêm nghĩa Việt + câu ví dụ). Dữ liệu: drkameleon/complete-hsk-vocabulary (MIT).
 - **Pinyin tô màu theo thanh** ở mọi màn hình (1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương).
