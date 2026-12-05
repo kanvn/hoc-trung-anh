@@ -44,9 +44,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   // ----- Giọng máy -----
   List<Map<String, String>> _devVoices = [];
+  String _vkey = Store.i.voice.key; // khoá giọng thực dùng (thiếu Đài Loan → đại lục)
   Future<void> _loadVoices() async {
-    final l = await Speaker.voicesFor(s.voice.locale);
-    if (mounted) setState(() => _devVoices = l);
+    final e = await Speaker.effective(s.voice);
+    final l = await Speaker.voicesFor(e.locale);
+    if (mounted) {
+      setState(() {
+        _devVoices = l;
+        _vkey = e.key;
+      });
+    }
   }
 
   @override
@@ -619,7 +626,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const Text('Giọng của máy (tuỳ chọn)', style: TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),
               DropdownButtonFormField<String>(
-                value: _devVoices.any((v) => '${v['name']}|${v['locale']}' == s.voiceNames[s.voice.key]) ? s.voiceNames[s.voice.key] : '',
+                value: _devVoices.any((v) => '${v['name']}|${v['locale']}' == s.voiceNames[_vkey]) ? s.voiceNames[_vkey] : '',
                 isExpanded: true,
                 items: [
                   const DropdownMenuItem(value: '', child: Text('Tự động chọn theo nam / nữ')),
@@ -634,9 +641,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: (v) {
                   setState(() {
                     if (v == null || v.isEmpty) {
-                      s.voiceNames.remove(s.voice.key);
+                      s.voiceNames.remove(_vkey);
                     } else {
-                      s.voiceNames[s.voice.key] = v;
+                      s.voiceNames[_vkey] = v;
                     }
                   });
                   s.saveSettings();
@@ -647,7 +654,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Expanded(
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46)),
-                    onPressed: () => Speaker.say(s.voiceRegion == 'tw' ? '你好！今天的样品已经好了，要不要先看一下？' : '你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh'),
+                    onPressed: () async {
+                      await Speaker.say(s.voiceRegion == 'tw' ? '你好！今天的样品已经好了，要不要先看一下？' : '你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh');
+                      if (mounted) setState(() {});
+                    },
                     icon: const Icon(Icons.play_arrow),
                     label: const Text('Nghe thử'),
                   ),
@@ -657,7 +667,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                   _devVoices.isEmpty
                       ? 'Máy chưa có giọng ${s.voiceRegion == 'tw' ? 'Đài Loan (zh-TW)' : 'Trung Quốc (zh-CN)'}. Vào Cài đặt Android → Đầu ra văn bản sang lời nói → Google → tải gói giọng tiếng Trung.'
-                      : 'Máy có ${_devVoices.length} giọng cho vùng này. Vẫn rè? Chọn giọng khác ở trên, hoặc cài "Dịch vụ lời nói của Google" và tải gói giọng tiếng Trung chất lượng cao.',
+                      : '${_vkey != s.voice.key ? 'Máy không có giọng ${VoiceProfile.regionNames[s.voiceRegion]} → dùng giọng phổ thông đại lục. ' : ''}'
+                        '${Speaker.lastDeviceVoice.isNotEmpty ? 'Vừa đọc bằng: ${Speaker.lastDeviceVoice}. ' : ''}'
+                        'Máy có ${_devVoices.length} giọng cho vùng này. Vẫn rè? Chọn giọng khác ở trên, hoặc cài "Dịch vụ lời nói của Google" và tải gói giọng tiếng Trung chất lượng cao.',
                   style: const TextStyle(fontSize: 12, color: C.muted)),
               ] else ...[
                 const SizedBox(height: 10),
@@ -682,6 +694,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           if (desc.startsWith('Nữ')) s.voiceGender = 'f';
                         });
                         s.saveSettings();
+                        _loadVoices();
                       },
                     ),
                   ),
@@ -689,7 +702,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 6),
                 Text(
                     s.voiceSource == 'gemini'
-                        ? 'Gemini miễn phí chỉ khoảng 10 câu/ngày (câu đã nghe được lưu lại, nghe lại không tốn lượt). Hết lượt app tự đọc bằng giọng máy.'
+                        ? 'Gemini miễn phí chỉ khoảng 10 câu/ngày (câu đã nghe được lưu lại, nghe lại không tốn lượt). Hết lượt app tự đọc bằng giọng máy (vẫn theo nam/nữ đã chọn) — nên chọn luôn giọng máy nam/nữ ở chế độ "Máy".'
                         : 'ChatGPT tính phí theo số chữ (rất rẻ cho câu ngắn), cần key OpenAI có nạp tiền.',
                     style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
                 const SizedBox(height: 10),

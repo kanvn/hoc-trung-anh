@@ -96,9 +96,9 @@ class Speaker {
     if (g.contains('female')) return 'f';
     if (g.contains('male')) return 'm';
     final n = (v['name'] ?? '').toLowerCase();
-    const male = ['ccd', 'ctd', 'li-mu', 'limu', 'yunxi', 'yunyang', 'yunjian', 'yunhao', 'zhiwei', 'kangkang',
+    const male = ['smtm', '-m0', '_m0', 'ccd', 'ctd', 'xiaogang', 'yunye', 'yunze', 'li-mu', 'limu', 'yunxi', 'yunyang', 'yunjian', 'yunhao', 'zhiwei', 'kangkang',
       'iol', 'iom', 'tpd', 'sfg', 'daniel', 'aaron', 'fred', 'alex', 'tom', 'rishi', 'eddy', 'reed', 'rocko', 'grandpa'];
-    const female = ['ccc', 'cce', 'ctc', 'cte', 'tingting', 'ting-ting', 'meijia', 'mei-jia', 'yu-shu', 'yushu', 'sinji',
+    const female = ['smtf', '-f0', '_f0', 'ccc', 'cce', 'ctc', 'cte', 'ssa', 'tingting', 'ting-ting', 'meijia', 'mei-jia', 'yu-shu', 'yushu', 'sinji',
       'xiaoxiao', 'xiaoyi', 'hanhan', 'yating', 'huihui', 'samantha', 'karen', 'moira', 'tessa', 'sfb', 'tpc', 'tpf', 'grandma'];
     if (n.contains('female') || female.any(n.contains)) return 'f';
     if (n.contains('male') || male.any(n.contains)) return 'm';
@@ -115,12 +115,26 @@ class Speaker {
     return 300;
   }
 
+  /// Vùng giọng thật sự dùng: thiếu giọng Đài Loan / Hồng Kông thì dùng giọng đại lục.
+  static Future<({String locale, String key})> effective(VoiceProfile v) async {
+    if (v.locale != 'zh-CN' && (await voicesFor(v.locale)).isEmpty && (await voicesFor('zh-CN')).isNotEmpty) {
+      return (locale: 'zh-CN', key: 'cn-${v.gender}');
+    }
+    return (locale: v.locale, key: v.key);
+  }
+
+  static String? _lastPicked;
+
+  /// Giọng máy vừa dùng (hiện trong Cài đặt để dễ kiểm tra).
+  static String lastDeviceVoice = '';
+
   /// Chọn giọng; matched = đúng giới tính (khỏi phải bóp cao độ).
   static Future<({Map<String, String> voice, bool matched})?> _pick(String locale, String key, String gender) async {
     final s = Store.i;
     final chosen = s.voiceNames[key];
     if (chosen != null && chosen.contains('|')) {
       final p = chosen.split('|');
+      _lastPicked = p[0];
       return (voice: {'name': p[0], 'locale': p[1]}, matched: true);
     }
     final list = await voicesFor(locale);
@@ -135,6 +149,7 @@ class Speaker {
       return q != 0 ? q : local(a).compareTo(local(b));
     });
     final v = pool.first;
+    _lastPicked = v['name'];
     return (voice: {'name': v['name'] ?? '', 'locale': v['locale'] ?? locale}, matched: same.isNotEmpty);
   }
 
@@ -219,9 +234,10 @@ class Speaker {
     var locale = lang == 'zh' ? v.locale : 'en-US';
     var key = lang == 'zh' ? v.key : 'en-${v.gender}';
     // Máy không có giọng Đài Loan / Hồng Kông → đọc bằng giọng phổ thông đại lục (vẫn đúng tiếng Trung)
-    if (lang == 'zh' && locale != 'zh-CN' && (await voicesFor(locale)).isEmpty && (await voicesFor('zh-CN')).isNotEmpty) {
-      locale = 'zh-CN';
-      key = 'cn-${v.gender}';
+    if (lang == 'zh') {
+      final e = await effective(v);
+      locale = e.locale;
+      key = e.key;
     }
     if (s.ttsEngine.isNotEmpty && s.ttsEngine != _engineSet) {
       try {
@@ -244,8 +260,11 @@ class Speaker {
     await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
     // Chỉnh cao độ nhiều làm giọng máy bị rè → giữ trong khoảng hẹp.
     var p = s.voicePitch;
-    if (!s.naturalVoice) p *= (pitch ?? v.pitch) * (matched ? 1.0 : v.genderShift);
-    await _tts.setPitch(p.clamp(0.85, 1.2).toDouble());
+    if (!s.naturalVoice) p *= (pitch ?? v.pitch);
+    // máy không có giọng đúng giới tính → hạ / nâng cao độ để vẫn ra giọng nam / nữ
+    if (!matched) p *= v.gender == 'm' ? 0.8 : 1.08;
+    await _tts.setPitch(p.clamp(0.7, 1.25).toDouble());
+    lastDeviceVoice = '${_lastPicked ?? 'giọng mặc định'}${matched ? '' : ' (máy không có giọng ${v.gender == 'm' ? 'nam' : 'nữ'} → chỉnh cao độ)'}';
     await _tts.speak(slow && s.slowSplit && lang == 'zh' ? _split(text) : text);
   }
 

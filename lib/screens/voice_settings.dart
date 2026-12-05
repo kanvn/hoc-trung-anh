@@ -81,8 +81,11 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     _count();
   }
 
+  String _vkey = Store.i.voice.key; // khoá giọng thực dùng (thiếu Đài Loan → đại lục)
   Future<void> _load() async {
-    final v = await Speaker.voicesFor(s.voice.locale);
+    final ef = await Speaker.effective(s.voice);
+    _vkey = ef.key;
+    final v = await Speaker.voicesFor(ef.locale);
     final e = await Speaker.engines();
     if (mounted) {
       setState(() {
@@ -352,10 +355,10 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 value: '',
-                groupValue: s.voiceNames[s.voice.key] ?? '',
+                groupValue: s.voiceNames[_vkey] ?? '',
                 title: const Text('Tự chọn theo nam / nữ'),
                 onChanged: (_) {
-                  s.voiceNames.remove(s.voice.key);
+                  s.voiceNames.remove(_vkey);
                   _save();
                 },
               ),
@@ -364,7 +367,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   dense: true,
                   value: '${v['name']}|${v['locale']}',
-                  groupValue: s.voiceNames[s.voice.key] ?? '',
+                  groupValue: s.voiceNames[_vkey] ?? '',
                   title: Text('${v['name']}', overflow: TextOverflow.ellipsis),
                   subtitle: Text([
                     if (Speaker.guessGender(v) != null) Speaker.guessGender(v) == 'f' ? 'nữ' : 'nam',
@@ -375,22 +378,22 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                     tooltip: 'Nghe giọng này',
                     icon: const Icon(Icons.play_circle_outline),
                     onPressed: () {
-                      final old = s.voiceNames[s.voice.key];
-                      s.voiceNames[s.voice.key] = '${v['name']}|${v['locale']}';
+                      final old = s.voiceNames[_vkey];
+                      s.voiceNames[_vkey] = '${v['name']}|${v['locale']}';
                       final src = s.voiceSource;
                       s.voiceSource = 'device';
                       Speaker.say(_sample[s.voiceRegion] ?? _sample['cn']!, lang: 'zh').whenComplete(() {
                         s.voiceSource = src;
                         if (old == null) {
-                          s.voiceNames.remove(s.voice.key);
+                          s.voiceNames.remove(_vkey);
                         } else {
-                          s.voiceNames[s.voice.key] = old;
+                          s.voiceNames[_vkey] = old;
                         }
                       });
                     },
                   ),
                   onChanged: (x) {
-                    if (x != null) s.voiceNames[s.voice.key] = x;
+                    if (x != null) s.voiceNames[_vkey] = x;
                     _save();
                   },
                 ),
