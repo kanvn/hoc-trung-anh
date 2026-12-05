@@ -680,6 +680,30 @@ class Store extends ChangeNotifier {
   // ----- Bài học AI hằng ngày -----
   Map<String, dynamic>? todayLesson() => lessons['${today()}|$lang'] as Map<String, dynamic>?;
 
+  /// Pinyin tự động (offline) theo bộ từ HSK + thẻ: "测试报告" -> "cèshì bàogào".
+  String autoPinyin(String text) {
+    if (hsk.isEmpty) return '';
+    final out = StringBuffer();
+    for (final t in segmentOffline(text)) {
+      final p = '${t['p']}';
+      if (p.isNotEmpty) {
+        if (out.isNotEmpty) out.write(' ');
+        out.write(p);
+      } else {
+        final w = '${t['w']}'.trim();
+        // dấu câu Trung → dấu câu Latin, bỏ chữ Hán không tra được
+        final punct = w.replaceAll('，', ',').replaceAll('。', '.').replaceAll('？', '?').replaceAll('！', '!').replaceAll(RegExp(r'[\u3400-\u9fff]'), '');
+        out.write(punct);
+      }
+    }
+    return out.toString().trim();
+  }
+
+  Map<String, String> _withPinyin(Map<String, String> m) {
+    if (lang == 'zh' && (m['reading'] ?? '').isEmpty) return {...m, 'reading': autoPinyin(m['text'] ?? '')};
+    return m;
+  }
+
   /// Có dùng AI được không (có key và không bật chế độ offline).
   bool get aiOn => apiKey.isNotEmpty && !offlineMode;
 
@@ -698,7 +722,7 @@ class Store extends ChangeNotifier {
     ];
     if (pool.isEmpty && topic.isNotEmpty) return offlineSentences('', n);
     pool.shuffle(rnd);
-    return pool.take(n).toList();
+    return pool.take(n).map(_withPinyin).toList();
   }
 
   /// Hội thoại mẫu có sẵn (từ bài học cũ, hoặc ghép câu trong kho) — dùng cho hội thoại offline.
@@ -712,7 +736,7 @@ class Store extends ChangeNotifier {
     if (pick != null) {
       return [
         for (final d in pick['dialogue'] as List)
-          if (d is Map) {'text': '${d['text']}', 'reading': '${d['reading'] ?? ''}', 'vi': '${d['vi'] ?? ''}'}
+          if (d is Map) _withPinyin({'text': '${d['text']}', 'reading': '${d['reading'] ?? ''}', 'vi': '${d['vi'] ?? ''}'})
       ];
     }
     return [for (final x in offlineSentences(topic, 8)) x];

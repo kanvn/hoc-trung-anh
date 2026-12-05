@@ -358,8 +358,10 @@ Luôn trả về JSON:
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(m.text, style: TextStyle(fontSize: 16, height: 1.45, color: m.me ? Colors.white : C.ink)),
-            if (!m.me && m.reading.isNotEmpty && Store.i.showPinyin)
-              Padding(padding: const EdgeInsets.only(top: 4), child: PinyinText(m.reading, size: 12)),
+            if (!m.me && Store.i.showPinyin && _lang == 'zh' && (m.reading.isNotEmpty || Store.i.autoPinyin(m.text).isNotEmpty))
+              Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: PinyinText(m.reading.isNotEmpty ? m.reading : Store.i.autoPinyin(m.text), size: 12)),
             if (!m.me && m.vi.isNotEmpty) Text(m.vi, style: const TextStyle(fontSize: 12, color: C.muted)),
             if (!m.me)
               Align(
@@ -388,7 +390,12 @@ Luôn trả về JSON:
             const Text('Câu hỏi cho anh', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.blue)),
             const SizedBox(height: 2),
             Text(m.question, style: const TextStyle(fontSize: 16, height: 1.45)),
-            if (Store.i.showPinyin && m.qReading.isNotEmpty) PinyinText(m.qReading, size: 12),
+            if (Store.i.showPinyin && _lang == 'zh')
+              Builder(builder: (_) {
+                final q = m.question.replaceFirst('Gợi ý: ', '');
+                final py = m.qReading.isNotEmpty ? m.qReading : Store.i.autoPinyin(q);
+                return py.isEmpty ? const SizedBox() : PinyinText(py, size: 12);
+              }),
             if (m.qVi.isNotEmpty) Text(m.qVi, style: const TextStyle(fontSize: 12, color: C.muted)),
             Align(
               alignment: Alignment.centerRight,
