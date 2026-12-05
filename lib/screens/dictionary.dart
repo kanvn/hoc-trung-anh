@@ -167,7 +167,7 @@ JSON: {"entries":[{"term":"${zh ? 'chữ Hán' : 'từ tiếng Anh'}","reading":
                 onTap: () => Speaker.say('${x['text']}', lang: s.lang),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('${x['text']}', style: const TextStyle(fontSize: 15)),
-                  if (s.showPinyin && '${x['reading'] ?? ''}'.isNotEmpty) Text('${x['reading']}', style: const TextStyle(fontSize: 12, color: C.muted)),
+                  if (s.showPinyin && '${x['reading'] ?? ''}'.isNotEmpty) PinyinText('${x['reading']}', size: 12),
                   Text('${x['vi']}', style: const TextStyle(fontSize: 12, color: C.muted)),
                 ]),
               ),
@@ -224,7 +224,7 @@ JSON: {"entries":[{"term":"${zh ? 'chữ Hán' : 'từ tiếng Anh'}","reading":
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(c.term, style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700)),
-            Text(c.reading, style: TextStyle(color: zh ? C.red : C.blue, fontWeight: FontWeight.w600)),
+            PinyinText(c.reading, weight: FontWeight.w600, color: zh ? C.red : C.blue),
             Text('${c.vi} · ${c.other}'),
             if (c.ex.isNotEmpty) ...[const SizedBox(height: 8), Text(c.ex), Text(c.exVi, style: const TextStyle(color: C.muted, fontSize: 12))],
             const SizedBox(height: 12),

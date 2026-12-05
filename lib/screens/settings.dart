@@ -360,6 +360,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const Divider(height: 1),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
+                title: const Text('Tô màu pinyin theo thanh', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text.rich(TextSpan(style: TextStyle(fontSize: 12), children: [
+                  TextSpan(text: 'mā ', style: TextStyle(color: Color(0xFFD32F2F), fontWeight: FontWeight.w700)),
+                  TextSpan(text: 'má ', style: TextStyle(color: Color(0xFFE07A00), fontWeight: FontWeight.w700)),
+                  TextSpan(text: 'mǎ ', style: TextStyle(color: Color(0xFF2E8B3D), fontWeight: FontWeight.w700)),
+                  TextSpan(text: 'mà ', style: TextStyle(color: Color(0xFF1E5BD8), fontWeight: FontWeight.w700)),
+                  TextSpan(text: 'ma — thanh 1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương'),
+                ])),
+                value: s.toneColor,
+                onChanged: (v) {
+                  setState(() => s.toneColor = v);
+                  s.saveSettings();
+                },
+              ),              const Divider(height: 1),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
                 secondary: const SIcon(Ico.cards, color: C.red, size: 20),
                 title: const Text('Ôn tập mỗi khi mở app', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                 subtitle: const Text('Có thẻ đến hạn thì mở thẳng màn hình ôn thẻ', style: TextStyle(fontSize: 12)),

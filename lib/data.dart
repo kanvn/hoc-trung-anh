@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'gemini.dart';
@@ -71,7 +72,19 @@ const topics = <Topic>[
       'dung môi, keo, MSDS/SDS, RSL, VOC, lưu kho hoá chất, an toàn'),
   Topic('qa', 'Lab · QA/QC · ISO', '质检', 'Quality', Ico.qa, Color(0xFF3A3A44), Color(0xFFEDEDF0),
       'phòng lab, test vật liệu, kiểm hàng, AQL, ISO, báo cáo test'),
+  Topic('hsk', 'Từ vựng HSK 1–9', '汉语水平', 'HSK', Ico.cards, Color(0xFFC8372D), Color(0xFFFBEAE8),
+      'từ vựng chuẩn HSK 3.0, giao tiếp hằng ngày'),
 ];
+
+// ---------- Bộ từ HSK 3.0 có sẵn (offline, nguồn: complete-hsk-vocabulary, MIT) ----------
+class HskWord {
+  final String s, t, p, en;
+  final int level; // 1–6, 7 = HSK 7–9
+  const HskWord(this.s, this.t, this.p, this.en, this.level);
+  String term(bool trad) => trad ? t : s;
+}
+
+String hskLevelName(int l) => l >= 7 ? 'HSK 7–9' : 'HSK $l';
 
 Topic topicById(String id) => topics.firstWhere((t) => t.id == id, orElse: () => topics.first);
 
@@ -258,6 +271,7 @@ class Store extends ChangeNotifier {
   double voicePitch = 1.0; // <1 trầm, >1 bổng
   bool reviewOnOpen = true; // mở app là vào ôn thẻ
   bool pinyinStrict = true; // chấm cả thanh điệu
+  bool toneColor = true; // tô màu pinyin theo thanh
   int pinyinRight = 0, pinyinTotal = 0;
   Map<String, String> voiceNames = {}; // 'cn-f' -> 'tên giọng|locale'
   Map<String, String> personaVoices = {}; // tên nhân vật -> 'cn-m-young'
@@ -317,6 +331,7 @@ class Store extends ChangeNotifier {
     voicePitch = _p.getDouble('voicePitch') ?? 1.0;
     reviewOnOpen = _p.getBool('reviewOnOpen') ?? true;
     pinyinStrict = _p.getBool('pinyinStrict') ?? true;
+    toneColor = _p.getBool('toneColor') ?? true;
     pinyinRight = _p.getInt('pinyinRight') ?? 0;
     pinyinTotal = _p.getInt('pinyinTotal') ?? 0;
     voiceNames = Map<String, String>.from(jsonDecode(_p.getString('voiceNames') ?? '{}'));
@@ -390,6 +405,7 @@ class Store extends ChangeNotifier {
     await _p.setDouble('voicePitch', voicePitch);
     await _p.setBool('reviewOnOpen', reviewOnOpen);
     await _p.setBool('pinyinStrict', pinyinStrict);
+    await _p.setBool('toneColor', toneColor);
     await _p.setString('voiceNames', jsonEncode(voiceNames));
     await _p.setString('personaVoices', jsonEncode(personaVoices));
     await _p.setString('tutorName', tutorName);
@@ -668,6 +684,101 @@ Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","v
     }
     await appendNotebook(md.toString());
     return n2;
+  }
+
+  // ----- Bộ từ HSK (offline) -----
+  List<HskWord> hsk = [];
+  final Map<String, HskWord> _hskMap = {};
+  Future<void>? _hskLoading;
+
+  Future<void> ensureHsk() => _hskLoading ??= () async {
+        try {
+          final raw = await rootBundle.loadString('assets/hsk.json');
+          hsk = [
+            for (final e in jsonDecode(raw) as List)
+              HskWord('${e[0]}', '${e[1]}', '${e[2]}', '${e[3]}', e[4] as int)
+          ];
+          for (final w in hsk) {
+            _hskMap.putIfAbsent(w.s, () => w);
+            _hskMap.putIfAbsent(w.t, () => w);
+          }
+          notifyListeners();
+        } catch (_) {}
+      }();
+
+  HskWord? hskWord(String term) => _hskMap[term];
+  int? hskLevelOf(String term) => _hskMap[term]?.level;
+  List<HskWord> hskOf(int level) => hsk.where((w) => w.level == level).toList();
+  bool hskAdded(HskWord w) => cards.any((c) => c.lang == 'zh' && (c.term == w.s || c.term == w.t));
+
+  /// Thêm [n] từ HSK chưa học vào thẻ. Có API key thì nhờ AI dịch nghĩa Việt + câu ví dụ, không thì dùng nghĩa tiếng Anh.
+  Future<int> addHskWords(int level, {int n = 20}) async {
+    await ensureHsk();
+    final picked = hskOf(level).where((w) => !hskAdded(w)).take(n).toList();
+    if (picked.isEmpty) return 0;
+    Map<String, dynamic> extra = {};
+    if (apiKey.isNotEmpty) {
+      try {
+        final j = await ai.askJson('''
+Cho người Việt học tiếng Trung (chữ $zhScript). Với mỗi từ sau, cho nghĩa tiếng Việt ngắn gọn và 1 câu ví dụ đơn giản (trình độ ${hskLevelName(level)}), ưu tiên ngữ cảnh đời thường / công việc.
+Từ: ${picked.map((w) => w.term(traditional)).join('、')}
+Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví dụ chữ $zhScript","exVi":"dịch câu ví dụ"}]}''', temperature: 0.4);
+        for (final e in Gemini.asList(j)) {
+          if (e is Map) extra['${e['term']}'] = e;
+        }
+      } catch (_) {}
+    }
+    final list = [
+      for (final w in picked)
+        VCard(
+          id: 'zh:${w.term(traditional)}',
+          lang: 'zh',
+          topic: 'hsk',
+          term: w.term(traditional),
+          reading: w.p,
+          vi: '${extra[w.term(traditional)]?['vi'] ?? w.en}',
+          other: w.en,
+          ex: '${extra[w.term(traditional)]?['ex'] ?? ''}',
+          exVi: '${extra[w.term(traditional)]?['exVi'] ?? ''}',
+        )
+    ];
+    return addCards(list);
+  }
+
+  /// Tách từ offline theo bộ từ HSK + thẻ của mình (khớp dài nhất), gắn pinyin.
+  List<Map<String, dynamic>> segmentOffline(String text) {
+    final mine = {for (final c in cards) if (c.lang == 'zh') c.term: c};
+    final out = <Map<String, dynamic>>[];
+    final chars = text.characters.toList();
+    var i = 0;
+    final han = RegExp(r'[\u3400-\u9fff]');
+    while (i < chars.length) {
+      if (!han.hasMatch(chars[i])) {
+        // gom dấu câu / chữ Latin lại thành 1 token
+        final b = StringBuffer();
+        while (i < chars.length && !han.hasMatch(chars[i])) {
+          b.write(chars[i]);
+          i++;
+        }
+        out.add({'w': b.toString(), 'p': '', 'vi': ''});
+        continue;
+      }
+      var len = 1;
+      for (var L = 6; L >= 1; L--) {
+        if (i + L > chars.length) continue;
+        final cand = chars.sublist(i, i + L).join();
+        if (mine.containsKey(cand) || _hskMap.containsKey(cand)) {
+          len = L;
+          break;
+        }
+      }
+      final w = chars.sublist(i, i + len).join();
+      final c = mine[w];
+      final h = _hskMap[w];
+      out.add({'w': w, 'p': c?.reading ?? h?.p ?? '', 'vi': c?.vi ?? '', 'en': h?.en ?? c?.other ?? ''});
+      i += len;
+    }
+    return out;
   }
 
   // ----- Luyện pinyin -----

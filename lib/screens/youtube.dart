@@ -138,7 +138,7 @@ JSON: {"title":"tên video tiếng Việt ngắn","lines":[{"start":giây bắt 
             SpeakButton(text, lang: Store.i.lang, size: 36),
           ]),
           if (!hidden && Store.i.showPinyin && '${l['reading'] ?? ''}'.isNotEmpty)
-            Text('${l['reading']}', style: const TextStyle(fontSize: 12, color: C.muted)),
+            PinyinText('${l['reading']}', size: 12),
           if (!hidden) Text('${l['vi']}', style: const TextStyle(fontSize: 13)),
           if (_open == i || _hideText) ...[
             const SizedBox(height: 8),

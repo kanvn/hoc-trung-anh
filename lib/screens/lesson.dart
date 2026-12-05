@@ -30,7 +30,7 @@ class LessonScreen extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('${w['term']}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                      Text('${w['reading']}', style: TextStyle(color: lang == 'zh' ? C.red : C.blue, fontWeight: FontWeight.w600)),
+                      PinyinText('${w['reading']}', weight: FontWeight.w600, color: lang == 'zh' ? C.red : C.blue),
                       Text('${w['vi']} · ${w['other']}', style: const TextStyle(fontSize: 14)),
                       const SizedBox(height: 4),
                       Text('${w['ex']}', style: const TextStyle(fontSize: 14)),
@@ -71,7 +71,7 @@ class LessonScreen extends StatelessWidget {
                   onTap: () => Speaker.say('${d['text']}', lang: lang),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('${d['who']}: ${d['text']}', style: const TextStyle(fontSize: 16, height: 1.4)),
-                    if ('${d['reading'] ?? ''}'.isNotEmpty) Text('${d['reading']}', style: const TextStyle(fontSize: 12, color: C.muted)),
+                    if ('${d['reading'] ?? ''}'.isNotEmpty) PinyinText('${d['reading']}', size: 12),
                     Text('${d['vi']}', style: const TextStyle(fontSize: 12, color: C.muted)),
                   ]),
                 ),

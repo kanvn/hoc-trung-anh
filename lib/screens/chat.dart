@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../data.dart';
 import '../gemini.dart';
@@ -10,7 +11,8 @@ class Msg {
   final String reading;
   final String vi;
   final Map<String, dynamic>? fix;
-  Msg(this.me, this.text, {this.reading = '', this.vi = '', this.fix});
+  final String question, qReading, qVi; // (3) câu hỏi mở để duy trì hội thoại
+  Msg(this.me, this.text, {this.reading = '', this.vi = '', this.fix, this.question = '', this.qReading = '', this.qVi = ''});
 }
 
 class ChatScreen extends StatefulWidget {
@@ -28,8 +30,12 @@ class _ChatScreenState extends State<ChatScreen> {
   bool _busy = false;
   bool _mic = false;
 
+  bool get _free => _topic == 'free';
+
   String get _role {
     switch (_topic) {
+      case 'free':
+        return 'giáo viên ${_lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh'} bản xứ, trò chuyện tự do về cuộc sống, sở thích, công việc';
       case 'sales':
         return 'khách mua hàng (buyer) đến từ Đài Loan đang hỏi về đơn hàng giày';
       case 'production':
@@ -53,12 +59,15 @@ class _ChatScreenState extends State<ChatScreen> {
     final zh = _lang == 'zh';
     return '''
 Bạn tên là ${Store.i.tutorName}, gia sư ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} kiêm bạn luyện hội thoại cho ${Store.i.name} (người Việt, quản lý QA/lab ở nhà máy giày – vải). Trình độ: ${zh ? Store.i.hskLevel : Store.i.enLevel}. ${Store.i.regionHint}
-Hãy nhập vai: $_role. Nói ngắn gọn 1–2 câu tự nhiên như ngoài đời, bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, rồi đẩy hội thoại tiếp.
-Nếu ${Store.i.name} viết bằng tiếng Việt, hiểu ý và vẫn trả lời bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, kèm cách nói câu đó trong "fix".
+Bạn là giáo viên ${zh ? 'tiếng Trung' : 'tiếng Anh'} bản xứ. ${_free ? 'Trò chuyện tự do với ${Store.i.name}' : 'Hãy nhập vai: $_role'}, nói bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'} đúng trình độ ${zh ? Store.i.hskLevel : Store.i.enLevel} (từ vựng, ngữ pháp vừa sức).
+Mỗi lượt trả lời luôn gồm đúng 3 phần:
+(1) "fix": sửa lỗi ngữ pháp hoặc cách dùng từ chưa tự nhiên trong câu ${Store.i.name} vừa nói (nếu có; câu đã tốt thì để null). Nếu ${Store.i.name} viết tiếng Việt, đưa cách nói câu đó bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}.
+(2) "reply": câu trả lời tự nhiên của bạn (1–2 câu ngắn, như người bản xứ nói ngoài đời) kèm ${zh ? 'pinyin' : 'phiên âm nếu cần'}.
+(3) "question": một câu hỏi mở ngắn gọn để duy trì cuộc hội thoại.
 Luôn trả về JSON:
-{"reply":"câu trả lời của bạn","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt",
-"fix": null hoặc {"score": 1-10, "better":"câu của ${Store.i.name} viết lại tự nhiên/đúng hơn","explain":"giải thích ngắn bằng tiếng Việt"}}
-Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói tự nhiên hơn rõ rệt.''';
+{"fix": null hoặc {"score": 1-10, "better":"câu của ${Store.i.name} viết lại đúng/tự nhiên hơn","explain":"chỉ rõ lỗi gì và vì sao, ngắn gọn bằng tiếng Việt"},
+"reply":"câu trả lời","reading":"${zh ? 'pinyin có dấu thanh' : ''}","vi":"dịch tiếng Việt",
+"question":"câu hỏi mở","qReading":"${zh ? 'pinyin có dấu thanh' : ''}","qVi":"dịch tiếng Việt"}''';
   }
 
   List<Map<String, dynamic>> _history() => [
@@ -66,7 +75,7 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           {
             'role': m.me ? 'user' : 'model',
             'parts': [
-              {'text': m.me ? m.text : '{"reply":"${m.text.replaceAll('"', '\\"')}"}'}
+              {'text': m.me ? m.text : jsonEncode({'reply': m.text, 'question': m.question})}
             ]
           }
       ];
@@ -84,7 +93,10 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
       final raw = await Store.i.ai.generate(system: _system, contents: _history(), json: true);
       final j = Map<String, dynamic>.from(await _parse(raw));
       final fix = j['fix'] is Map ? Map<String, dynamic>.from(j['fix']) : null;
-      _msgs.add(Msg(false, '${j['reply'] ?? ''}', reading: '${j['reading'] ?? ''}', vi: '${j['vi'] ?? ''}', fix: fix));
+      _msgs.add(Msg(false, '${j['reply'] ?? ''}',
+          reading: '${j['reading'] ?? ''}', vi: '${j['vi'] ?? ''}', fix: fix,
+          question: '${j['question'] ?? ''}', qReading: '${j['qReading'] ?? ''}', qVi: '${j['qVi'] ?? ''}'));
+
       if (fix != null) {
         await Store.i.appendNotebook('- ✍️ Câu: "$text" → **${fix['better']}** (${fix['score']}/10) — ${fix['explain']}');
         if ((fix['score'] ?? 10) is num && (fix['score'] as num) < 7) {
@@ -167,7 +179,7 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${Store.i.tutorName} · ${t.name}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+              Text('${Store.i.tutorName} · ${_free ? 'Trò chuyện tự do' : t.name}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
               Text('Vai: $_role', style: const TextStyle(fontSize: 12, color: C.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
           ),
@@ -182,7 +194,10 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
               });
               _restart();
             },
-            itemBuilder: (_) => [for (final x in topics) PopupMenuItem(value: x.id, child: Text(x.name))],
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'free', child: Text('Giáo viên bản xứ · nói chuyện tự do')),
+              for (final x in topics) PopupMenuItem(value: x.id, child: Text(x.name)),
+            ],
           ),
           IconButton(tooltip: 'Hội thoại mới', onPressed: _restart, icon: const Icon(Icons.refresh)),
         ]),
@@ -196,7 +211,7 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     SIcon(Ico.chat, color: _lang == 'zh' ? C.red : C.blue, size: 44),
                     const SizedBox(height: 10),
-                    Text('Luyện hội thoại ${_lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh'} — AI nhập vai $_role, sửa từng câu cho anh.',
+                    Text('Luyện hội thoại ${_lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh'} — AI nhập vai $_role. Mỗi lượt: (1) sửa câu của anh, (2) trả lời kèm pinyin, (3) hỏi lại để anh nói tiếp.',
                         textAlign: TextAlign.center, style: const TextStyle(color: C.muted, height: 1.5)),
                     const SizedBox(height: 14),
                     FilledButton(onPressed: _restart, child: const Text('Bắt đầu')),
@@ -253,7 +268,9 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
 
   List<Widget> _bubble(Msg m) {
     final zh = _lang == 'zh';
+    final f = m.fix;
     final w = <Widget>[
+      if (f != null) _fixCard(f),
       Align(
         alignment: m.me ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
@@ -272,11 +289,9 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(m.text, style: TextStyle(fontSize: 16, height: 1.45, color: m.me ? Colors.white : C.ink)),
-            if (!m.me && (m.reading.isNotEmpty || m.vi.isNotEmpty))
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text([m.reading, m.vi].where((x) => x.isNotEmpty).join(' · '), style: const TextStyle(fontSize: 12, color: C.muted)),
-              ),
+            if (!m.me && m.reading.isNotEmpty && Store.i.showPinyin)
+              Padding(padding: const EdgeInsets.only(top: 4), child: PinyinText(m.reading, size: 12)),
+            if (!m.me && m.vi.isNotEmpty) Text(m.vi, style: const TextStyle(fontSize: 12, color: C.muted)),
             if (!m.me)
               Align(
                 alignment: Alignment.centerRight,
@@ -288,10 +303,36 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           ]),
         ),
       ),
+      if (!m.me && m.question.isNotEmpty) _questionCard(m),
     ];
-    final f = m.fix;
-    if (f != null) {
-      w.add(Container(
+    return w;
+  }
+
+  Widget _questionCard(Msg m) => Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          constraints: const BoxConstraints(maxWidth: 300),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: C.blueBg, borderRadius: BorderRadius.circular(16)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Text('Câu hỏi cho anh', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: C.blue)),
+            const SizedBox(height: 2),
+            Text(m.question, style: const TextStyle(fontSize: 16, height: 1.45)),
+            if (Store.i.showPinyin && m.qReading.isNotEmpty) PinyinText(m.qReading, size: 12),
+            if (m.qVi.isNotEmpty) Text(m.qVi, style: const TextStyle(fontSize: 12, color: C.muted)),
+            Align(
+              alignment: Alignment.centerRight,
+              child: InkWell(
+                onTap: () => Speaker.say(m.question, lang: _lang),
+                child: const Padding(padding: EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: C.blue)),
+              ),
+            ),
+          ]),
+        ),
+      );
+
+  Widget _fixCard(Map<String, dynamic> f) => Container(
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: const Color(0xFFFFF8EC), border: Border.all(color: const Color(0xFFF1D9A8)), borderRadius: BorderRadius.circular(14)),
@@ -299,7 +340,7 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           Row(children: [
             const SIcon(Ico.pen, color: C.amber, size: 16),
             const SizedBox(width: 6),
-            Text('Sửa câu · ${f['score'] ?? '-'}/10', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.amber)),
+            Text('(1) Sửa câu · ${f['score'] ?? '-'}/10', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.amber)),
           ]),
           const SizedBox(height: 6),
           InkWell(
@@ -311,10 +352,7 @@ Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói
           const SizedBox(height: 4),
           const Text('Đã ghi vào sổ tay .md', style: TextStyle(fontSize: 12, color: C.green)),
         ]),
-      ));
-    }
-    return w;
-  }
+      );
 }
 
 class _Typing extends StatelessWidget {

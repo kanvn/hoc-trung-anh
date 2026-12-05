@@ -89,7 +89,7 @@ class _SentenceBankScreenState extends State<SentenceBankScreen> {
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(x.text, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
-            if (x.reading.isNotEmpty) Text(x.reading, style: const TextStyle(color: C.red)),
+            if (x.reading.isNotEmpty) PinyinText(x.reading, color: C.red),
             const SizedBox(height: 4),
             Text(x.vi),
             if (x.other.isNotEmpty) Text(x.other, style: const TextStyle(color: C.muted, fontSize: 13)),
@@ -250,7 +250,7 @@ class _SentenceBankScreenState extends State<SentenceBankScreen> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(x.text, style: TextStyle(fontSize: 17, height: 1.35, color: x.known ? C.muted : C.ink)),
-              if (s.showPinyin && x.reading.isNotEmpty) Text(x.reading, style: const TextStyle(fontSize: 12, color: C.red)),
+              if (s.showPinyin && x.reading.isNotEmpty) PinyinText(x.reading, size: 12, color: C.red),
               Text(x.vi, style: const TextStyle(fontSize: 13, color: C.muted)),
             ]),
           ),

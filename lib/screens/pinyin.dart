@@ -65,6 +65,7 @@ class _PinyinScreenState extends State<PinyinScreen> {
                   ButtonSegment(value: 0, label: Text('Bảng âm')),
                   ButtonSegment(value: 1, label: Text('Đọc chữ')),
                   ButtonSegment(value: 2, label: Text('Nghe')),
+                  ButtonSegment(value: 3, label: Text('Thanh')),
                 ],
                 selected: {_tab},
                 showSelectedIcon: false,
@@ -73,7 +74,7 @@ class _PinyinScreenState extends State<PinyinScreen> {
             ]),
           ),
           Expanded(
-            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true)]),
+            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true), _ToneQuiz()]),
           ),
         ]),
       ),
@@ -274,7 +275,7 @@ class _QuizState extends State<_Quiz> {
             TextButton(onPressed: () => _play(0.25), child: const Text('Nghe chậm')),
           if (ok != null) ...[
             const SizedBox(height: 8),
-            Text(c['py']!, style: const TextStyle(fontSize: 22, color: C.red, fontWeight: FontWeight.w600)),
+            PinyinText(c['py']!, size: 22, weight: FontWeight.w600, color: C.red),
             if (c['vi']!.isNotEmpty) Text(c['vi']!, textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
           ],
         ]),
@@ -330,6 +331,225 @@ class _QuizState extends State<_Quiz> {
           setState(() => s.pinyinStrict = v);
           s.saveSettings(notify: false);
         },
+      ),
+    ]);
+  }
+}
+
+
+// ---------- Luyện nghe phân biệt thanh điệu ----------
+/// Đường cao độ chuẩn (thang 5 bậc của Chao): T1 55, T2 35, T3 214, T4 51.
+const _contours = {
+  1: [5.0, 5.0],
+  2: [3.0, 5.0],
+  3: [2.0, 1.0, 4.0],
+  4: [5.0, 1.0],
+};
+
+class ToneContour extends CustomPainter {
+  final int tone;
+  final Color color;
+  final bool dashed;
+  ToneContour(this.tone, this.color, {this.dashed = false});
+  @override
+  void paint(Canvas canvas, Size size) {
+    final grid = Paint()
+      ..color = C.line
+      ..strokeWidth = 1;
+    for (var i = 1; i <= 5; i++) {
+      final y = size.height - (i - 1) / 4 * size.height;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+    final pts = _contours[tone];
+    if (pts == null) return;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = dashed ? 2 : 4
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final path = Path();
+    for (var i = 0; i < pts.length; i++) {
+      final x = i / (pts.length - 1) * size.width;
+      final y = size.height - (pts[i] - 1) / 4 * size.height;
+      if (i == 0) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
+    }
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant ToneContour old) => old.tone != tone || old.color != color;
+}
+
+class _ToneQuiz extends StatefulWidget {
+  const _ToneQuiz();
+  @override
+  State<_ToneQuiz> createState() => _ToneQuizState();
+}
+
+class _ToneQuizState extends State<_ToneQuiz> {
+  final _rnd = Random();
+  int _syl = 1; // 1 hoặc 2 âm tiết
+  ({String zh, String py, String en, List<int> tones})? _cur;
+  final List<int> _pick = [];
+  bool _done = false;
+  int _right = 0, _total = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Store.i.ensureHsk().then((_) => mounted ? _next() : null);
+  }
+
+  List<({String zh, String py, String en, List<int> tones})> get _pool {
+    final s = Store.i;
+    final out = <({String zh, String py, String en, List<int> tones})>[];
+    for (final w in s.hsk) {
+      if (w.level > 4) continue;
+      final term = w.term(s.traditional);
+      if (term.length != _syl) continue;
+      final t = toneSeq(w.p);
+      if (t.length != _syl) continue; // bỏ từ có thanh nhẹ
+      out.add((zh: term, py: w.p, en: w.en, tones: t));
+    }
+    if (out.isEmpty) {
+      for (final row in _toneRows) {
+        for (final c in row.take(4)) {
+          final p = c.split(' ');
+          out.add((zh: p[1], py: p[0], en: '', tones: toneSeq(p[0])));
+        }
+      }
+    }
+    return out;
+  }
+
+  void _next() {
+    final p = _pool;
+    setState(() {
+      _cur = p[_rnd.nextInt(p.length)];
+      _pick.clear();
+      _done = false;
+    });
+    Future.delayed(const Duration(milliseconds: 250), _play);
+  }
+
+  void _play([double rate = 0.35]) {
+    if (_cur != null) Speaker.say(_cur!.zh, lang: 'zh', rate: rate);
+  }
+
+  Future<void> _choose(int t) async {
+    final c = _cur;
+    if (c == null || _done) return;
+    setState(() => _pick.add(t));
+    if (_pick.length < c.tones.length) return;
+    final ok = _pick.join() == c.tones.join();
+    setState(() {
+      _done = true;
+      _total++;
+      if (ok) _right++;
+    });
+    await Store.i.addPinyinResult(ok, 'Thanh điệu ${c.zh} ${c.py} = ${c.tones.join('-')} (chọn ${_pick.join('-')})');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _cur;
+    if (c == null) return const Center(child: CircularProgressIndicator());
+    final ok = _done && _pick.join() == c.tones.join();
+    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+      SegmentedButton<int>(
+        segments: const [
+          ButtonSegment(value: 1, label: Text('1 âm tiết')),
+          ButtonSegment(value: 2, label: Text('2 âm tiết')),
+        ],
+        selected: {_syl},
+        showSelectedIcon: false,
+        onSelectionChanged: (v) {
+          _syl = v.first;
+          _next();
+        },
+      ),
+      const SizedBox(height: 12),
+      Panel(
+        padding: const EdgeInsets.all(20),
+        child: Column(children: [
+          Text(_total == 0 ? 'Nghe rồi chọn thanh' : 'Lượt này: đúng $_right / $_total',
+              style: const TextStyle(color: C.muted, fontSize: 13)),
+          const SizedBox(height: 12),
+          if (!_done)
+            IconButton.filled(
+              iconSize: 40,
+              style: IconButton.styleFrom(backgroundColor: C.redBg, minimumSize: const Size(84, 84)),
+              onPressed: _play,
+              icon: const SIcon(Ico.speaker, color: C.red, size: 40),
+            )
+          else ...[
+            Text(c.zh, style: const TextStyle(fontSize: 44, fontWeight: FontWeight.w700)),
+            PinyinText(c.py, size: 22, weight: FontWeight.w600),
+            if (c.en.isNotEmpty) Text(c.en, textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(fontSize: 12, color: C.muted)),
+          ],
+          TextButton(onPressed: () => _play(0.22), child: const Text('Nghe chậm')),
+          const SizedBox(height: 4),
+          // ô hiển thị thanh đã chọn / đáp án cho từng âm tiết
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (var i = 0; i < c.tones.length; i++)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Column(children: [
+                  SizedBox(
+                    width: 70,
+                    height: 44,
+                    child: CustomPaint(
+                      painter: _done
+                          ? ToneContour(c.tones[i], toneColor(c.tones[i]))
+                          : ToneContour(i < _pick.length ? _pick[i] : 0, C.muted, dashed: true),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _done ? 'Thanh ${c.tones[i]}' : (i < _pick.length ? 'chọn ${_pick[i]}' : 'âm ${i + 1}'),
+                    style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: _done ? (i < _pick.length && _pick[i] == c.tones[i] ? C.green : C.red) : C.muted),
+                  ),
+                ]),
+              ),
+          ]),
+        ]),
+      ),
+      const SizedBox(height: 14),
+      if (!_done)
+        Row(children: [
+          for (var t = 1; t <= 4; t++) ...[
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(40, 78), padding: const EdgeInsets.all(6), side: BorderSide(color: toneColor(t))),
+                onPressed: () => _choose(t),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  SizedBox(width: 44, height: 26, child: CustomPaint(painter: ToneContour(t, toneColor(t)))),
+                  const SizedBox(height: 4),
+                  Text('Thanh $t', style: TextStyle(fontSize: 12, color: toneColor(t), fontWeight: FontWeight.w700)),
+                ]),
+              ),
+            ),
+            if (t < 4) const SizedBox(width: 6),
+          ],
+        ])
+      else ...[
+        Text(ok ? 'Đúng rồi!' : 'Chưa đúng — đáp án: ${c.tones.map((t) => 'thanh $t').join(' + ')}',
+            textAlign: TextAlign.center, style: TextStyle(color: ok ? C.green : C.red, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        FilledButton(onPressed: _next, child: const Text('Câu tiếp')),
+      ],
+      const SizedBox(height: 14),
+      const Text(
+        'Thanh 1: cao, đều · Thanh 2: đi lên (như hỏi "hả?") · Thanh 3: xuống thấp rồi lên · Thanh 4: rơi mạnh (như ra lệnh). '
+        'Hai thanh 3 liền nhau: thanh đầu đọc như thanh 2.',
+        style: TextStyle(fontSize: 12, color: C.muted, height: 1.5),
       ),
     ]);
   }

@@ -157,7 +157,7 @@ class _FlashHistoryScreenState extends State<FlashHistoryScreen> {
               Expanded(child: Text(c.term, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700))),
               SpeakButton(c.term, lang: c.lang),
             ]),
-            if (c.reading.isNotEmpty) Text(c.reading, style: const TextStyle(color: C.red)),
+            if (c.reading.isNotEmpty) PinyinText(c.reading, color: C.red),
             Text(c.vi),
             const SizedBox(height: 8),
             Text('Ôn ${h.length} lần · quên ${s.lapsesOf(c.id)} lần · khoảng cách hiện tại ${c.interval} ngày · lần tới: ${_dueText(c.due)}',

@@ -140,7 +140,7 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
               const SizedBox(height: 10),
               Text(cur['text'] ?? '', style: TextStyle(fontSize: zh ? 24 : 21, fontWeight: FontWeight.w700, height: 1.5)),
               if ((cur['reading'] ?? '').isNotEmpty)
-                Text(cur['reading']!, style: const TextStyle(fontSize: 14, color: C.muted, height: 1.5)),
+                PinyinText(cur['reading']!, size: 14),
               const SizedBox(height: 4),
               Text(cur['vi'] ?? '', style: const TextStyle(fontSize: 14)),
               const SizedBox(height: 10),

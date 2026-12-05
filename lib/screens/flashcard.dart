@@ -157,7 +157,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             ),
           const SizedBox(height: 8),
           if (_show || !zh)
-            Text(c.reading, style: TextStyle(fontSize: 20, color: zh ? C.red : C.blue, fontWeight: FontWeight.w600)),
+            zh ? PinyinText(c.reading, size: 20, weight: FontWeight.w600, color: C.red) : Text(c.reading, style: const TextStyle(fontSize: 20, color: C.blue, fontWeight: FontWeight.w600)),
           const SizedBox(height: 12),
           SpeakButton(c.term, lang: c.lang, size: 52),
           if (_show) ...[

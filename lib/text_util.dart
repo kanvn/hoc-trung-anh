@@ -82,3 +82,81 @@ bool pinyinOk(String guess, String answer, {bool strict = true}) {
   if (!strict) return true;
   return toneSeq(guess).join() == toneSeq(answer).join();
 }
+
+// ---------- Tách âm tiết pinyin (để tô màu theo thanh) ----------
+const _initialsPy = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w'];
+const _finalsPy = [
+  'iang', 'iong', 'uang', 'ueng', 'ang', 'eng', 'ing', 'ong', 'ian', 'iao', 'uai', 'uan', 'van', 'ai', 'ei', 'ao', 'ou', 'an', 'en', 'er',
+  'ia', 'ie', 'iu', 'in', 'ua', 'uo', 'ui', 'un', 've', 'vn', 'ue', 'a', 'o', 'e', 'i', 'u', 'v', 'r',
+];
+
+/// Một âm tiết: chữ gốc + thanh (1-4, 5 = thanh nhẹ, 0 = không phải pinyin).
+class PySyl {
+  final String text;
+  final int tone;
+  const PySyl(this.text, this.tone);
+}
+
+String _plainChar(String ch) {
+  final p = plainPinyin(ch);
+  return p.isEmpty ? ch.toLowerCase() : p;
+}
+
+/// "xiémiàn" -> [xié(2), miàn(4)]; giữ nguyên khoảng trắng, dấu câu (tone 0).
+List<PySyl> splitPinyin(String s) {
+  final chars = s.split('');
+  final plain = chars.map(_plainChar).join();
+  // plain có cùng độ dài với chars (mỗi nguyên âm có dấu -> 1 chữ cái)
+  if (plain.length != chars.length) return [PySyl(s, 0)];
+  final out = <PySyl>[];
+  var i = 0;
+  bool isVowel(int k) => k < plain.length && 'aeiouv'.contains(plain[k]);
+  int matchAt(int k) {
+    // trả về độ dài âm tiết hợp lệ dài nhất tại k (có xét chữ sau)
+    for (final ini in [..._initialsPy, '']) {
+      if (!plain.startsWith(ini, k)) continue;
+      final cands = <int>[];
+      for (final fin in _finalsPy) {
+        if (plain.startsWith(fin, k + ini.length)) cands.add(ini.length + fin.length);
+      }
+      cands.sort((a, b) => b.compareTo(a));
+      for (final len in cands) {
+        // không cắt "n"/"g" của âm sau: nếu chữ kế tiếp là nguyên âm thì thử ngắn hơn
+        final end = k + len;
+        final digitOk = end < plain.length && RegExp(r'[1-5]').hasMatch(plain[end]);
+        if (end >= plain.length || !isVowel(end) || digitOk || len == cands.last) return len;
+      }
+    }
+    return 0;
+  }
+
+  final buf = StringBuffer();
+  void flushOther() {
+    if (buf.isNotEmpty) {
+      out.add(PySyl(buf.toString(), 0));
+      buf.clear();
+    }
+  }
+
+  while (i < chars.length) {
+    final len = RegExp(r'[a-z]').hasMatch(plain[i]) ? matchAt(i) : 0;
+    if (len == 0) {
+      buf.write(chars[i]);
+      i++;
+      continue;
+    }
+    flushOther();
+    var end = i + len;
+    var syl = chars.sublist(i, end).join();
+    var tone = toneSeq(syl).isEmpty ? 5 : toneSeq(syl).first;
+    if (end < chars.length && RegExp(r'[1-5]').hasMatch(chars[end])) {
+      tone = int.parse(chars[end]);
+      syl += chars[end];
+      end++;
+    }
+    out.add(PySyl(syl, tone));
+    i = end;
+  }
+  flushOther();
+  return out;
+}

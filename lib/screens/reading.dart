@@ -22,14 +22,17 @@ Future<void> showWordSheet(BuildContext context, Map<String, dynamic> w, {String
             Expanded(child: Text(term, style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w700))),
             SpeakButton(term, lang: s.lang, size: 48),
           ]),
-          Text(reading, style: TextStyle(fontSize: 18, color: s.lang == 'zh' ? C.red : C.blue, fontWeight: FontWeight.w600)),
+          PinyinText(reading, size: 18, weight: FontWeight.w600, color: s.lang == 'zh' ? C.red : C.blue),
           const SizedBox(height: 6),
           Text(vi, style: const TextStyle(fontSize: 16)),
+          if ('${w['en'] ?? ''}'.isNotEmpty) Text('EN: ${w['en']}', style: const TextStyle(fontSize: 13, color: C.muted)),
+          if (s.lang == 'zh' && s.hskLevelOf(term) != null)
+            Text('HSK ${s.hskLevelOf(term)}', style: const TextStyle(fontSize: 12, color: C.green, fontWeight: FontWeight.w600)),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: () async {
               final n = await s.addCards([
-                VCard.fromAi({'term': term, 'reading': reading, 'vi': vi, 'other': '${w['en'] ?? ''}', 'ex': ex, 'exVi': exVi}, s.lang, 'office')
+                VCard.fromAi({'term': term, 'reading': reading, 'vi': vi.isEmpty ? '${w['en'] ?? ''}' : vi, 'other': '${w['en'] ?? ''}', 'ex': ex, 'exVi': exVi}, s.lang, 'office')
               ]);
               if (ctx.mounted) Navigator.pop(ctx);
               if (context.mounted) toast(context, n > 0 ? 'Đã thêm “$term” vào thẻ ôn' : '“$term” đã có trong thẻ');
@@ -72,13 +75,13 @@ class TokenLine extends StatelessWidget {
           for (final t in tokens)
             InkWell(
               borderRadius: BorderRadius.circular(6),
-              onTap: '${t['vi'] ?? ''}'.isEmpty
+              onTap: '${t['vi'] ?? ''}'.isEmpty && '${t['p'] ?? ''}'.isEmpty
                   ? null
                   : () => showWordSheet(context, Map<String, dynamic>.from(t), ex: '${line['text']}', exVi: '${line['vi']}'),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  if (zh && s.showPinyin) Text('${t['p'] ?? ''}', style: const TextStyle(fontSize: 10, color: C.muted)),
+                  if (zh && s.showPinyin) PinyinText('${t['p'] ?? ''}', size: 10),
                   Text('${t['w']}',
                       style: TextStyle(
                         fontSize: 20,

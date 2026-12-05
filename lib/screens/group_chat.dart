@@ -328,7 +328,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (!me) Text(p?.role ?? m.who, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p?.color ?? C.muted)),
           Text(m.text, style: TextStyle(fontSize: 16, height: 1.45, color: me ? Colors.white : C.ink)),
-          if (!me && Store.i.showPinyin && m.reading.isNotEmpty) Text(m.reading, style: const TextStyle(fontSize: 12, color: C.muted)),
+          if (!me && Store.i.showPinyin && m.reading.isNotEmpty) PinyinText(m.reading, size: 12),
           if (!me && m.vi.isNotEmpty) Text(m.vi, style: const TextStyle(fontSize: 12, color: C.muted)),
           if (!me)
             Align(

@@ -9,6 +9,11 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Kho 500 câu mỗi chủ đề**: AI soạn dần 25 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
 - **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, trầm/bổng, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
 - **Luyện pinyin & viết**: bảng thanh mẫu, vận mẫu, 4 thanh (chạm để nghe); nhìn chữ Hán → gõ pinyin; nghe → gõ pinyin (gõ số hoặc bấm nút dấu thanh); sai tự ghi sổ lỗi; luyện viết theo thứ tự nét.
+- **Gia sư 3 phần** (Hội thoại): mỗi lượt AI (1) sửa lỗi câu vừa nói, (2) trả lời tự nhiên kèm pinyin, (3) hỏi một câu mở để nói tiếp; có chế độ "Giáo viên bản xứ · nói chuyện tự do".
+- **Từ vựng HSK 3.0 có sẵn** (10.969 từ, cấp 1–6 và 7–9, không cần mạng): tìm theo chữ/pinyin/tiếng Anh, "Học 20 từ" đưa vào thẻ (có API key thì AI thêm nghĩa Việt + câu ví dụ). Dữ liệu: drkameleon/complete-hsk-vocabulary (MIT).
+- **Pinyin tô màu theo thanh** ở mọi màn hình (1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương).
+- **Luyện nghe thanh điệu**: nghe 1 hoặc 2 âm tiết → chọn thanh, xem đường cao độ chuẩn.
+- **Đọc văn bản**: dán đoạn tiếng Trung → pinyin trên đầu chữ (offline theo bộ HSK) hoặc AI tách từ + dịch từng câu; chạm từ để tra, thêm thẻ, xem nét.
 - **Ôn tập mỗi khi mở app**: có thẻ đến hạn thì mở thẳng màn hình ôn (bật/tắt trong Cài đặt).
 - **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.

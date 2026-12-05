@@ -10,6 +10,7 @@ import 'screens/listening.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.i.load();
+  Store.i.ensureHsk();
   Store.i.openReviewIfDue();
   runApp(const App());
 }

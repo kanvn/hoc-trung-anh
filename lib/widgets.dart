@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'data.dart';
+import 'text_util.dart';
 
 /// Icon nét vẽ từ SVG (khớp bản thiết kế).
 class SIcon extends StatelessWidget {
@@ -242,4 +243,32 @@ String fmtAgo(int ms) {
   if (d.inDays < 1) return '${d.inHours} giờ trước';
   if (d.inDays == 1) return 'hôm qua';
   return '${d.inDays} ngày trước';
+}
+
+/// Màu thanh điệu (kiểu Anki Chinese Support): 1 đỏ, 2 cam, 3 xanh lá, 4 xanh dương, nhẹ xám.
+const toneColors = [Color(0xFF8A8A93), Color(0xFFD32F2F), Color(0xFFE07A00), Color(0xFF2E8B3D), Color(0xFF1E5BD8), Color(0xFF8A8A93)];
+
+Color toneColor(int t) => toneColors[t.clamp(0, 5)];
+
+/// Pinyin tô màu theo thanh điệu (tắt được trong Cài đặt).
+class PinyinText extends StatelessWidget {
+  final String pinyin;
+  final double size;
+  final FontWeight weight;
+  final Color? color; // màu khi tắt tô màu
+  final TextAlign align;
+  const PinyinText(this.pinyin, {super.key, this.size = 14, this.weight = FontWeight.w500, this.color, this.align = TextAlign.start});
+
+  @override
+  Widget build(BuildContext context) {
+    final base = TextStyle(fontSize: size, fontWeight: weight, color: color ?? C.muted, height: 1.35);
+    if (!Store.i.toneColor) return Text(pinyin, style: base, textAlign: align);
+    return Text.rich(
+      TextSpan(children: [
+        for (final p in splitPinyin(pinyin))
+          TextSpan(text: p.text, style: p.tone == 0 ? base : base.copyWith(color: toneColor(p.tone))),
+      ]),
+      textAlign: align,
+    );
+  }
 }
