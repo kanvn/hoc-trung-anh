@@ -1,4 +1,7 @@
+import 'dart:io';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../data.dart';
 import '../gemini.dart';
 import '../widgets.dart';
@@ -20,8 +23,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _ok = false;
 
   List<String> get _models {
-    final set = <String>{...s.extraModels, ...Gemini.defaultModels, s.model};
+    final set = <String>{...s.extraModels, ...s.aiProvider.models, s.model};
     return set.toList()..sort();
+  }
+
+  void _switchProvider(String id) {
+    s.apiKey = _key.text.trim();
+    setState(() {
+      s.provider = id;
+      _key.text = s.apiKey;
+      _status = null;
+    });
+    s.saveSettings();
+  }
+
+  // ----- Giọng máy -----
+  List<Map<String, String>> _devVoices = [];
+  Future<void> _loadVoices() async {
+    final l = await Speaker.voicesFor(s.voice.locale);
+    if (mounted) setState(() => _devVoices = l);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVoices();
+  }
+
+  Future<void> _backup() async {
+    try {
+      final f = await s.exportBackup();
+      await Share.shareXFiles([XFile(f.path, mimeType: 'application/json')], text: 'Sao lưu Học Trung Anh');
+    } catch (e) {
+      if (mounted) toast(context, '$e');
+    }
+  }
+
+  Future<void> _restore() async {
+    try {
+      final r = await FilePicker.platform.pickFiles(type: FileType.any);
+      final path = r?.files.single.path;
+      if (path == null) return;
+      await s.importBackup(await File(path).readAsString());
+      _key.text = s.apiKey;
+      if (mounted) {
+        setState(() {});
+        toast(context, 'Đã khôi phục: ${s.cards.length} thẻ, ${s.sentences.length} câu, ${s.reviewLog.length} lượt ôn');
+      }
+    } catch (e) {
+      if (mounted) toast(context, '$e');
+    }
   }
 
   Future<void> _check() async {
@@ -30,7 +81,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _status = null;
     });
     try {
-      final list = await Gemini.listModels(_key.text);
+      final list = await Gemini.listModels(_key.text, s.aiProvider);
       s.apiKey = _key.text.trim();
       s.extraModels = list;
       if (!list.contains(s.model) && list.isNotEmpty) {
@@ -68,10 +119,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const Row(children: [
                 SIcon(Ico.key, color: C.blue, size: 20),
                 SizedBox(width: 8),
-                Text('Gemini API', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                Text('Mô hình AI & API key', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               ]),
               const SizedBox(height: 10),
-              const Text('API key (lấy miễn phí tại aistudio.google.com/apikey)', style: TextStyle(fontSize: 13, color: C.muted)),
+              const Text('Nhà cung cấp AI', style: TextStyle(fontSize: 13, color: C.muted)),
+              const SizedBox(height: 6),
+              DropdownButtonFormField<String>(
+                value: s.provider,
+                isExpanded: true,
+                items: [
+                  for (final p in aiProviders)
+                    DropdownMenuItem(value: p.id, child: Text('${p.name}${(s.keys[p.id] ?? '').isNotEmpty ? '  ✓' : ''}')),
+                ],
+                onChanged: (v) {
+                  if (v != null) _switchProvider(v);
+                },
+              ),
+              const SizedBox(height: 10),
+              Text('API key ${s.aiProvider.name} (lấy tại ${s.aiProvider.keyUrl})', style: const TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),
               Row(children: [
                 Expanded(
@@ -79,7 +144,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     controller: _key,
                     obscureText: _hide,
                     decoration: InputDecoration(
-                      hintText: 'AIza…',
+                      hintText: s.aiProvider.keyHint,
                       suffixIcon: IconButton(
                         tooltip: _hide ? 'Hiện key' : 'Ẩn key',
                         onPressed: () => setState(() => _hide = !_hide),
@@ -115,7 +180,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
               const SizedBox(height: 6),
-              const Text('Gợi ý: model "flash" nhanh và rẻ, đủ cho chat & chấm câu.', style: TextStyle(fontSize: 12, color: C.muted)),
+              Text(
+                  s.aiProvider.isGemini
+                      ? 'Gợi ý: model "flash" nhanh và rẻ, đủ cho chat & chấm câu.'
+                      : 'Gợi ý: model "mini" / "chat" / "plus" rẻ và đủ dùng. Tính năng chép lời YouTube chỉ chạy với Gemini.',
+                  style: const TextStyle(fontSize: 12, color: C.muted)),
+              const SizedBox(height: 6),
+              const Text('Mỗi nhà cung cấp lưu key + model riêng; đổi qua lại không mất key.', style: TextStyle(fontSize: 12, color: C.muted)),
             ]),
           ),
           const SizedBox(height: 14),
@@ -218,11 +289,117 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ]),
           ),
           const SizedBox(height: 14),
+          Panel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Row(children: [
+                SIcon(Ico.speaker, color: C.red, size: 20),
+                SizedBox(width: 8),
+                Expanded(child: Text('Giọng đọc tiếng Trung', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
+              ]),
+              const SizedBox(height: 4),
+              Text(s.voice.label, style: const TextStyle(fontSize: 12, color: C.muted)),
+              const SizedBox(height: 10),
+              VoiceChips(
+                value: s.voice,
+                onChanged: (v) {
+                  setState(() {
+                    s.voiceRegion = v.region;
+                    s.voiceGender = v.gender;
+                    s.voiceAge = v.age;
+                  });
+                  s.saveSettings();
+                  _loadVoices();
+                },
+              ),
+              const SizedBox(height: 8),
+              Row(children: [
+                Text('Tốc độ ×${s.voiceSpeed.toStringAsFixed(1)}', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                Expanded(
+                  child: Slider(
+                    value: s.voiceSpeed,
+                    min: 0.5,
+                    max: 1.5,
+                    divisions: 10,
+                    onChanged: (v) => setState(() => s.voiceSpeed = v),
+                    onChangeEnd: (_) => s.saveSettings(),
+                  ),
+                ),
+              ]),
+              const Text('Giọng của máy (tuỳ chọn)', style: TextStyle(fontSize: 13, color: C.muted)),
+              const SizedBox(height: 6),
+              DropdownButtonFormField<String>(
+                value: _devVoices.any((v) => '${v['name']}|${v['locale']}' == s.voiceNames[s.voice.key]) ? s.voiceNames[s.voice.key] : '',
+                isExpanded: true,
+                items: [
+                  const DropdownMenuItem(value: '', child: Text('Tự động chọn theo nam / nữ')),
+                  for (final v in _devVoices)
+                    DropdownMenuItem(
+                      value: '${v['name']}|${v['locale']}',
+                      child: Text(
+                          '${v['name']}${Speaker.guessGender(v) == 'f' ? ' · nữ' : Speaker.guessGender(v) == 'm' ? ' · nam' : ''}',
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  setState(() {
+                    if (v == null || v.isEmpty) {
+                      s.voiceNames.remove(s.voice.key);
+                    } else {
+                      s.voiceNames[s.voice.key] = v;
+                    }
+                  });
+                  s.saveSettings();
+                },
+              ),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46)),
+                    onPressed: () => Speaker.say(s.voiceRegion == 'tw' ? '你好！今天的样品已经好了，要不要先看一下？' : '你好！今天的样品已经准备好了，你先看一下吧。', lang: 'zh'),
+                    icon: const Icon(Icons.play_arrow),
+                    label: const Text('Nghe thử'),
+                  ),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Text(
+                  _devVoices.isEmpty
+                      ? 'Máy chưa có giọng ${s.voiceRegion == 'tw' ? 'Đài Loan (zh-TW)' : 'Trung Quốc (zh-CN)'}. Vào Cài đặt Android → Đầu ra văn bản sang lời nói → Google → tải gói giọng tiếng Trung.'
+                      : 'Máy có ${_devVoices.length} giọng cho vùng này. Nam/nữ, tuổi được chỉnh thêm bằng cao độ và tốc độ.',
+                  style: const TextStyle(fontSize: 12, color: C.muted)),
+            ]),
+          ),
+          const SizedBox(height: 14),
+          Panel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Sao lưu & khôi phục', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+              const SizedBox(height: 4),
+              const Text('Lưu thẻ từ, lịch sử ôn, kho câu, sổ tay ra 1 file .json (gửi lên Google Drive / Zalo). Đổi máy thì mở lại file đó. Không kèm API key.',
+                  style: TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+              const SizedBox(height: 10),
+              Row(children: [
+                Expanded(
+                  child: FilledButton.icon(onPressed: _backup, icon: const Icon(Icons.cloud_upload_outlined), label: const Text('Sao lưu')),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
+                    onPressed: _restore,
+                    icon: const Icon(Icons.restore),
+                    label: const Text('Khôi phục'),
+                  ),
+                ),
+              ]),
+            ]),
+          ),
+          const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(color: const Color(0xFFFFF8EC), border: Border.all(color: const Color(0xFFF1D9A8)), borderRadius: BorderRadius.circular(14)),
             child: const Text(
-              'Key chỉ lưu trên máy này. Bản dùng cá nhân như vậy là được. Nếu phát hành lên Google Play / App Store, nên gọi Gemini qua Firebase AI Logic để không lộ key.',
+              'Key chỉ lưu trên máy này. Bản dùng cá nhân như vậy là được. Nếu phát hành lên Google Play / App Store, nên gọi AI qua máy chủ riêng để không lộ key.',
               style: TextStyle(fontSize: 12, height: 1.5, color: Color(0xFF5A3A00)),
             ),
           ),

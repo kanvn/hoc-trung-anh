@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data.dart';
 import '../widgets.dart';
 import 'topics.dart';
+import 'flash_history.dart';
 
 class FlashcardScreen extends StatefulWidget {
   const FlashcardScreen({super.key});
@@ -26,7 +27,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           padding: const EdgeInsets.all(20),
           child: Column(children: [
             BackHeader('Ôn tập · ${s.lang == 'zh' ? s.hskLevel : 'English'}',
-                sub: card == null ? 'Không còn thẻ đến hạn' : 'Chủ đề: ${topicById(card.topic).name} · ${_done + 1} / $total'),
+                sub: card == null ? 'Không còn thẻ đến hạn' : 'Chủ đề: ${topicById(card.topic).name} · ${_done + 1} / $total',
+                trailing: IconButton.outlined(
+                  tooltip: 'Lịch sử học thẻ',
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashHistoryScreen())),
+                  icon: const Icon(Icons.history),
+                )),
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
@@ -96,9 +102,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             ]),
           ),
           const SizedBox(height: 20),
-          FittedBox(
-            child: Text(c.term, style: TextStyle(fontSize: zh ? 72 : 44, fontWeight: FontWeight.w700, height: 1.1)),
-          ),
+          if (c.term.length > (zh ? 6 : 24))
+            Text(c.term, textAlign: TextAlign.center, style: TextStyle(fontSize: zh ? 30 : 24, fontWeight: FontWeight.w700, height: 1.35))
+          else
+            FittedBox(
+              child: Text(c.term, style: TextStyle(fontSize: zh ? 72 : 44, fontWeight: FontWeight.w700, height: 1.1)),
+            ),
           const SizedBox(height: 8),
           if (_show || !zh)
             Text(c.reading, style: TextStyle(fontSize: 20, color: zh ? C.red : C.blue, fontWeight: FontWeight.w600)),
@@ -109,6 +118,13 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             const Divider(),
             const SizedBox(height: 8),
             Text(c.vi, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+            Builder(builder: (_) {
+              final h = Store.i.historyOf(c.id);
+              if (h.isEmpty) return const Text('Thẻ mới — chưa ôn lần nào', style: TextStyle(fontSize: 12, color: C.muted));
+              final lapses = h.where((e) => e[1] == 0).length;
+              return Text('Đã ôn ${h.length} lần · quên $lapses lần · lần cuối ${fmtAgo(h.first[2] as int)}',
+                  style: const TextStyle(fontSize: 12, color: C.muted));
+            }),
             const SizedBox(height: 4),
             Text('${zh ? 'EN' : '中文'}: ${c.other}',
                 style: TextStyle(fontSize: 15, color: zh ? C.blue : C.red, fontWeight: FontWeight.w600)),

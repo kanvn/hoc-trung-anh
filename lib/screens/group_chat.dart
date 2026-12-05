@@ -7,17 +7,18 @@ import '../widgets.dart';
 class Persona {
   final String name, role, style;
   final Color color;
-  final double pitch;
-  const Persona(this.name, this.role, this.style, this.color, this.pitch);
+  final String defaultVoice; // vùng-giới tính-tuổi, vd. cn-m-young
+  const Persona(this.name, this.role, this.style, this.color, this.defaultVoice);
+  VoiceProfile get voice => VoiceProfile.parse(Store.i.personaVoices[name] ?? defaultVoice);
 }
 
 const _zhFriends = [
-  Persona('小王', 'Tiểu Vương · đồng nghiệp QC người Quảng Đông', 'nói nhanh, thân thiện, hay dùng khẩu ngữ, hay hỏi chuyện xưởng', Color(0xFF1D4AA8), 0.9),
-  Persona('林小姐', 'Cô Lâm · khách mua người Đài Loan', 'lịch sự nhưng khó tính về chất lượng, hỏi về mẫu, test, giao hàng', Color(0xFF7A2E8E), 1.25),
+  Persona('小王', 'Tiểu Vương · đồng nghiệp QC người Trung Quốc đại lục', 'nói nhanh, thân thiện, hay dùng khẩu ngữ đại lục, hay hỏi chuyện xưởng', Color(0xFF1D4AA8), 'cn-m-young'),
+  Persona('林小姐', 'Cô Lâm · khách mua người Đài Loan', 'lịch sự nhưng khó tính về chất lượng, hỏi về mẫu, test, giao hàng', Color(0xFF7A2E8E), 'tw-f-adult'),
 ];
 const _enFriends = [
-  Persona('Mike', 'Mike · brand QA auditor (Mỹ)', 'direct, asks about lab tests, CAPs and compliance', Color(0xFF1D4AA8), 0.85),
-  Persona('Priya', 'Priya · merchandiser (Ấn Độ)', 'friendly, chases samples, prices and delivery dates', Color(0xFF7A2E8E), 1.2),
+  Persona('Mike', 'Mike · brand QA auditor (Mỹ)', 'direct, asks about lab tests, CAPs and compliance', Color(0xFF1D4AA8), 'cn-m-adult'),
+  Persona('Priya', 'Priya · merchandiser (Ấn Độ)', 'friendly, chases samples, prices and delivery dates', Color(0xFF7A2E8E), 'cn-f-young'),
 ];
 
 class GMsg {
@@ -51,7 +52,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     return '''
 Đây là nhóm chat luyện ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} có 4 người: Kan (người học, người Việt, quản lý QA/lab nhà máy giày – vải), ${f[0].name} (${f[0].role}; ${f[0].style}), ${f[1].name} (${f[1].role}; ${f[1].style}) và Gia sư (giáo viên người Việt).
 Bối cảnh: ${t.name} (${t.hint}). Trình độ Kan: ${zh ? Store.i.hskLevel : Store.i.enLevel}.
-Bạn đóng vai ${f[0].name}, ${f[1].name} và Gia sư. Mỗi lượt cho 1–2 bạn nói (mỗi người 1–2 câu ngắn, tự nhiên, có thể nói với nhau hoặc hỏi Kan), luôn kết thúc bằng một câu hỏi để Kan trả lời.
+Bạn đóng vai ${f[0].name}, ${f[1].name} và Gia sư.${zh ? ' Luôn viết chữ giản thể. Người Đài Loan dùng từ ngữ, cách nói kiểu Đài Loan (vd. 很棒耶、超…的、好喔) nhưng vẫn viết giản thể; người đại lục nói kiểu đại lục.' : ''} Mỗi lượt cho 1–2 bạn nói (mỗi người 1–2 câu ngắn, tự nhiên, có thể nói với nhau hoặc hỏi Kan), luôn kết thúc bằng một câu hỏi để Kan trả lời.
 Nếu câu của Kan sai hoặc chưa tự nhiên, thêm 1 lượt "Gia sư" (nói tiếng Việt) chỉ ra câu đúng và giải thích ngắn. Nếu Kan viết tiếng Việt, Gia sư chỉ cách nói.
 Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt"}]}''';
   }
@@ -107,7 +108,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
         if (m.who == 'Gia sư') {
           await Store.i.appendNotebook('- 👥 Nhóm chat — Gia sư: ${m.text}');
         } else if (_autoVoice) {
-          await Speaker.say(m.text, lang: _lang, pitch: _p(m.who)?.pitch ?? 1, wait: true);
+          await Speaker.say(m.text, lang: _lang, voice: _p(m.who)?.voice, wait: true);
         }
       }
       await Store.i.markStudied();
@@ -161,6 +162,11 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
                   Text('Nhóm: ${f[0].name}, ${f[1].name} & Gia sư', style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
                   Text(topicById(_topic).name, style: const TextStyle(fontSize: 12, color: C.muted)),
                 ]),
+              ),
+              IconButton(
+                tooltip: 'Giọng từng người',
+                onPressed: _voiceDialog,
+                icon: const Icon(Icons.record_voice_over_outlined),
               ),
               IconButton(
                 tooltip: _autoVoice ? 'Tắt tự đọc' : 'Bật tự đọc',
@@ -236,6 +242,55 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
     );
   }
 
+  Future<void> _voiceDialog() async {
+    final s = Store.i;
+    await showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => StatefulBuilder(builder: (ctx, setSt) {
+        Widget row(Persona p) {
+          final v = p.voice;
+          void set(VoiceProfile nv) {
+            s.personaVoices[p.name] = nv.code;
+            s.saveSettings(notify: false);
+            setSt(() {});
+          }
+
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                _avatar(p),
+                const SizedBox(width: 8),
+                Expanded(child: Text(p.role, style: TextStyle(fontWeight: FontWeight.w700, color: p.color))),
+                IconButton(
+                  tooltip: 'Nghe thử',
+                  onPressed: () => Speaker.say(_lang == 'zh' ? '你好，我是${p.name}。今天的样品已经检查好了。' : 'Hi, I am ${p.name}. The samples are ready.',
+                      lang: _lang, voice: v),
+                  icon: const Icon(Icons.play_circle_outline),
+                ),
+              ]),
+              VoiceChips(value: v, showRegion: _lang == 'zh', onChanged: set),
+            ]),
+          );
+        }
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Giọng từng người trong nhóm', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 12),
+              for (final p in _friends) row(p),
+            ]),
+          ),
+        );
+      }),
+    );
+    if (mounted) setState(() {});
+  }
+
   Widget _avatar(Persona p) => CircleAvatar(
         radius: 16,
         backgroundColor: p.color.withValues(alpha: .15),
@@ -279,7 +334,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
             Align(
               alignment: Alignment.centerRight,
               child: InkWell(
-                onTap: () => Speaker.say(m.text, lang: _lang, pitch: p?.pitch ?? 1),
+                onTap: () => Speaker.say(m.text, lang: _lang, voice: p?.voice),
                 child: Padding(padding: const EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: p?.color ?? C.blue)),
               ),
             ),

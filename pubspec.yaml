@@ -1,7 +1,7 @@
 name: hoc_trung_anh
-description: "Học tiếng Trung + tiếng Anh theo ngữ cảnh công việc, dùng Gemini API."
+description: "Học tiếng Trung + tiếng Anh theo ngữ cảnh công việc, dùng AI (Gemini, ChatGPT, DeepSeek, Qwen)."
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -19,6 +19,7 @@ dependencies:
   url_launcher: ^6.3.0
   image_picker: ^1.1.2
   webview_flutter: ^4.10.0
+  file_picker: ^10.1.0
 
 dev_dependencies:
   flutter_test:

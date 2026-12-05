@@ -146,6 +146,65 @@ final _seed = <VCard>[
   VCard(id: 'en:non-conformity', lang: 'en', topic: 'qa', term: 'non-conformity', reading: '/ˌnɑːn kənˈfɔːrməti/', vi: 'Điểm không phù hợp', other: '不符合项', ex: 'The auditor raised two minor non-conformities.', exVi: 'Chuyên gia đánh giá nêu 2 điểm không phù hợp nhỏ.'),
 ];
 
+// ---------- Giọng đọc ----------
+/// Giọng: vùng (cn = Trung Quốc đại lục / tw = Đài Loan), giới tính, độ tuổi.
+class VoiceProfile {
+  final String region, gender, age; // cn|tw · f|m · child|young|adult|old
+  const VoiceProfile(this.region, this.gender, this.age);
+
+  factory VoiceProfile.parse(String s, [VoiceProfile fallback = const VoiceProfile('cn', 'f', 'young')]) {
+    final p = s.split('-');
+    if (p.length != 3) return fallback;
+    return VoiceProfile(p[0], p[1], p[2]);
+  }
+  String get code => '$region-$gender-$age';
+  String get key => '$region-$gender';
+  String get locale => region == 'tw' ? 'zh-TW' : 'zh-CN';
+
+  /// Cao độ giọng: nữ cao hơn nam, trẻ em cao nhất, người già trầm hơn.
+  double get pitch {
+    final base = gender == 'f' ? 1.12 : 0.82;
+    const add = {'child': 0.38, 'young': 0.08, 'adult': 0.0, 'old': -0.14};
+    return (base + (add[age] ?? 0)).clamp(0.5, 2.0).toDouble();
+  }
+
+  /// Tốc độ: người già nói chậm hơn, thanh niên nhanh hơn chút.
+  double get rateFactor => const {'child': 1.0, 'young': 1.08, 'adult': 1.0, 'old': 0.82}[age] ?? 1.0;
+
+  String get label => '${regionNames[region]} · ${genderNames[gender]} · ${ageNames[age]}';
+
+  static const regionNames = {'cn': 'Trung Quốc (đại lục)', 'tw': 'Đài Loan'};
+  static const genderNames = {'f': 'Nữ', 'm': 'Nam'};
+  static const ageNames = {'child': 'Trẻ em', 'young': 'Thanh niên', 'adult': 'Trung niên', 'old': 'Người già'};
+}
+
+// ---------- Kho câu theo chủ đề ----------
+const sentenceTarget = 500;
+
+class Sentence {
+  String id, lang, topic, text, reading, vi, other;
+  bool known;
+  int plays;
+  Sentence({required this.id, required this.lang, required this.topic, required this.text, this.reading = '', this.vi = '', this.other = '', this.known = false, this.plays = 0});
+
+  Map<String, dynamic> toJson() => {'id': id, 'lang': lang, 'topic': topic, 'text': text, 'reading': reading, 'vi': vi, 'other': other, 'known': known, 'plays': plays};
+  factory Sentence.fromJson(Map<String, dynamic> j) => Sentence(
+        id: '${j['id']}', lang: '${j['lang']}', topic: '${j['topic']}', text: '${j['text']}', reading: '${j['reading'] ?? ''}',
+        vi: '${j['vi'] ?? ''}', other: '${j['other'] ?? ''}', known: j['known'] == true, plays: (j['plays'] ?? 0) as int);
+
+  static String norm(String t) => t.replaceAll(RegExp(r'[\s，。！？、,.!?；;：:“”"‘’()（）…-]'), '').toLowerCase();
+}
+
+/// Các tình huống xoay vòng để 500 câu không bị trùng ý.
+const _situations = [
+  'chào hỏi, giới thiệu bản thân và công ty', 'hỏi và trả lời thông tin cơ bản', 'đưa ra yêu cầu, đề nghị lịch sự',
+  'báo cáo vấn đề, sự cố', 'thương lượng, mặc cả', 'xác nhận, hẹn lịch, nhắc hạn', 'xin lỗi và giải thích lý do',
+  'gọi điện thoại, nhắn WeChat', 'viết email, văn bản ngắn', 'số lượng, giá, ngày giờ, đơn vị đo',
+  'so sánh, đánh giá chất lượng', 'hướng dẫn quy trình từng bước', 'an toàn, quy định, tuân thủ', 'cảm ơn, khen, kết thúc cuộc nói chuyện',
+  'khẩu ngữ đời thường hay gặp', 'họp hành, trình bày ý kiến', 'đồng ý, từ chối khéo', 'hỏi lại khi chưa hiểu, xin nói chậm',
+  'tình huống gấp, khẩn cấp', 'tán gẫu, giữ quan hệ với khách / đồng nghiệp',
+];
+
 // ---------- Kho dữ liệu ----------
 class Store extends ChangeNotifier {
   Store._();
@@ -154,13 +213,34 @@ class Store extends ChangeNotifier {
   late SharedPreferences _p;
   File? _notebook;
 
-  String apiKey = '';
-  String model = 'gemini-2.5-flash';
+  // AI: mỗi nhà cung cấp có key + model riêng
+  String provider = 'gemini';
+  Map<String, String> keys = {};
+  Map<String, String> models = {};
+  Map<String, List<String>> modelLists = {};
+  String get apiKey => keys[provider] ?? '';
+  set apiKey(String v) => keys[provider] = v;
+  String get model => models[provider] ?? providerById(provider).models.first;
+  set model(String v) => models[provider] = v;
+  List<String> get extraModels => modelLists[provider] ?? const [];
+  set extraModels(List<String> v) => modelLists[provider] = v;
+  AiProvider get aiProvider => providerById(provider);
+
+  // Giọng đọc
+  String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
+  double voiceSpeed = 1.0;
+  Map<String, String> voiceNames = {}; // 'cn-f' -> 'tên giọng|locale'
+  Map<String, String> personaVoices = {}; // tên nhân vật -> 'cn-m-young'
+  VoiceProfile get voice => VoiceProfile(voiceRegion, voiceGender, voiceAge);
+
+  // Kho câu & lịch sử ôn thẻ
+  List<Sentence> sentences = [];
+  List<List<dynamic>> reviewLog = []; // [cardId, grade 0-3, thời điểm ms]
+  File? _sentFile, _logFile;
   String lang = 'zh'; // zh | en
   String hskLevel = 'HSK 4';
   String enLevel = 'B1 (trung cấp)';
   bool dailyLesson = true;
-  List<String> extraModels = [];
   List<VCard> cards = [];
   List<String> mistakes = [];
   List<int> speakScores = [];
@@ -177,7 +257,7 @@ class Store extends ChangeNotifier {
   String chatTopic = 'sales';
   List<Map<String, String>> speakQueue = [];
 
-  Gemini get ai => Gemini(apiKey, model);
+  Gemini get ai => Gemini(apiKey, model, aiProvider);
   String get langName => lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh';
   String get level => lang == 'zh' ? hskLevel : enLevel;
 
@@ -188,13 +268,28 @@ class Store extends ChangeNotifier {
 
   Future<void> load() async {
     _p = await SharedPreferences.getInstance();
-    apiKey = _p.getString('apiKey') ?? '';
-    model = _p.getString('model') ?? model;
+    provider = _p.getString('provider') ?? 'gemini';
+    keys = Map<String, String>.from(jsonDecode(_p.getString('aiKeys') ?? '{}'));
+    models = Map<String, String>.from(jsonDecode(_p.getString('aiModels') ?? '{}'));
+    modelLists = (jsonDecode(_p.getString('aiModelLists') ?? '{}') as Map)
+        .map((k, v) => MapEntry('$k', List<String>.from(v as List)));
+    // chuyển dữ liệu bản cũ (chỉ có Gemini)
+    final oldKey = _p.getString('apiKey');
+    if (oldKey != null && oldKey.isNotEmpty) keys.putIfAbsent('gemini', () => oldKey);
+    final oldModel = _p.getString('model');
+    if (oldModel != null) models.putIfAbsent('gemini', () => oldModel);
+    final oldList = _p.getStringList('extraModels');
+    if (oldList != null) modelLists.putIfAbsent('gemini', () => oldList);
+    voiceRegion = _p.getString('voiceRegion') ?? 'cn';
+    voiceGender = _p.getString('voiceGender') ?? 'f';
+    voiceAge = _p.getString('voiceAge') ?? 'young';
+    voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
+    voiceNames = Map<String, String>.from(jsonDecode(_p.getString('voiceNames') ?? '{}'));
+    personaVoices = Map<String, String>.from(jsonDecode(_p.getString('personaVoices') ?? '{}'));
     lang = _p.getString('lang') ?? 'zh';
     hskLevel = _p.getString('hsk') ?? hskLevel;
     enLevel = _p.getString('enLevel') ?? enLevel;
     dailyLesson = _p.getBool('daily') ?? true;
-    extraModels = _p.getStringList('extraModels') ?? [];
     mistakes = _p.getStringList('mistakes') ?? [];
     speakScores = (_p.getStringList('speak') ?? []).map(int.parse).toList();
     streak = _p.getInt('streak') ?? 0;
@@ -216,6 +311,16 @@ class Store extends ChangeNotifier {
       if (!await _notebook!.exists()) {
         await _notebook!.writeAsString('# Sổ tay học Trung – Anh\n\nAI tự bồi thêm từ mới, lỗi sai và câu mẫu mỗi ngày.\n');
       }
+      _sentFile = File('${dir.path}/kho_cau.json');
+      if (await _sentFile!.exists()) {
+        sentences = (jsonDecode(await _sentFile!.readAsString()) as List)
+            .map((e) => Sentence.fromJson(Map<String, dynamic>.from(e)))
+            .toList();
+      }
+      _logFile = File('${dir.path}/lich_su_the.json');
+      if (await _logFile!.exists()) {
+        reviewLog = (jsonDecode(await _logFile!.readAsString()) as List).map((e) => List<dynamic>.from(e)).toList();
+      }
     } catch (_) {}
     await _saveCards();
   }
@@ -223,12 +328,20 @@ class Store extends ChangeNotifier {
   Future<void> _saveCards() => _p.setString('cards', jsonEncode(cards.map((c) => c.toJson()).toList()));
 
   Future<void> saveSettings({bool notify = true}) async {
-    await _p.setString('apiKey', apiKey);
-    await _p.setString('model', model);
+    await _p.setString('provider', provider);
+    await _p.setString('aiKeys', jsonEncode(keys));
+    await _p.setString('aiModels', jsonEncode(models));
+    await _p.setString('aiModelLists', jsonEncode(modelLists));
+    await _p.remove('apiKey');
+    await _p.setString('voiceRegion', voiceRegion);
+    await _p.setString('voiceGender', voiceGender);
+    await _p.setString('voiceAge', voiceAge);
+    await _p.setDouble('voiceSpeed', voiceSpeed);
+    await _p.setString('voiceNames', jsonEncode(voiceNames));
+    await _p.setString('personaVoices', jsonEncode(personaVoices));
     await _p.setString('hsk', hskLevel);
     await _p.setString('enLevel', enLevel);
     await _p.setBool('daily', dailyLesson);
-    await _p.setStringList('extraModels', extraModels);
     await _p.setString('examDate', examDate);
     await _p.setInt('dailyGoal', dailyGoal);
     await _p.setBool('showPinyin', showPinyin);
@@ -293,6 +406,9 @@ class Store extends ChangeNotifier {
       c.due = DateTime.now().add(Duration(days: c.interval)).millisecondsSinceEpoch;
     }
     c.ef = (c.ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))).clamp(1.3, 2.8).toDouble();
+    reviewLog.add([c.id, grade, DateTime.now().millisecondsSinceEpoch]);
+    if (reviewLog.length > 30000) reviewLog = reviewLog.sublist(reviewLog.length - 30000);
+    await _saveLog();
     await _saveCards();
     await markStudied();
   }
@@ -424,7 +540,7 @@ Tạo $n từ/cụm từ ${isZh ? 'tiếng Trung giản thể' : 'tiếng Anh'} 
 Không lặp các từ đã có: $existing
 Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'tiếng Anh' : 'tiếng Trung'}","ex":"câu ví dụ trong ngữ cảnh nhà máy","exVi":"dịch"}]''';
     final j = await ai.askJson(prompt);
-    final list = (j as List).map((w) => VCard.fromAi(Map<String, dynamic>.from(w), lang, t.id)).toList();
+    final list = Gemini.asList(j).map((w) => VCard.fromAi(Map<String, dynamic>.from(w), lang, t.id)).toList();
     final n2 = await addCards(list);
     final md = StringBuffer('### Từ mới chủ đề ${t.name}\n');
     for (final w in list) {
@@ -432,5 +548,136 @@ Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","v
     }
     await appendNotebook(md.toString());
     return n2;
+  }
+
+  // ----- Lịch sử ôn thẻ -----
+  Future<void> _saveLog() async {
+    try {
+      await _logFile?.writeAsString(jsonEncode(reviewLog));
+    } catch (_) {}
+  }
+
+  VCard? cardById(String id) => cards.where((c) => c.id == id).firstOrNull;
+
+  /// Lịch sử của 1 thẻ (mới nhất trước).
+  List<List<dynamic>> historyOf(String cardId) => reviewLog.where((e) => e[0] == cardId).toList().reversed.toList();
+
+  int lapsesOf(String cardId) => reviewLog.where((e) => e[0] == cardId && e[1] == 0).length;
+
+  // ----- Kho câu theo chủ đề -----
+  Future<void> _saveSentences() async {
+    try {
+      await _sentFile?.writeAsString(jsonEncode(sentences.map((e) => e.toJson()).toList()));
+    } catch (_) {}
+  }
+
+  List<Sentence> sentencesOf(String topic) => sentences.where((e) => e.lang == lang && e.topic == topic).toList();
+
+  Future<void> markSentence(Sentence x, {bool? known, bool played = false}) async {
+    if (known != null) x.known = known;
+    if (played) x.plays++;
+    await _saveSentences();
+    notifyListeners();
+  }
+
+  /// AI soạn thêm [n] câu cho chủ đề (tối đa 500). Trả về số câu mới.
+  Future<int> generateSentences(Topic t, {int n = 25}) async {
+    final isZh = lang == 'zh';
+    final have = sentencesOf(t.id);
+    if (have.length >= sentenceTarget) return 0;
+    n = n.clamp(1, sentenceTarget - have.length);
+    final sit = _situations[(have.length ~/ 25) % _situations.length];
+    final avoid = have.reversed.take(60).map((e) => e.text).join(' | ');
+    final prompt = """
+Soạn đúng $n câu ${isZh ? 'tiếng Trung GIẢN THỂ (chữ giản thể, không dùng phồn thể)' : 'tiếng Anh'} giao tiếp thực tế, chủ đề "${t.name}" (${t.hint}), tình huống: $sit.
+Người học: Kan, người Việt, quản lý QA/lab nhà máy giày – vải, làm việc với người Trung Quốc đại lục và Đài Loan. Trình độ: $level (trộn câu ngắn dễ và câu dài hơn một chút).
+Câu tự nhiên như người bản xứ nói ở chỗ làm, không lặp ý, không trùng các câu đã có: $avoid
+Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu thanh' : 'IPA hoặc để trống'}","vi":"dịch tiếng Việt","other":"${isZh ? 'dịch tiếng Anh' : 'dịch tiếng Trung giản thể'}"}]}""";
+    final j = await ai.askJson(prompt, temperature: 0.9);
+    final seen = sentences.where((e) => e.lang == lang).map((e) => Sentence.norm(e.text)).toSet();
+    var added = 0;
+    for (final w in Gemini.asList(j)) {
+      if (w is! Map) continue;
+      final text = '${w['text'] ?? ''}'.trim();
+      final k = Sentence.norm(text);
+      if (text.isEmpty || seen.contains(k)) continue;
+      if (have.length + added >= sentenceTarget) break;
+      seen.add(k);
+      sentences.add(Sentence(
+        id: '$lang:${t.id}:${DateTime.now().microsecondsSinceEpoch}:$added',
+        lang: lang,
+        topic: t.id,
+        text: text,
+        reading: '${w['reading'] ?? ''}',
+        vi: '${w['vi'] ?? ''}',
+        other: '${w['other'] ?? ''}',
+      ));
+      added++;
+    }
+    await _saveSentences();
+    notifyListeners();
+    return added;
+  }
+
+  /// Thêm 1 câu vào thẻ ôn tập.
+  Future<bool> sentenceToCard(Sentence x) async {
+    final n = await addCards([
+      VCard(id: '${x.lang}:${x.text}', lang: x.lang, topic: x.topic, term: x.text, reading: x.reading, vi: x.vi, other: x.other)
+    ]);
+    return n > 0;
+  }
+
+  // ----- Sao lưu / khôi phục (thay cho đồng bộ tài khoản) -----
+  Future<File> exportBackup({bool includeKeys = false}) async {
+    final prefs = <String, dynamic>{};
+    for (final k in _p.getKeys()) {
+      if (!includeKeys && (k == 'aiKeys' || k == 'apiKey')) continue;
+      prefs[k] = _p.get(k);
+    }
+    final data = {
+      'app': 'hoc_trung_anh',
+      'version': 2,
+      'date': DateTime.now().toIso8601String(),
+      'prefs': prefs,
+      'sentences': sentences.map((e) => e.toJson()).toList(),
+      'reviewLog': reviewLog,
+      'notebook': await readNotebook(),
+    };
+    final dir = await getTemporaryDirectory();
+    final f = File('${dir.path}/HocTrungAnh_saoluu_${today()}.json');
+    await f.writeAsString(jsonEncode(data));
+    return f;
+  }
+
+  Future<void> importBackup(String raw) async {
+    final data = jsonDecode(raw);
+    if (data is! Map || data['app'] != 'hoc_trung_anh') {
+      throw GeminiError('File này không phải bản sao lưu của app.');
+    }
+    final prefs = Map<String, dynamic>.from(data['prefs'] ?? {});
+    for (final e in prefs.entries) {
+      final v = e.value;
+      if (v is bool) {
+        await _p.setBool(e.key, v);
+      } else if (v is int) {
+        await _p.setInt(e.key, v);
+      } else if (v is double) {
+        await _p.setDouble(e.key, v);
+      } else if (v is String) {
+        await _p.setString(e.key, v);
+      } else if (v is List) {
+        await _p.setStringList(e.key, v.map((x) => '$x').toList());
+      }
+    }
+    // giữ key AI đang có nếu bản sao lưu không chứa key
+    if (!prefs.containsKey('aiKeys')) await _p.setString('aiKeys', jsonEncode(keys));
+    sentences = ((data['sentences'] as List?) ?? []).map((e) => Sentence.fromJson(Map<String, dynamic>.from(e))).toList();
+    reviewLog = ((data['reviewLog'] as List?) ?? []).map((e) => List<dynamic>.from(e)).toList();
+    await _saveSentences();
+    await _saveLog();
+    final nb = data['notebook'];
+    if (nb is String && nb.isNotEmpty) await _notebook?.writeAsString(nb);
+    await load();
+    notifyListeners();
   }
 }

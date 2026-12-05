@@ -1,10 +1,14 @@
-# Học Trung Anh AI (Flutter · Android + iOS · Gemini API)
+# Học Trung Anh AI (Flutter · Android + iOS · Gemini / ChatGPT / DeepSeek / Qwen)
 
 App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, bán hàng, sản xuất, giày, vải, thực phẩm, dung môi/hoá chất, Lab/QA/ISO.
 
 ## Tính năng
 - **Bài AI hằng ngày**: Gemini tự soạn 8 từ + hội thoại + 3 câu luyện nói, bám theo lỗi sai gần đây.
 - **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
+- **Lịch sử học thẻ**: lưu mọi lượt ôn (ngày giờ, Quên/Khó/Nhớ/Dễ), tỉ lệ nhớ 7 ngày, danh sách thẻ hay quên, lịch sử từng thẻ.
+- **Kho 500 câu mỗi chủ đề**: AI soạn dần 25 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
+- **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
+- **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.
 - **Luyện nói & chấm phát âm**: nói vào micro → Gemini chấm từng từ, gợi ý sửa.
 - **Sổ tay Markdown (.md)**: AI tự ghi từ mới, lỗi sai, câu sửa mỗi ngày; xuất ra Drive/Zalo.
@@ -15,7 +19,7 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Chụp ảnh dịch**: nhãn hoá chất, MSDS, báo cáo test, thực đơn → AI đọc, tóm tắt, tách từ.
 - **Chữ Hán**: bộ thủ, thành phần, âm Hán Việt, mẹo nhớ, xem thứ tự nét và tự viết (Hanzi Writer).
 - **Tiến độ**: mục tiêu lượt học/ngày, lịch hoạt động 15 tuần, đếm ngược ngày thi.
-- **Cài đặt**: nhập Gemini API key (lấy tại https://aistudio.google.com/apikey), chọn model.
+- **Cài đặt**: chọn nhà cung cấp AI (Google Gemini, ChatGPT, DeepSeek, Qwen), nhập key + chọn model riêng cho từng loại. Chép lời YouTube chỉ chạy với Gemini.
 
 ## Cách 1 — Build APK trên Mac
 1. Cài Android Studio (mở 1 lần, chọn Standard để tải Android SDK).
@@ -32,7 +36,7 @@ Bản iPhone: cài thêm Xcode, chạy `build_apk.command` một lần (để t�
 
 ## Cài lên điện thoại Android
 Gửi file APK sang điện thoại → mở → cho phép "Cài ứng dụng không rõ nguồn gốc" → Cài đặt.
-Mở app → bánh răng (Cài đặt) → dán API key → Kiểm tra.
+Mở app → bánh răng (Cài đặt) → chọn nhà cung cấp AI → dán API key → Kiểm tra.
 
 ## Ghi chú
 - Phát âm dùng giọng đọc có sẵn của máy (Google TTS). Nếu không đọc được tiếng Trung, vào Cài đặt Android → Đầu ra văn bản sang lời nói → tải gói tiếng Trung.

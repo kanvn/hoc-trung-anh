@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
 import '../widgets.dart';
+import 'sentence_bank.dart';
 
 class TopicsScreen extends StatefulWidget {
   const TopicsScreen({super.key});
@@ -44,6 +45,16 @@ class _TopicsScreenState extends State<TopicsScreen> {
             const SizedBox(height: 6),
             Text(t.hint, style: const TextStyle(fontSize: 13, color: C.muted)),
             const SizedBox(height: 16),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: C.ink),
+              onPressed: () {
+                Navigator.pop(ctx);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => SentenceBankScreen(topic: t)));
+              },
+              icon: const Icon(Icons.format_list_numbered, size: 18),
+              label: Text('Kho 500 câu giao tiếp (${s.sentencesOf(t.id).length}/$sentenceTarget)'),
+            ),
+            const SizedBox(height: 8),
             FilledButton.icon(
               onPressed: () {
                 Navigator.pop(ctx);
@@ -123,8 +134,9 @@ class _TopicsScreenState extends State<TopicsScreen> {
                     Builder(builder: (_) {
                       final n = s.countTopic(t.id);
                       final l = s.learnedTopic(t.id);
-                      return Text('$n từ · ${n == 0 ? 0 : (l * 100 / n).round()}% đã thuộc',
-                          style: const TextStyle(fontSize: 12, color: C.muted));
+                      return Text('$n từ · ${n == 0 ? 0 : (l * 100 / n).round()}% thuộc · ${s.sentencesOf(t.id).length}/$sentenceTarget câu',
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 11, color: C.muted));
                     }),
                   ]),
                 ),

@@ -8,23 +8,41 @@ class GeminiError implements Exception {
   String toString() => message;
 }
 
-/// Gọi Gemini API qua REST (generateContent).
+/// Nhà cung cấp AI. Gemini dùng API riêng; ChatGPT, DeepSeek, Qwen dùng chuẩn OpenAI (chat/completions).
+class AiProvider {
+  final String id, name, keyHint, keyUrl, baseUrl;
+  final List<String> models;
+  const AiProvider(this.id, this.name, this.keyHint, this.keyUrl, this.baseUrl, this.models);
+  bool get isGemini => id == 'gemini';
+}
+
+const aiProviders = <AiProvider>[
+  AiProvider('gemini', 'Google Gemini', 'AIza…', 'aistudio.google.com/apikey',
+      'https://generativelanguage.googleapis.com/v1beta',
+      ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-lite']),
+  AiProvider('openai', 'ChatGPT (OpenAI)', 'sk-…', 'platform.openai.com/api-keys', 'https://api.openai.com/v1',
+      ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o', 'gpt-5-mini']),
+  AiProvider('deepseek', 'DeepSeek', 'sk-…', 'platform.deepseek.com/api_keys', 'https://api.deepseek.com/v1',
+      ['deepseek-chat', 'deepseek-reasoner']),
+  AiProvider('qwen', 'Qwen (Alibaba)', 'sk-…', 'modelstudio.console.alibabacloud.com',
+      'https://dashscope-intl.aliyuncs.com/compatible-mode/v1', ['qwen-plus', 'qwen-turbo', 'qwen-max']),
+];
+
+AiProvider providerById(String id) => aiProviders.firstWhere((p) => p.id == id, orElse: () => aiProviders.first);
+
+/// Gọi AI (giữ tên "Gemini" cho các màn hình cũ), tự chọn đúng API theo nhà cung cấp.
 class Gemini {
   static const _base = 'https://generativelanguage.googleapis.com/v1beta';
 
-  /// Các model gợi ý sẵn; nút "Kiểm tra" trong Cài đặt sẽ lấy danh sách thật từ Google.
-  static const defaultModels = [
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-3.5-flash',
-    'gemini-3.5-flash-lite',
-  ];
+  /// Các model Gemini gợi ý sẵn (giữ cho tương thích).
+  static List<String> get defaultModels => aiProviders.first.models;
 
   final String apiKey;
   final String model;
-  Gemini(this.apiKey, this.model);
+  final AiProvider provider;
+  Gemini(this.apiKey, this.model, [AiProvider? provider]) : provider = provider ?? aiProviders.first;
 
-  /// contents: [{'role':'user'|'model','parts':[{'text':...}]}]
+  /// contents: [{'role':'user'|'model','parts':[{'text':...}]}] (định dạng Gemini; tự đổi sang OpenAI khi cần)
   Future<String> generate({
     String? system,
     required List<Map<String, dynamic>> contents,
@@ -32,8 +50,14 @@ class Gemini {
     double temperature = 0.8,
   }) async {
     if (apiKey.trim().isEmpty) {
-      throw GeminiError('Chưa có Gemini API key. Vào Cài đặt để nhập key.');
+      throw GeminiError('Chưa có API key ${provider.name}. Vào Cài đặt để nhập key.');
     }
+    return provider.isGemini
+        ? _gemini(system, contents, json, temperature)
+        : _openai(system, contents, json, temperature);
+  }
+
+  Future<String> _gemini(String? system, List<Map<String, dynamic>> contents, bool json, double temperature) async {
     final uri = Uri.parse('$_base/models/$model:generateContent');
     final body = <String, dynamic>{
       'contents': contents,
@@ -52,23 +76,14 @@ class Gemini {
     try {
       r = await http
           .post(uri,
-              headers: {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': apiKey.trim(),
-              },
+              headers: {'Content-Type': 'application/json', 'x-goog-api-key': apiKey.trim()},
               body: jsonEncode(body))
           .timeout(const Duration(seconds: 180));
     } catch (e) {
       throw GeminiError('Không kết nối được Gemini: $e');
     }
     final text = utf8.decode(r.bodyBytes);
-    if (r.statusCode != 200) {
-      String msg = text;
-      try {
-        msg = jsonDecode(text)['error']['message'] as String;
-      } catch (_) {}
-      throw GeminiError('Gemini lỗi ${r.statusCode}: $msg');
-    }
+    if (r.statusCode != 200) throw GeminiError('Gemini lỗi ${r.statusCode}: ${_errMsg(text)}');
     final data = jsonDecode(text) as Map<String, dynamic>;
     final cands = data['candidates'] as List?;
     if (cands == null || cands.isEmpty) {
@@ -81,6 +96,91 @@ class Gemini {
       if (p is Map && p['text'] != null) out.write(p['text']);
     }
     return out.toString().trim();
+  }
+
+  /// Đổi tin nhắn kiểu Gemini sang kiểu OpenAI.
+  List<Map<String, dynamic>> _toOpenAi(String? system, List<Map<String, dynamic>> contents) {
+    final msgs = <Map<String, dynamic>>[
+      if (system != null) {'role': 'system', 'content': system},
+    ];
+    for (final c in contents) {
+      final role = c['role'] == 'model' ? 'assistant' : 'user';
+      final parts = (c['parts'] as List?) ?? [];
+      final hasImage = parts.any((p) => p is Map && p['inlineData'] != null);
+      if (parts.any((p) => p is Map && p['fileData'] != null)) {
+        throw GeminiError('Chỉ Gemini xem được video YouTube. Vào Cài đặt chọn Google Gemini để dùng tính năng này.');
+      }
+      if (!hasImage) {
+        msgs.add({
+          'role': role,
+          'content': [for (final p in parts) if (p is Map && p['text'] != null) p['text']].join('\n'),
+        });
+      } else {
+        msgs.add({
+          'role': role,
+          'content': [
+            for (final p in parts)
+              if (p is Map && p['text'] != null)
+                {'type': 'text', 'text': p['text']}
+              else if (p is Map && p['inlineData'] != null)
+                {
+                  'type': 'image_url',
+                  'image_url': {'url': 'data:${p['inlineData']['mimeType']};base64,${p['inlineData']['data']}'}
+                }
+          ],
+        });
+      }
+    }
+    return msgs;
+  }
+
+  Future<String> _openai(String? system, List<Map<String, dynamic>> contents, bool json, double temperature) async {
+    final msgs = _toOpenAi(system, contents);
+    // response_format json_object yêu cầu có chữ "JSON" trong tin nhắn.
+    if (json && !msgs.any((m) => '${m['content']}'.toLowerCase().contains('json'))) {
+      msgs.insert(0, {'role': 'system', 'content': 'Always reply with valid JSON only.'});
+    }
+    Future<http.Response> send(bool withTemp) {
+      final body = <String, dynamic>{
+        'model': model,
+        'messages': msgs,
+        if (withTemp) 'temperature': temperature,
+        if (json) 'response_format': {'type': 'json_object'},
+      };
+      return http
+          .post(Uri.parse('${provider.baseUrl}/chat/completions'),
+              headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ${apiKey.trim()}'},
+              body: jsonEncode(body))
+          .timeout(const Duration(seconds: 180));
+    }
+
+    http.Response r;
+    try {
+      r = await send(true);
+      // Một số model (vd. gpt-5, o-series) không nhận temperature tuỳ chỉnh → gửi lại không có temperature.
+      if (r.statusCode == 400 && utf8.decode(r.bodyBytes).contains('temperature')) r = await send(false);
+    } catch (e) {
+      throw GeminiError('Không kết nối được ${provider.name}: $e');
+    }
+    final text = utf8.decode(r.bodyBytes);
+    if (r.statusCode != 200) throw GeminiError('${provider.name} lỗi ${r.statusCode}: ${_errMsg(text)}');
+    final data = jsonDecode(text) as Map<String, dynamic>;
+    final choices = data['choices'] as List?;
+    if (choices == null || choices.isEmpty) throw GeminiError('${provider.name} không trả lời.');
+    final content = choices.first['message']?['content'];
+    var out = content is String ? content : '';
+    // Bỏ phần suy nghĩ <think>…</think> nếu model trả kèm.
+    out = out.replaceAll(RegExp(r'<think>[\s\S]*?</think>'), '');
+    return out.trim();
+  }
+
+  static String _errMsg(String text) {
+    try {
+      final e = jsonDecode(text)['error'];
+      if (e is Map && e['message'] != null) return '${e['message']}';
+      if (e is String) return e;
+    } catch (_) {}
+    return text.length > 300 ? text.substring(0, 300) : text;
   }
 
   /// Gửi 1 câu hỏi, nhận về JSON đã parse.
@@ -103,7 +203,7 @@ class Gemini {
 
   /// Gửi nhiều phần (ảnh, video YouTube, chữ), nhận về JSON.
   /// Ảnh: {'inlineData': {'mimeType': 'image/jpeg', 'data': base64}}
-  /// YouTube: {'fileData': {'fileUri': 'https://www.youtube.com/watch?v=...'}}
+  /// YouTube: {'fileData': {'fileUri': 'https://www.youtube.com/watch?v=...'}} (chỉ Gemini)
   Future<dynamic> askJsonParts(List<Map<String, dynamic>> parts, {double temperature = 0.4}) async {
     final t = await generate(
       json: true,
@@ -121,24 +221,33 @@ class Gemini {
       s = s.replaceFirst(RegExp(r'^```[a-zA-Z]*'), '');
       if (s.endsWith('```')) s = s.substring(0, s.length - 3);
     }
+    dynamic j;
     try {
-      return jsonDecode(s.trim());
+      j = jsonDecode(s.trim());
     } catch (_) {
-      throw GeminiError('Gemini trả về dữ liệu không đúng định dạng, thử lại.');
+      throw GeminiError('AI trả về dữ liệu không đúng định dạng, thử lại.');
     }
+    return j;
   }
 
-  /// Lấy danh sách model hỗ trợ generateContent (dùng để kiểm tra key).
-  static Future<List<String>> listModels(String apiKey) async {
+  /// Nếu cần mảng mà AI trả object chứa đúng 1 mảng → lấy mảng đó.
+  static List asList(dynamic j) {
+    if (j is List) return j;
+    if (j is Map) {
+      for (final v in j.values) {
+        if (v is List) return v;
+      }
+    }
+    throw GeminiError('AI trả về dữ liệu không đúng định dạng, thử lại.');
+  }
+
+  /// Lấy danh sách model (dùng để kiểm tra key).
+  static Future<List<String>> listModels(String apiKey, [AiProvider? provider]) async {
+    final p = provider ?? aiProviders.first;
+    if (!p.isGemini) return _listOpenAi(apiKey, p);
     final r = await http.get(Uri.parse('$_base/models?pageSize=200'),
         headers: {'x-goog-api-key': apiKey.trim()}).timeout(const Duration(seconds: 30));
-    if (r.statusCode != 200) {
-      String msg = r.body;
-      try {
-        msg = jsonDecode(r.body)['error']['message'] as String;
-      } catch (_) {}
-      throw GeminiError('Key không hợp lệ (${r.statusCode}): $msg');
-    }
+    if (r.statusCode != 200) throw GeminiError('Key không hợp lệ (${r.statusCode}): ${_errMsg(r.body)}');
     final models = (jsonDecode(r.body)['models'] as List?) ?? [];
     final out = <String>[];
     for (final m in models) {
@@ -153,5 +262,35 @@ class Gemini {
       }
     }
     return out;
+  }
+
+  static Future<List<String>> _listOpenAi(String apiKey, AiProvider p) async {
+    final r = await http.get(Uri.parse('${p.baseUrl}/models'),
+        headers: {'Authorization': 'Bearer ${apiKey.trim()}'}).timeout(const Duration(seconds: 30));
+    if (r.statusCode == 401 || r.statusCode == 403) {
+      throw GeminiError('Key không hợp lệ (${r.statusCode}): ${_errMsg(utf8.decode(r.bodyBytes))}');
+    }
+    if (r.statusCode != 200) {
+      // Máy chủ không có danh sách model → thử gọi thật 1 câu ngắn.
+      await Gemini(apiKey, p.models.first, p).generate(contents: [
+        {
+          'role': 'user',
+          'parts': [
+            {'text': 'Say OK'}
+          ]
+        }
+      ]);
+      return p.models;
+    }
+    final data = (jsonDecode(utf8.decode(r.bodyBytes))['data'] as List?) ?? [];
+    final out = <String>[];
+    for (final m in data) {
+      final id = '${m['id']}';
+      final bad = ['embed', 'tts', 'whisper', 'dall-e', 'image', 'audio', 'realtime', 'moderation', 'transcribe', 'search', 'vl-ocr'];
+      if (bad.any(id.contains)) continue;
+      if (p.id == 'openai' && !(id.startsWith('gpt') || id.startsWith('o'))) continue;
+      out.add(id);
+    }
+    return out.isEmpty ? p.models : out;
   }
 }

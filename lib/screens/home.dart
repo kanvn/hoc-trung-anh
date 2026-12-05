@@ -199,13 +199,13 @@ class _HomeScreenState extends State<HomeScreen> {
         ]),
         const SizedBox(height: 10),
         if (_loading) ...[
-          const Text('Gemini đang soạn bài cho anh…', style: TextStyle(color: Colors.white, fontSize: 16)),
+          const Text('AI đang soạn bài cho anh…', style: TextStyle(color: Colors.white, fontSize: 16)),
           const SizedBox(height: 12),
           const LinearProgressIndicator(color: C.red, backgroundColor: Color(0xFF2C2C33)),
         ] else if (lesson == null) ...[
           Text(
             s.apiKey.isEmpty
-                ? 'Nhập Gemini API key trong Cài đặt để AI soạn bài mới mỗi ngày theo công việc của anh.'
+                ? 'Nhập API key (Gemini, ChatGPT, DeepSeek hoặc Qwen) trong Cài đặt để AI soạn bài mới mỗi ngày theo công việc của anh.'
                 : 'Chưa có bài hôm nay cho ${s.langName}.',
             style: const TextStyle(color: Color(0xFFC9C9D1), fontSize: 14, height: 1.5),
           ),

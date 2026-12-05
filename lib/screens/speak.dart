@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../data.dart';
+import '../gemini.dart';
 import '../stt.dart';
 import '../widgets.dart';
 
@@ -44,7 +45,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
           'Tạo 3 câu ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} để luyện nói, chủ đề "${t.name}" (${t.hint}), trình độ ${s.level}, '
           'là câu Kan (QA nhà máy giày Việt Nam) hay phải nói thật. Trả JSON [{"text":"","reading":"${zh ? 'pinyin có dấu' : 'IPA'}","vi":"dịch"}]');
       s.speakQueue = [
-        for (final e in (j as List))
+        for (final e in Gemini.asList(j))
           {'text': '${e['text']}', 'reading': '${e['reading'] ?? ''}', 'vi': '${e['vi']}', 'topic': t.id}
       ];
       _i = 0;
@@ -229,7 +230,7 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('${r['label'] ?? ''}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-              const Text('Gemini chấm theo từng từ', style: TextStyle(fontSize: 13, color: C.muted)),
+              const Text('AI chấm theo từng từ', style: TextStyle(fontSize: 13, color: C.muted)),
             ]),
           ),
         ]),

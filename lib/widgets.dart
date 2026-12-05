@@ -43,18 +43,99 @@ class Panel extends StatelessWidget {
   }
 }
 
-/// Đọc to bằng giọng máy (TTS) theo ngôn ngữ.
+/// Đọc to bằng giọng máy (TTS) theo ngôn ngữ + giọng đã chọn (vùng, giới tính, tuổi).
 class Speaker {
   Speaker._();
   static final FlutterTts _tts = FlutterTts();
-  static Future<void> say(String text, {required String lang, double rate = 0.45, double pitch = 1.0, bool wait = false}) async {
+  static List<Map<String, String>>? _voices;
+
+  static Future<List<Map<String, String>>> allVoices() async {
+    if (_voices != null) return _voices!;
+    try {
+      final v = await _tts.getVoices;
+      _voices = [
+        for (final m in (v as List? ?? []))
+          if (m is Map) {for (final e in m.entries) '${e.key}': '${e.value}'}
+      ];
+    } catch (_) {
+      _voices = [];
+    }
+    return _voices!;
+  }
+
+  static bool _matches(Map<String, String> v, String locale) {
+    final loc = (v['locale'] ?? '').toLowerCase().replaceAll('_', '-');
+    final name = (v['name'] ?? '').toLowerCase();
+    switch (locale) {
+      case 'zh-TW':
+        return loc == 'zh-tw' || loc.startsWith('cmn-tw') || loc.contains('hant-tw') || name.startsWith('cmn-tw');
+      case 'zh-CN':
+        return loc == 'zh-cn' || loc.startsWith('cmn-cn') || loc.contains('hans-cn') || name.startsWith('cmn-cn');
+      default:
+        return loc.startsWith(locale.toLowerCase());
+    }
+  }
+
+  /// Danh sách giọng của máy cho 1 vùng (zh-CN / zh-TW / en-US).
+  static Future<List<Map<String, String>>> voicesFor(String locale) async =>
+      (await allVoices()).where((v) => _matches(v, locale)).toList();
+
+  /// Đoán giới tính giọng: dùng trường gender nếu máy có, nếu không thì theo tên giọng quen thuộc.
+  static String? guessGender(Map<String, String> v) {
+    final g = (v['gender'] ?? '').toLowerCase();
+    if (g.contains('female')) return 'f';
+    if (g.contains('male')) return 'm';
+    final n = (v['name'] ?? '').toLowerCase();
+    const male = ['ccd', 'ctd', 'li-mu', 'limu', 'yunxi', 'yunyang', 'yunjian', 'yunhao', 'zhiwei', 'kangkang',
+      'iol', 'iom', 'tpd', 'sfg', 'daniel', 'aaron', 'fred', 'alex', 'tom', 'rishi', 'eddy', 'reed', 'rocko', 'grandpa'];
+    const female = ['ccc', 'cce', 'ctc', 'cte', 'tingting', 'ting-ting', 'meijia', 'mei-jia', 'yu-shu', 'yushu', 'sinji',
+      'xiaoxiao', 'xiaoyi', 'hanhan', 'yating', 'huihui', 'samantha', 'karen', 'moira', 'tessa', 'sfb', 'tpc', 'tpf', 'grandma'];
+    if (n.contains('female') || female.any(n.contains)) return 'f';
+    if (n.contains('male') || male.any(n.contains)) return 'm';
+    return null;
+  }
+
+  static Future<Map<String, String>?> _pick(String locale, String key, String gender) async {
+    final s = Store.i;
+    final chosen = s.voiceNames[key];
+    if (chosen != null && chosen.contains('|')) {
+      final p = chosen.split('|');
+      return {'name': p[0], 'locale': p[1]};
+    }
+    final list = await voicesFor(locale);
+    if (list.isEmpty) return null;
+    final same = list.where((v) => guessGender(v) == gender).toList();
+    final pool = same.isEmpty ? list : same;
+    // ưu tiên giọng cài sẵn trên máy (không cần mạng)
+    pool.sort((a, b) {
+      int score(Map<String, String> v) =>
+          ((v['network_required'] ?? '') == '1' || (v['name'] ?? '').contains('network')) ? 1 : 0;
+      return score(a).compareTo(score(b));
+    });
+    final v = pool.first;
+    return {'name': v['name'] ?? '', 'locale': v['locale'] ?? locale};
+  }
+
+  /// voice: giọng riêng (vd. nhân vật trong nhóm chat); để trống = giọng chung trong Cài đặt.
+  static Future<void> say(String text,
+      {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, bool wait = false}) async {
+    final s = Store.i;
+    final v = voice ?? s.voice;
+    final locale = lang == 'zh' ? v.locale : 'en-US';
+    final key = lang == 'zh' ? v.key : 'en-${v.gender}';
     await _tts.stop();
     await _tts.awaitSpeakCompletion(wait);
-    await _tts.setLanguage(lang == 'zh' ? 'zh-CN' : 'en-US');
-    await _tts.setSpeechRate(rate);
-    await _tts.setPitch(pitch);
+    await _tts.setLanguage(locale);
+    try {
+      final picked = await _pick(locale, key, v.gender);
+      if (picked != null && (picked['name'] ?? '').isNotEmpty) await _tts.setVoice(picked);
+    } catch (_) {}
+    await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
+    await _tts.setPitch((pitch ?? v.pitch).clamp(0.5, 2.0).toDouble());
     await _tts.speak(text);
   }
+
+  static Future<void> stop() => _tts.stop();
 }
 
 class SpeakButton extends StatelessWidget {
@@ -109,4 +190,49 @@ class BackHeader extends StatelessWidget {
       if (trailing != null) trailing!,
     ]);
   }
+}
+
+/// Chọn giọng: vùng (đại lục / Đài Loan), nam / nữ, độ tuổi.
+class VoiceChips extends StatelessWidget {
+  final VoiceProfile value;
+  final ValueChanged<VoiceProfile> onChanged;
+  final bool showRegion;
+  const VoiceChips({super.key, required this.value, required this.onChanged, this.showRegion = true});
+
+  Widget _group(Map<String, String> items, String cur, ValueChanged<String> pick) => Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final e in items.entries)
+            ChoiceChip(
+              label: Text(e.value, style: const TextStyle(fontSize: 13)),
+              selected: cur == e.key,
+              onSelected: (_) => pick(e.key),
+            ),
+        ],
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final v = value;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (showRegion) ...[
+        _group(VoiceProfile.regionNames, v.region, (x) => onChanged(VoiceProfile(x, v.gender, v.age))),
+        const SizedBox(height: 6),
+      ],
+      _group(VoiceProfile.genderNames, v.gender, (x) => onChanged(VoiceProfile(v.region, x, v.age))),
+      const SizedBox(height: 6),
+      _group(VoiceProfile.ageNames, v.age, (x) => onChanged(VoiceProfile(v.region, v.gender, x))),
+    ]);
+  }
+}
+
+/// "5 phút trước", "hôm qua", "3 ngày trước"…
+String fmtAgo(int ms) {
+  final d = DateTime.now().difference(DateTime.fromMillisecondsSinceEpoch(ms));
+  if (d.inMinutes < 1) return 'vừa xong';
+  if (d.inHours < 1) return '${d.inMinutes} phút trước';
+  if (d.inDays < 1) return '${d.inHours} giờ trước';
+  if (d.inDays == 1) return 'hôm qua';
+  return '${d.inDays} ngày trước';
 }
