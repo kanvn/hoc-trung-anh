@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../ai_voice.dart';
 import 'local_voice_panel.dart';
-import 'azure_voice_panel.dart';
 import '../data.dart';
 import '../widgets.dart';
 
@@ -191,16 +190,13 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             label: const Text('Nghe thử giọng hiện tại'),
           ),
           const SizedBox(height: 14),
-          _section('1. Nguồn giọng', sub: 'AI offline: giọng AI chạy trong máy, tải 1 lần, không cần mạng (khuyên dùng). Microsoft: giọng 晓晓 Xiaoxiao, 云希 Yunxi, Đài Loan, Hồng Kông — trong nhất, cần key Azure (miễn phí ~500.000 ký tự/tháng). Gemini/ChatGPT: giọng online, cần key.', [
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: SegmentedButton<String>(
+          _section('1. Nguồn giọng', sub: 'AI offline: giọng AI chạy trong máy, tải 1 lần, không cần mạng (khuyên dùng). Gemini/ChatGPT: giọng online, cần key, Gemini miễn phí chỉ ~10 câu/ngày.', [
+            SegmentedButton<String>(
               segments: const [
                 ButtonSegment(value: 'device', label: Text('Máy')),
                 ButtonSegment(value: 'local', label: Text('AI offline')),
                 ButtonSegment(value: 'gemini', label: Text('Gemini')),
                 ButtonSegment(value: 'openai', label: Text('ChatGPT')),
-                ButtonSegment(value: 'azure', label: Text('Microsoft')),
               ],
               selected: {s.voiceSource},
               showSelectedIcon: false,
@@ -212,14 +208,9 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                 }
               },
             ),
-            ),
             if (local) ...[
               const SizedBox(height: 12),
               LocalVoicePanel(onChanged: () => setState(() {})),
-            ],
-            if (s.voiceSource == 'azure') ...[
-              const SizedBox(height: 12),
-              AzureVoicePanel(onChanged: () => setState(() {})),
             ],
             if (ai) ...[
               const SizedBox(height: 12),

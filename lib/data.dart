@@ -274,11 +274,7 @@ class Store extends ChangeNotifier {
   bool useAiCache = true; // có giọng AI đã tải trước thì dùng (offline)
   String aiCacheSource = 'gemini';
   bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
-  String voiceSource = 'device'; // device | local (AI offline) | gemini | openai | azure (Microsoft)
-  // Giọng AI Microsoft (Azure Speech): Xiaoxiao, Yunxi, HsiaoChen, HiuMaan…
-  String azureKey = '';
-  String azureRegion = 'southeastasia';
-  Map<String, String> azureVoices = {}; // 'cn-f' / 'tw-m' / 'en-f' → giọng chọn tay
+  String voiceSource = 'device'; // device | local (AI offline) | gemini | openai
   int localVoice = 3; // giọng AI offline đang chọn (3–57 nữ, 58–102 nam)
   Map<String, String> aiVoice = {'gemini': 'Kore', 'openai': 'nova'};
   Map<String, String> aiTtsModel = {'gemini': 'gemini-3.1-flash-tts-preview', 'openai': 'gpt-4o-mini-tts'};
@@ -353,9 +349,6 @@ class Store extends ChangeNotifier {
     useAiCache = _p.getBool('useAiCache') ?? true;
     aiCacheSource = _p.getString('aiCacheSource') ?? 'gemini';
     voiceSource = _p.getString('voiceSource') ?? 'device';
-    azureKey = _p.getString('azureKey') ?? '';
-    azureRegion = _p.getString('azureRegion') ?? 'southeastasia';
-    azureVoices = Map<String, String>.from(jsonDecode(_p.getString('azureVoices') ?? '{}'));
     localVoice = _p.getInt('localVoice') ?? 3;
     aiVoice = {...aiVoice, ...Map<String, String>.from(jsonDecode(_p.getString('aiVoice') ?? '{}'))};
     aiTtsModel = {...aiTtsModel, ...Map<String, String>.from(jsonDecode(_p.getString('aiTtsModel') ?? '{}'))};
@@ -458,9 +451,6 @@ class Store extends ChangeNotifier {
     await _p.setInt('voiceRepeat', voiceRepeat);
     await _p.setBool('slowSplit', slowSplit);
     await _p.setString('ttsEngine', ttsEngine);
-    await _p.setString('azureKey', azureKey);
-    await _p.setString('azureRegion', azureRegion);
-    await _p.setString('azureVoices', jsonEncode(azureVoices));
     await _p.setBool('reviewOnOpen', reviewOnOpen);
     await _p.setBool('pinyinStrict', pinyinStrict);
     await _p.setBool('toneColor', toneColor);
@@ -1047,7 +1037,7 @@ Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu 
   Future<File> exportBackup({bool includeKeys = false}) async {
     final prefs = <String, dynamic>{};
     for (final k in _p.getKeys()) {
-      if (!includeKeys && (k == 'aiKeys' || k == 'apiKey' || k == 'azureKey')) continue;
+      if (!includeKeys && (k == 'aiKeys' || k == 'apiKey')) continue;
       prefs[k] = _p.get(k);
     }
     final data = {
@@ -1088,7 +1078,6 @@ Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu 
     }
     // giữ key AI đang có nếu bản sao lưu không chứa key
     if (!prefs.containsKey('aiKeys')) await _p.setString('aiKeys', jsonEncode(keys));
-    if (!prefs.containsKey('azureKey')) await _p.setString('azureKey', azureKey);
     sentences = ((data['sentences'] as List?) ?? []).map((e) => Sentence.fromJson(Map<String, dynamic>.from(e))).toList();
     reviewLog = ((data['reviewLog'] as List?) ?? []).map((e) => List<dynamic>.from(e)).toList();
     await _saveSentences();
