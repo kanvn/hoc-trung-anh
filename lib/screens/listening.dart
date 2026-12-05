@@ -344,7 +344,7 @@ class _DialogueQuizState extends State<DialogueQuiz> {
     final t = topicById(_topic);
     try {
       final j = await s.ai.askJson('''
-Tạo bài nghe hiểu ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} trình độ ${s.level}, tình huống công việc chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam.
+Tạo bài nghe hiểu ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} trình độ ${s.level}, tình huống công việc chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam.
 JSON: {"title":"tên tiếng Việt","lines":[{"who":"A|B","text":"","reading":"${zh ? 'pinyin' : ''}","vi":""}] (6-10 câu),
 "questions":[{"q":"câu hỏi tiếng Việt","options":["","","",""],"answer":0-3,"why":"giải thích ngắn"}] (3 câu)}''');
       _d = Map<String, dynamic>.from(j);

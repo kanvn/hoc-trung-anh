@@ -124,7 +124,7 @@ class _StoryScreenState extends State<StoryScreen> {
     final t = topicById(_topic);
     try {
       final j = await s.ai.askJson('''
-Viết 1 truyện ngắn ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} (8–12 câu) cho người học trình độ ${s.level}, bối cảnh "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam, có nhân vật Kan.
+Viết 1 truyện ngắn ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} (8–12 câu) cho người học trình độ ${s.level}, bối cảnh "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam, có nhân vật Kan.
 Dùng chủ yếu từ dễ và các từ đã biết: $known. Lồng thêm các từ đang ôn: $fresh. Khoảng 90% từ phải dễ hiểu.
 JSON: {"title":"","titleVi":"","lines":[{"text":"câu","vi":"dịch",${_tokenSpec(zh)}}],"questions":[{"q":"câu hỏi tiếng Việt","a":"đáp án"}] (2 câu)}''');
       _story = Map<String, dynamic>.from(j);

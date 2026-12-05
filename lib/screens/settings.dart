@@ -17,6 +17,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final s = Store.i;
   late final _key = TextEditingController(text: s.apiKey);
   late final _en = TextEditingController(text: s.enLevel);
+  late final _base = TextEditingController(text: s.customBaseUrl);
+  late final _customModel = TextEditingController();
+  late final _tutor = TextEditingController(text: s.tutorName);
   bool _checking = false;
   bool _hide = true;
   String? _status;
@@ -81,7 +84,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _status = null;
     });
     try {
-      final list = await Gemini.listModels(_key.text, s.aiProvider);
+      s.customBaseUrl = _base.text.trim();
+      final list = await Gemini.listModels(_key.text, s.aiProvider, s.provider == 'custom' ? s.customBaseUrl : '');
       s.apiKey = _key.text.trim();
       s.extraModels = list;
       if (!list.contains(s.model) && list.isNotEmpty) {
@@ -101,11 +105,105 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void dispose() {
     s.apiKey = _key.text.trim();
     s.enLevel = _en.text.trim().isEmpty ? s.enLevel : _en.text.trim();
+    if (_tutor.text.trim().isNotEmpty) s.tutorName = _tutor.text.trim();
+    s.customBaseUrl = _base.text.trim();
     s.saveSettings(notify: false).then((_) => Future.microtask(s.refresh));
     _key.dispose();
     _en.dispose();
     super.dispose();
   }
+
+  Future<String?> _askName(String title, String init) {
+    final c = TextEditingController(text: init);
+    return showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: TextField(controller: c, autofocus: true),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Huỷ')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('Lưu')),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _afterSwitch() async {
+    _en.text = s.enLevel;
+    if (mounted) setState(() {});
+  }
+
+  Widget _accountsPanel() => Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Row(children: [
+            Icon(Icons.people_outline, size: 20, color: C.red),
+            SizedBox(width: 8),
+            Text('Tài khoản học', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+          ]),
+          for (final p in s.profiles)
+            RadioListTile<String>(
+              contentPadding: EdgeInsets.zero,
+              value: p['id']!,
+              groupValue: s.pid,
+              title: Text(p['name'] ?? ''),
+              subtitle: p['id'] == s.pid
+                  ? Text('Đang dùng · ${s.cards.length} thẻ · ${s.sentences.length} câu · chuỗi ${s.shownStreak} ngày', style: const TextStyle(fontSize: 12))
+                  : null,
+              secondary: p['id'] == s.pid
+                  ? null
+                  : IconButton(
+                      tooltip: 'Xoá tài khoản',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () async {
+                        final ok = await showDialog<bool>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: Text('Xoá tài khoản "${p['name']}"?'),
+                            content: const Text('Toàn bộ tiến độ học của tài khoản này sẽ bị xoá vĩnh viễn, không khôi phục được.'),
+                            actions: [
+                              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Huỷ')),
+                              FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Xoá vĩnh viễn')),
+                            ],
+                          ),
+                        );
+                        if (ok == true) {
+                          await s.deleteProfile(p['id']!);
+                          if (mounted) setState(() {});
+                        }
+                      },
+                    ),
+              onChanged: (v) async {
+                if (v == null || v == s.pid) return;
+                await s.switchProfile(v);
+                await _afterSwitch();
+                if (mounted) toast(context, 'Đã chuyển sang ${s.name}');
+              },
+            ),
+          Wrap(spacing: 8, children: [
+            OutlinedButton.icon(
+              onPressed: () async {
+                final n = await _askName('Tên người học mới', '');
+                if (n == null) return;
+                await s.addProfile(n);
+                await _afterSwitch();
+              },
+              icon: const Icon(Icons.person_add_alt),
+              label: const Text('Thêm tài khoản'),
+            ),
+            TextButton(
+              onPressed: () async {
+                final n = await _askName('Đổi tên tài khoản', s.name);
+                if (n == null || n.trim().isEmpty) return;
+                await s.renameProfile(n);
+                if (mounted) setState(() {});
+              },
+              child: const Text('Đổi tên'),
+            ),
+          ]),
+          const Text('Mỗi tài khoản lưu riêng thẻ từ, kho câu, lịch sử ôn, lỗi sai, sổ tay và chuỗi ngày học. Key AI và giọng đọc dùng chung.',
+              style: TextStyle(fontSize: 12, color: C.muted)),
+        ]),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +212,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: ListView(padding: const EdgeInsets.all(20), children: [
           const BackHeader('Cài đặt', showBack: true),
           const SizedBox(height: 16),
+          _accountsPanel(),
+          const SizedBox(height: 14),
+          Panel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Row(children: [
+                Icon(Icons.face_retouching_natural, size: 20, color: C.red),
+                SizedBox(width: 8),
+                Text('Tên gia sư AI', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+              ]),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _tutor,
+                decoration: const InputDecoration(hintText: 'vd: A Lý, cô Mai, 李老师'),
+                onSubmitted: (v) {
+                  if (v.trim().isEmpty) return;
+                  s.tutorName = v.trim();
+                  s.saveSettings();
+                },
+              ),
+              const SizedBox(height: 4),
+              const Text('AI xưng tên này khi chat, sửa lỗi và trong nhóm chat.', style: TextStyle(fontSize: 12, color: C.muted)),
+            ]),
+          ),
+          const SizedBox(height: 14),
           Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Row(children: [
@@ -136,7 +258,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
               const SizedBox(height: 10),
-              Text('API key ${s.aiProvider.name} (lấy tại ${s.aiProvider.keyUrl})', style: const TextStyle(fontSize: 13, color: C.muted)),
+              if (s.provider == 'custom') ...[
+                TextField(
+                  controller: _base,
+                  keyboardType: TextInputType.url,
+                  decoration: const InputDecoration(labelText: 'Địa chỉ API (vd: https://api.xxx.com/v1)'),
+                  onChanged: (v) => s.customBaseUrl = v.trim(),
+                ),
+                const SizedBox(height: 10),
+              ],
+              Text('API key ${s.aiProvider.name}${s.aiProvider.keyUrl.isEmpty ? '' : ' (lấy tại ${s.aiProvider.keyUrl})'}', style: const TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),
               Row(children: [
                 Expanded(
@@ -179,6 +310,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   s.saveSettings();
                 },
               ),
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(
+                  child: TextField(
+                    controller: _customModel,
+                    decoration: const InputDecoration(hintText: 'Hoặc gõ tên model khác…', isDense: true),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    final m = _customModel.text.trim();
+                    if (m.isEmpty) return;
+                    setState(() {
+                      s.extraModels = {...s.extraModels, m}.toList();
+                      s.model = m;
+                      _customModel.clear();
+                    });
+                    s.saveSettings();
+                  },
+                  child: const Text('Dùng'),
+                ),
+              ]),
               const SizedBox(height: 6),
               Text(
                   s.aiProvider.isGemini
@@ -299,10 +452,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 4),
               Text(s.voice.label, style: const TextStyle(fontSize: 12, color: C.muted)),
               const SizedBox(height: 10),
+              if (s.voiceRegion == 'hk')
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text('Hồng Kông: máy đọc chữ Hán bằng giọng Quảng Đông (khác tiếng Phổ thông). Pinyin và chấm phát âm vẫn theo Phổ thông.',
+                      style: TextStyle(fontSize: 12, color: C.amber)),
+                ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Chữ phồn thể (繁體)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Hợp với Đài Loan, Hồng Kông · áp dụng cho nội dung AI tạo mới', style: TextStyle(fontSize: 12)),
+                value: s.traditional,
+                onChanged: (v) {
+                  setState(() => s.traditional = v);
+                  s.saveSettings();
+                },
+              ),
               VoiceChips(
                 value: s.voice,
                 onChanged: (v) {
                   setState(() {
+                    if (v.region != s.voiceRegion && v.region != 'cn') s.traditional = true;
                     s.voiceRegion = v.region;
                     s.voiceGender = v.gender;
                     s.voiceAge = v.age;

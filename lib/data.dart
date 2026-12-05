@@ -159,7 +159,7 @@ class VoiceProfile {
   }
   String get code => '$region-$gender-$age';
   String get key => '$region-$gender';
-  String get locale => region == 'tw' ? 'zh-TW' : 'zh-CN';
+  String get locale => const {'tw': 'zh-TW', 'hk': 'zh-HK'}[region] ?? 'zh-CN';
 
   /// Cao độ giọng: nữ cao hơn nam, trẻ em cao nhất, người già trầm hơn.
   double get pitch {
@@ -173,7 +173,7 @@ class VoiceProfile {
 
   String get label => '${regionNames[region]} · ${genderNames[gender]} · ${ageNames[age]}';
 
-  static const regionNames = {'cn': 'Trung Quốc (đại lục)', 'tw': 'Đài Loan'};
+  static const regionNames = {'cn': 'Trung Quốc (đại lục)', 'tw': 'Đài Loan', 'hk': 'Hồng Kông (Quảng Đông)'};
   static const genderNames = {'f': 'Nữ', 'm': 'Nam'};
   static const ageNames = {'child': 'Trẻ em', 'young': 'Thanh niên', 'adult': 'Trung niên', 'old': 'Người già'};
 }
@@ -226,6 +226,32 @@ class Store extends ChangeNotifier {
   set extraModels(List<String> v) => modelLists[provider] = v;
   AiProvider get aiProvider => providerById(provider);
 
+  // Tài khoản: mỗi người học có tiến độ riêng trên cùng máy
+  List<Map<String, String>> profiles = [];
+  String pid = 'default';
+  String get name => profiles.firstWhere((p) => p['id'] == pid, orElse: () => {'name': 'Kan'})['name'] ?? 'Kan';
+  String _k(String key) => pid == 'default' ? key : 'p_${pid}_$key';
+  String _f(String file) => pid == 'default' ? file : file.replaceFirst('.', '_$pid.');
+
+  String tutorName = 'A Lý'; // tên gọi của AI gia sư
+  bool traditional = false; // chữ phồn thể
+  String customBaseUrl = ''; // địa chỉ API cho nhà cung cấp "Tuỳ chỉnh"
+  String get zhScript => traditional ? 'phồn thể' : 'giản thể';
+
+  /// Gợi ý vùng miền + kiểu chữ đưa vào prompt.
+  String get regionHint {
+    if (lang != 'zh') return '';
+    final script = 'Viết chữ Hán $zhScript.';
+    switch (voiceRegion) {
+      case 'tw':
+        return '$script Dùng từ ngữ, cách nói của người Đài Loan.';
+      case 'hk':
+        return '$script Người nói là người Hồng Kông: tiếng Phổ thông kiểu Hồng Kông, có thể chen ít từ Quảng Đông thông dụng (giải thích nghĩa).';
+      default:
+        return '$script Dùng tiếng Phổ thông chuẩn Trung Quốc đại lục.';
+    }
+  }
+
   // Giọng đọc
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
@@ -257,7 +283,7 @@ class Store extends ChangeNotifier {
   String chatTopic = 'sales';
   List<Map<String, String>> speakQueue = [];
 
-  Gemini get ai => Gemini(apiKey, model, aiProvider);
+  Gemini get ai => Gemini(apiKey, model, aiProvider, provider == 'custom' ? customBaseUrl : '');
   String get langName => lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh';
   String get level => lang == 'zh' ? hskLevel : enLevel;
 
@@ -286,38 +312,53 @@ class Store extends ChangeNotifier {
     voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
     voiceNames = Map<String, String>.from(jsonDecode(_p.getString('voiceNames') ?? '{}'));
     personaVoices = Map<String, String>.from(jsonDecode(_p.getString('personaVoices') ?? '{}'));
-    lang = _p.getString('lang') ?? 'zh';
-    hskLevel = _p.getString('hsk') ?? hskLevel;
-    enLevel = _p.getString('enLevel') ?? enLevel;
-    dailyLesson = _p.getBool('daily') ?? true;
-    mistakes = _p.getStringList('mistakes') ?? [];
-    speakScores = (_p.getStringList('speak') ?? []).map(int.parse).toList();
-    streak = _p.getInt('streak') ?? 0;
-    lastStudy = _p.getString('lastStudy') ?? '';
-    activity = Map<String, int>.from(jsonDecode(_p.getString('activity') ?? '{}'));
-    examDate = _p.getString('examDate') ?? '';
-    dailyGoal = _p.getInt('dailyGoal') ?? 30;
-    showPinyin = _p.getBool('showPinyin') ?? true;
-    final raw = _p.getString('cards');
+    tutorName = _p.getString('tutorName') ?? 'A Lý';
+    traditional = _p.getBool('traditional') ?? false;
+    customBaseUrl = _p.getString('customBaseUrl') ?? '';
+    profiles = (jsonDecode(_p.getString('profiles') ?? '[]') as List).map((e) => Map<String, String>.from(e)).toList();
+    if (profiles.isEmpty) profiles = [{'id': 'default', 'name': 'Kan'}];
+    pid = _p.getString('pid') ?? 'default';
+    if (!profiles.any((p) => p['id'] == pid)) pid = profiles.first['id']!;
+    await _loadProfile();
+  }
+
+  /// Tải tiến độ học của tài khoản đang chọn.
+  Future<void> _loadProfile() async {
+    sentences = [];
+    reviewLog = [];
+    speakQueue = [];
+    lang = _p.getString(_k('lang')) ?? 'zh';
+    hskLevel = _p.getString(_k('hsk')) ?? hskLevel;
+    enLevel = _p.getString(_k('enLevel')) ?? enLevel;
+    dailyLesson = _p.getBool(_k('daily')) ?? true;
+    mistakes = _p.getStringList(_k('mistakes')) ?? [];
+    speakScores = (_p.getStringList(_k('speak')) ?? []).map(int.parse).toList();
+    streak = _p.getInt(_k('streak')) ?? 0;
+    lastStudy = _p.getString(_k('lastStudy')) ?? '';
+    activity = Map<String, int>.from(jsonDecode(_p.getString(_k('activity')) ?? '{}'));
+    examDate = _p.getString(_k('examDate')) ?? '';
+    dailyGoal = _p.getInt(_k('dailyGoal')) ?? 30;
+    showPinyin = _p.getBool(_k('showPinyin')) ?? true;
+    final raw = _p.getString(_k('cards'));
     if (raw == null) {
-      cards = List.of(_seed);
+      cards = _seed.map((c) => VCard.fromJson(c.toJson())).toList();
     } else {
       cards = (jsonDecode(raw) as List).map((e) => VCard.fromJson(Map<String, dynamic>.from(e))).toList();
     }
-    lessons = jsonDecode(_p.getString('lessons') ?? '{}');
+    lessons = jsonDecode(_p.getString(_k('lessons')) ?? '{}');
     try {
       final dir = await getApplicationDocumentsDirectory();
-      _notebook = File('${dir.path}/so_tay.md');
+      _notebook = File('${dir.path}/${_f('so_tay.md')}');
       if (!await _notebook!.exists()) {
         await _notebook!.writeAsString('# Sổ tay học Trung – Anh\n\nAI tự bồi thêm từ mới, lỗi sai và câu mẫu mỗi ngày.\n');
       }
-      _sentFile = File('${dir.path}/kho_cau.json');
+      _sentFile = File('${dir.path}/${_f('kho_cau.json')}');
       if (await _sentFile!.exists()) {
         sentences = (jsonDecode(await _sentFile!.readAsString()) as List)
             .map((e) => Sentence.fromJson(Map<String, dynamic>.from(e)))
             .toList();
       }
-      _logFile = File('${dir.path}/lich_su_the.json');
+      _logFile = File('${dir.path}/${_f('lich_su_the.json')}');
       if (await _logFile!.exists()) {
         reviewLog = (jsonDecode(await _logFile!.readAsString()) as List).map((e) => List<dynamic>.from(e)).toList();
       }
@@ -325,7 +366,7 @@ class Store extends ChangeNotifier {
     await _saveCards();
   }
 
-  Future<void> _saveCards() => _p.setString('cards', jsonEncode(cards.map((c) => c.toJson()).toList()));
+  Future<void> _saveCards() => _p.setString(_k('cards'), jsonEncode(cards.map((c) => c.toJson()).toList()));
 
   Future<void> saveSettings({bool notify = true}) async {
     await _p.setString('provider', provider);
@@ -339,20 +380,68 @@ class Store extends ChangeNotifier {
     await _p.setDouble('voiceSpeed', voiceSpeed);
     await _p.setString('voiceNames', jsonEncode(voiceNames));
     await _p.setString('personaVoices', jsonEncode(personaVoices));
-    await _p.setString('hsk', hskLevel);
-    await _p.setString('enLevel', enLevel);
-    await _p.setBool('daily', dailyLesson);
-    await _p.setString('examDate', examDate);
-    await _p.setInt('dailyGoal', dailyGoal);
-    await _p.setBool('showPinyin', showPinyin);
+    await _p.setString('tutorName', tutorName);
+    await _p.setBool('traditional', traditional);
+    await _p.setString('customBaseUrl', customBaseUrl);
+    await _p.setString(_k('hsk'), hskLevel);
+    await _p.setString(_k('enLevel'), enLevel);
+    await _p.setBool(_k('daily'), dailyLesson);
+    await _p.setString(_k('examDate'), examDate);
+    await _p.setInt(_k('dailyGoal'), dailyGoal);
+    await _p.setBool(_k('showPinyin'), showPinyin);
     if (notify) notifyListeners();
   }
 
   void refresh() => notifyListeners();
 
+  // ----- Quản lý tài khoản -----
+  Future<void> _saveProfiles() async {
+    await _p.setString('profiles', jsonEncode(profiles));
+    await _p.setString('pid', pid);
+  }
+
+  Future<void> switchProfile(String id) async {
+    pid = id;
+    await _saveProfiles();
+    await _loadProfile();
+    tab = 0;
+    notifyListeners();
+  }
+
+  Future<void> addProfile(String n) async {
+    final id = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+    profiles.add({'id': id, 'name': n.trim().isEmpty ? 'Bạn mới' : n.trim()});
+    await switchProfile(id);
+  }
+
+  Future<void> renameProfile(String n) async {
+    for (final p in profiles) {
+      if (p['id'] == pid) p['name'] = n.trim();
+    }
+    await _saveProfiles();
+    notifyListeners();
+  }
+
+  Future<void> deleteProfile(String id) async {
+    if (profiles.length <= 1 || id == pid) return;
+    for (final key in _p.getKeys().where((k) => k.startsWith('p_${id}_')).toList()) {
+      await _p.remove(key);
+    }
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      for (final f in ['so_tay.md', 'kho_cau.json', 'lich_su_the.json']) {
+        final file = File('${dir.path}/${id == 'default' ? f : f.replaceFirst('.', '_$id.')}');
+        if (await file.exists()) await file.delete();
+      }
+    } catch (_) {}
+    profiles.removeWhere((p) => p['id'] == id);
+    await _saveProfiles();
+    notifyListeners();
+  }
+
   void setLang(String l) {
     lang = l;
-    _p.setString('lang', l);
+    _p.setString(_k('lang'), l);
     notifyListeners();
   }
 
@@ -373,6 +462,18 @@ class Store extends ChangeNotifier {
   int learnedTopic(String t) => cards.where((c) => c.lang == lang && c.topic == t && c.reps > 0).length;
 
   /// Thêm thẻ mới, trả về số thẻ thật sự mới.
+  Future<void> deleteCard(VCard c) async {
+    cards.removeWhere((x) => x.id == c.id);
+    await _saveCards();
+    notifyListeners();
+  }
+
+  Future<void> moveCard(VCard c, String topic) async {
+    c.topic = topic;
+    await _saveCards();
+    notifyListeners();
+  }
+
   Future<int> addCards(List<VCard> list) async {
     var n = 0;
     for (final c in list) {
@@ -425,14 +526,14 @@ class Store extends ChangeNotifier {
   Future<void> addMistake(String m) async {
     mistakes.insert(0, m);
     if (mistakes.length > 40) mistakes = mistakes.sublist(0, 40);
-    await _p.setStringList('mistakes', mistakes);
+    await _p.setStringList(_k('mistakes'), mistakes);
     await appendNotebook('- ❌ Sai: $m');
   }
 
   Future<void> addSpeakScore(int s) async {
     speakScores.add(s);
     if (speakScores.length > 30) speakScores = speakScores.sublist(speakScores.length - 30);
-    await _p.setStringList('speak', speakScores.map((e) => '$e').toList());
+    await _p.setStringList(_k('speak'), speakScores.map((e) => '$e').toList());
     await markStudied();
   }
 
@@ -459,7 +560,7 @@ class Store extends ChangeNotifier {
         activity.remove(k);
       }
     }
-    await _p.setString('activity', jsonEncode(activity));
+    await _p.setString(_k('activity'), jsonEncode(activity));
     if (lastStudy == t) {
       notifyListeners();
       return;
@@ -468,8 +569,8 @@ class Store extends ChangeNotifier {
     final ys = '${y.year}-${y.month.toString().padLeft(2, '0')}-${y.day.toString().padLeft(2, '0')}';
     streak = lastStudy == ys ? streak + 1 : 1;
     lastStudy = t;
-    await _p.setInt('streak', streak);
-    await _p.setString('lastStudy', t);
+    await _p.setInt(_k('streak'), streak);
+    await _p.setString(_k('lastStudy'), t);
     notifyListeners();
   }
 
@@ -500,8 +601,8 @@ class Store extends ChangeNotifier {
     final recent = mistakes.take(10).join('; ');
     final isZh = lang == 'zh';
     final prompt = '''
-Bạn là giáo viên ${isZh ? 'tiếng Trung (giản thể, có pinyin)' : 'tiếng Anh'} cho người Việt tên Kan, làm quản lý chất lượng / lab / tuân thủ hoá chất ở nhà máy giày – vải tại Việt Nam, thường làm việc với khách Trung Quốc, Đài Loan và khách nước ngoài.
-Trình độ: $level.
+Bạn là giáo viên ${isZh ? 'tiếng Trung (chữ $zhScript, có pinyin)' : 'tiếng Anh'} cho người Việt tên $name, làm quản lý chất lượng / lab / tuân thủ hoá chất ở nhà máy giày – vải tại Việt Nam, thường làm việc với khách Trung Quốc, Đài Loan và khách nước ngoài.
+Trình độ: $level. $regionHint
 Hãy soạn bài học hôm nay (${today()}), chọn 1 tình huống công việc thực tế trong các mảng: công ty, bán hàng, sản xuất, giày, vải, thực phẩm/tiếp khách, dung môi/hoá chất, lab/QA/ISO.
 ${recent.isEmpty ? '' : 'Ưu tiên ôn lại các lỗi gần đây: $recent'}
 Trả về JSON đúng mẫu:
@@ -521,7 +622,7 @@ Trả về JSON đúng mẫu:
         lessons.remove(k);
       }
     }
-    await _p.setString('lessons', jsonEncode(lessons));
+    await _p.setString(_k('lessons'), jsonEncode(lessons));
     final md = StringBuffer('### Bài AI (${isZh ? '中文' : 'English'}): ${j['title']}\n');
     for (final w in words) {
       md.writeln('- **${w.term}** ${w.reading} — ${w.vi} / ${w.other}  \n  _${w.ex}_ — ${w.exVi}');
@@ -536,7 +637,7 @@ Trả về JSON đúng mẫu:
     final isZh = lang == 'zh';
     final existing = cards.where((c) => c.lang == lang && c.topic == t.id).map((c) => c.term).join(', ');
     final prompt = '''
-Tạo $n từ/cụm từ ${isZh ? 'tiếng Trung giản thể' : 'tiếng Anh'} hay dùng trong công việc chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam. Trình độ: $level.
+Tạo $n từ/cụm từ ${isZh ? 'tiếng Trung chữ $zhScript' : 'tiếng Anh'} hay dùng trong công việc chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam. Trình độ: $level.
 Không lặp các từ đã có: $existing
 Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'tiếng Anh' : 'tiếng Trung'}","ex":"câu ví dụ trong ngữ cảnh nhà máy","exVi":"dịch"}]''';
     final j = await ai.askJson(prompt);
@@ -589,10 +690,10 @@ Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","v
     final sit = _situations[(have.length ~/ 25) % _situations.length];
     final avoid = have.reversed.take(60).map((e) => e.text).join(' | ');
     final prompt = """
-Soạn đúng $n câu ${isZh ? 'tiếng Trung GIẢN THỂ (chữ giản thể, không dùng phồn thể)' : 'tiếng Anh'} giao tiếp thực tế, chủ đề "${t.name}" (${t.hint}), tình huống: $sit.
-Người học: Kan, người Việt, quản lý QA/lab nhà máy giày – vải, làm việc với người Trung Quốc đại lục và Đài Loan. Trình độ: $level (trộn câu ngắn dễ và câu dài hơn một chút).
+Soạn đúng $n câu ${isZh ? 'tiếng Trung chữ ${zhScript.toUpperCase()}' : 'tiếng Anh'} giao tiếp thực tế, chủ đề "${t.name}" (${t.hint}), tình huống: $sit.
+Người học: $name, người Việt, quản lý QA/lab nhà máy giày – vải, làm việc với người Trung Quốc đại lục và Đài Loan. Trình độ: $level (trộn câu ngắn dễ và câu dài hơn một chút).
 Câu tự nhiên như người bản xứ nói ở chỗ làm, không lặp ý, không trùng các câu đã có: $avoid
-Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu thanh' : 'IPA hoặc để trống'}","vi":"dịch tiếng Việt","other":"${isZh ? 'dịch tiếng Anh' : 'dịch tiếng Trung giản thể'}"}]}""";
+Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu thanh' : 'IPA hoặc để trống'}","vi":"dịch tiếng Việt","other":"${isZh ? 'dịch tiếng Anh' : 'dịch tiếng Trung chữ $zhScript'}"}]}""";
     final j = await ai.askJson(prompt, temperature: 0.9);
     final seen = sentences.where((e) => e.lang == lang).map((e) => Sentence.norm(e.text)).toSet();
     var added = 0;
@@ -656,6 +757,7 @@ Trả về JSON: {"items":[{"text":"câu","reading":"${isZh ? 'pinyin có dấu 
     }
     final prefs = Map<String, dynamic>.from(data['prefs'] ?? {});
     for (final e in prefs.entries) {
+      if (e.key == 'pid') continue; // khôi phục vào tài khoản đang chọn
       final v = e.value;
       if (v is bool) {
         await _p.setBool(e.key, v);

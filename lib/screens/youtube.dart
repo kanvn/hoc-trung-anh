@@ -37,7 +37,7 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
         },
         {
           'text': '''
-Chép lại lời nói ${zh ? 'tiếng Trung (chữ giản thể)' : 'tiếng Anh'} trong video này thành từng câu ngắn, tối đa 40 câu đầu.
+Chép lại lời nói ${zh ? 'tiếng Trung (chữ ${Store.i.zhScript})' : 'tiếng Anh'} trong video này thành từng câu ngắn, tối đa 40 câu đầu.
 JSON: {"title":"tên video tiếng Việt ngắn","lines":[{"start":giây bắt đầu (số),"text":"câu gốc","reading":"${zh ? 'pinyin có dấu' : ''}","vi":"dịch tiếng Việt","words":[{"term":"","reading":"","vi":""}] (0-2 từ đáng học, trình độ ${s.level})}]}'''
         },
       ]);

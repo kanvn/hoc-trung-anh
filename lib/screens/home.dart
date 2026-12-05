@@ -9,6 +9,7 @@ import 'group_chat.dart';
 import 'reading.dart';
 import 'hanzi.dart';
 import 'youtube.dart';
+import 'dictionary.dart';
 import 'progress.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -68,7 +69,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(_greet(), style: const TextStyle(fontSize: 13, color: C.muted)),
-                  const Text('Kan', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                  Text(s.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
                 ]),
               ),
               Container(
@@ -125,6 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisSpacing: 10,
               childAspectRatio: 0.95,
               children: [
+                _tool(Icons.menu_book_outlined, const Color(0xFF1C6E75), 'Từ điển', 'tra & sổ từ', const DictionaryScreen()),
                 _tool(Icons.groups_outlined, const Color(0xFF7A2E8E), 'Nhóm chat', 'AI + 2 bạn', const GroupChatScreen()),
                 _tool(Icons.grid_view_rounded, const Color(0xFF1D4AA8), 'Chủ đề', 'theo công việc', const TopicsScreen()),
                 _tool(Icons.auto_stories_outlined, C.green, 'Truyện AI', 'đọc dễ hiểu', const StoryScreen()),

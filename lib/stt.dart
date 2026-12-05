@@ -1,4 +1,5 @@
 import 'package:speech_to_text/speech_to_text.dart';
+import 'data.dart';
 
 /// Nhận dạng giọng nói (dùng bộ nhận dạng sẵn của Android / iOS).
 class Stt {
@@ -17,7 +18,7 @@ class Stt {
   static Future<bool> start(String lang, void Function(String text, bool isFinal) onText) async {
     if (!await init()) return false;
     await _s.listen(
-      localeId: lang == 'zh' ? 'zh_CN' : 'en_US',
+      localeId: lang == 'zh' ? Store.i.voice.locale.replaceAll('-', '_') : 'en_US',
       onResult: (r) => onText(r.recognizedWords, r.finalResult),
       listenFor: const Duration(seconds: 30),
       pauseFor: const Duration(seconds: 4),

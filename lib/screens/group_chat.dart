@@ -27,7 +27,7 @@ class GMsg {
   GMsg(this.who, this.text, {this.reading = '', this.vi = ''});
 }
 
-/// Nhóm chat 4 người: Kan + 2 bạn AI + gia sư AI (chỉ xuất hiện khi cần sửa lỗi).
+/// Nhóm chat 4 người: người học + 2 bạn AI + gia sư AI (chỉ xuất hiện khi cần sửa lỗi).
 class GroupChatScreen extends StatefulWidget {
   const GroupChatScreen({super.key});
   @override
@@ -50,11 +50,11 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     final t = topicById(_topic);
     final f = _friends;
     return '''
-Đây là nhóm chat luyện ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} có 4 người: Kan (người học, người Việt, quản lý QA/lab nhà máy giày – vải), ${f[0].name} (${f[0].role}; ${f[0].style}), ${f[1].name} (${f[1].role}; ${f[1].style}) và Gia sư (giáo viên người Việt).
-Bối cảnh: ${t.name} (${t.hint}). Trình độ Kan: ${zh ? Store.i.hskLevel : Store.i.enLevel}.
-Bạn đóng vai ${f[0].name}, ${f[1].name} và Gia sư.${zh ? ' Luôn viết chữ giản thể. Người Đài Loan dùng từ ngữ, cách nói kiểu Đài Loan (vd. 很棒耶、超…的、好喔) nhưng vẫn viết giản thể; người đại lục nói kiểu đại lục.' : ''} Mỗi lượt cho 1–2 bạn nói (mỗi người 1–2 câu ngắn, tự nhiên, có thể nói với nhau hoặc hỏi Kan), luôn kết thúc bằng một câu hỏi để Kan trả lời.
-Nếu câu của Kan sai hoặc chưa tự nhiên, thêm 1 lượt "Gia sư" (nói tiếng Việt) chỉ ra câu đúng và giải thích ngắn. Nếu Kan viết tiếng Việt, Gia sư chỉ cách nói.
-Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt"}]}''';
+Đây là nhóm chat luyện ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} có 4 người: ${Store.i.name} (người học, người Việt, quản lý QA/lab nhà máy giày – vải), ${f[0].name} (${f[0].role}; ${f[0].style}), ${f[1].name} (${f[1].role}; ${f[1].style}) và ${Store.i.tutorName} (gia sư người Việt).
+Bối cảnh: ${t.name} (${t.hint}). Trình độ ${Store.i.name}: ${zh ? Store.i.hskLevel : Store.i.enLevel}.
+Bạn đóng vai ${f[0].name}, ${f[1].name} và ${Store.i.tutorName}.${zh ? ' Luôn viết chữ ${Store.i.zhScript}. Người Đài Loan dùng từ ngữ, cách nói kiểu Đài Loan (vd. 很棒耶、超…的、好喔); người đại lục nói kiểu đại lục.' : ''} Mỗi lượt cho 1–2 bạn nói (mỗi người 1–2 câu ngắn, tự nhiên, có thể nói với nhau hoặc hỏi ${Store.i.name}), luôn kết thúc bằng một câu hỏi để ${Store.i.name} trả lời.
+Nếu câu của ${Store.i.name} sai hoặc chưa tự nhiên, thêm 1 lượt "${Store.i.tutorName}" (gia sư, nói tiếng Việt) chỉ ra câu đúng và giải thích ngắn. Nếu ${Store.i.name} viết tiếng Việt, ${Store.i.tutorName} chỉ cách nói.
+Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName}","text":"","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt"}]}''';
   }
 
   List<Map<String, dynamic>> _history() => [
@@ -105,8 +105,8 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
         final m = GMsg('${t['who']}', '${t['text']}', reading: '${t['reading'] ?? ''}', vi: '${t['vi'] ?? ''}');
         setState(() => _msgs.add(m));
         _toEnd();
-        if (m.who == 'Gia sư') {
-          await Store.i.appendNotebook('- 👥 Nhóm chat — Gia sư: ${m.text}');
+        if (m.who == Store.i.tutorName) {
+          await Store.i.appendNotebook('- 👥 Nhóm chat — ${Store.i.tutorName}: ${m.text}');
         } else if (_autoVoice) {
           await Speaker.say(m.text, lang: _lang, voice: _p(m.who)?.voice, wait: true);
         }
@@ -139,7 +139,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
 
   void _start() {
     setState(() => _msgs.clear());
-    _send('(Bắt đầu: hai bạn chào Kan và mở đầu câu chuyện theo bối cảnh.)');
+    _send('(Bắt đầu: hai bạn chào ${Store.i.name} và mở đầu câu chuyện theo bối cảnh.)');
   }
 
   @override
@@ -159,7 +159,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('Nhóm: ${f[0].name}, ${f[1].name} & Gia sư', style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+                  Text('Nhóm: ${f[0].name}, ${f[1].name} & ${Store.i.tutorName}', style: const TextStyle(fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
                   Text(topicById(_topic).name, style: const TextStyle(fontSize: 12, color: C.muted)),
                 ]),
               ),
@@ -193,7 +193,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         for (final p in f) Text('${p.name} — ${p.role}', textAlign: TextAlign.center, style: TextStyle(color: p.color, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 6),
-                        const Text('Gia sư sẽ nhảy vào sửa khi anh nói sai.', style: TextStyle(color: C.muted)),
+                        Text('${Store.i.tutorName} (gia sư) sẽ nhảy vào sửa khi anh nói sai.', style: const TextStyle(color: C.muted)),
                         const SizedBox(height: 14),
                         FilledButton(onPressed: _start, child: const Text('Vào nhóm')),
                       ]),
@@ -299,7 +299,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|Gia sư","text":"",
 
   Widget _bubble(GMsg m) {
     final me = m.who == 'me';
-    final tutor = m.who == 'Gia sư';
+    final tutor = m.who == Store.i.tutorName;
     final p = _p(m.who);
     final zh = _lang == 'zh';
     if (tutor) {

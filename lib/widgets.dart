@@ -69,6 +69,8 @@ class Speaker {
     switch (locale) {
       case 'zh-TW':
         return loc == 'zh-tw' || loc.startsWith('cmn-tw') || loc.contains('hant-tw') || name.startsWith('cmn-tw');
+      case 'zh-HK':
+        return loc == 'zh-hk' || loc.startsWith('yue') || loc.contains('hant-hk') || name.startsWith('yue');
       case 'zh-CN':
         return loc == 'zh-cn' || loc.startsWith('cmn-cn') || loc.contains('hans-cn') || name.startsWith('cmn-cn');
       default:

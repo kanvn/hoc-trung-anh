@@ -52,13 +52,13 @@ class _ChatScreenState extends State<ChatScreen> {
   String get _system {
     final zh = _lang == 'zh';
     return '''
-Bạn là gia sư ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} kiêm bạn luyện hội thoại cho Kan (người Việt, quản lý QA/lab ở nhà máy giày – vải). Trình độ: ${zh ? Store.i.hskLevel : Store.i.enLevel}.
+Bạn tên là ${Store.i.tutorName}, gia sư ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} kiêm bạn luyện hội thoại cho ${Store.i.name} (người Việt, quản lý QA/lab ở nhà máy giày – vải). Trình độ: ${zh ? Store.i.hskLevel : Store.i.enLevel}. ${Store.i.regionHint}
 Hãy nhập vai: $_role. Nói ngắn gọn 1–2 câu tự nhiên như ngoài đời, bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, rồi đẩy hội thoại tiếp.
-Nếu Kan viết bằng tiếng Việt, hiểu ý và vẫn trả lời bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, kèm cách nói câu đó trong "fix".
+Nếu ${Store.i.name} viết bằng tiếng Việt, hiểu ý và vẫn trả lời bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, kèm cách nói câu đó trong "fix".
 Luôn trả về JSON:
 {"reply":"câu trả lời của bạn","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt",
-"fix": null hoặc {"score": 1-10, "better":"câu của Kan viết lại tự nhiên/đúng hơn","explain":"giải thích ngắn bằng tiếng Việt"}}
-Chỉ đưa "fix" khi câu của Kan có lỗi hoặc có cách nói tự nhiên hơn rõ rệt.''';
+"fix": null hoặc {"score": 1-10, "better":"câu của ${Store.i.name} viết lại tự nhiên/đúng hơn","explain":"giải thích ngắn bằng tiếng Việt"}}
+Chỉ đưa "fix" khi câu của ${Store.i.name} có lỗi hoặc có cách nói tự nhiên hơn rõ rệt.''';
   }
 
   List<Map<String, dynamic>> _history() => [
@@ -114,8 +114,8 @@ Chỉ đưa "fix" khi câu của Kan có lỗi hoặc có cách nói tự nhiên
     try {
       final last = _msgs.lastWhere((m) => !m.me, orElse: () => Msg(false, '')).text;
       final j = await Store.i.ai.askJson(
-          'Gợi ý 1 câu trả lời ngắn, tự nhiên bằng ${_lang == 'zh' ? 'tiếng Trung giản thể' : 'tiếng Anh'} cho câu: "$last" '
-          '(vai của Kan: nhân viên QA nhà máy giày Việt Nam). Trả JSON {"text":""}');
+          'Gợi ý 1 câu trả lời ngắn, tự nhiên bằng ${_lang == 'zh' ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} cho câu: "$last" '
+          '(vai của ${Store.i.name}: nhân viên QA nhà máy giày Việt Nam). Trả JSON {"text":""}');
       _input.text = '${j['text'] ?? ''}';
     } catch (e) {
       if (mounted) toast(context, '$e');
@@ -167,7 +167,7 @@ Chỉ đưa "fix" khi câu của Kan có lỗi hoặc có cách nói tự nhiên
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Gia sư AI · ${t.name}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+              Text('${Store.i.tutorName} · ${t.name}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
               Text('Vai: $_role', style: const TextStyle(fontSize: 12, color: C.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
           ),

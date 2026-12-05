@@ -42,8 +42,8 @@ class _SpeakScreenState extends State<SpeakScreen> {
       final t = topicById(_topic);
       final zh = s.lang == 'zh';
       final j = await s.ai.askJson(
-          'Tạo 3 câu ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} để luyện nói, chủ đề "${t.name}" (${t.hint}), trình độ ${s.level}, '
-          'là câu Kan (QA nhà máy giày Việt Nam) hay phải nói thật. Trả JSON [{"text":"","reading":"${zh ? 'pinyin có dấu' : 'IPA'}","vi":"dịch"}]');
+          'Tạo 3 câu ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} để luyện nói, chủ đề "${t.name}" (${t.hint}), trình độ ${s.level}, '
+          'là câu ${Store.i.name} (QA nhà máy giày Việt Nam) hay phải nói thật. Trả JSON [{"text":"","reading":"${zh ? 'pinyin có dấu' : 'IPA'}","vi":"dịch"}]');
       s.speakQueue = [
         for (final e in Gemini.asList(j))
           {'text': '${e['text']}', 'reading': '${e['reading'] ?? ''}', 'vi': '${e['vi']}', 'topic': t.id}

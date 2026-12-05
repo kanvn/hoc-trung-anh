@@ -3,6 +3,7 @@ import '../data.dart';
 import '../widgets.dart';
 import 'topics.dart';
 import 'flash_history.dart';
+import 'dictionary.dart';
 
 class FlashcardScreen extends StatefulWidget {
   const FlashcardScreen({super.key});
@@ -13,6 +14,14 @@ class FlashcardScreen extends StatefulWidget {
 class _FlashcardScreenState extends State<FlashcardScreen> {
   bool _show = false;
   int _done = 0;
+  String? _deck; // null = mọi chủ đề
+  bool _ahead = false; // học trước khi đến hạn
+
+  List<VCard> _queue(Store s) {
+    var l = _ahead ? (s.cards.where((c) => c.lang == s.lang).toList()..sort((a, b) => a.due.compareTo(b.due))) : s.dueCards();
+    if (_deck != null) l = l.where((c) => c.topic == _deck).toList();
+    return l;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,20 +29,56 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       listenable: Store.i,
       builder: (context, _) {
         final s = Store.i;
-        final due = s.dueCards();
+        final due = _queue(s);
         final total = due.length + _done;
         final card = due.isEmpty ? null : due.first;
         return Padding(
           padding: const EdgeInsets.all(20),
           child: Column(children: [
-            BackHeader('Ôn tập · ${s.lang == 'zh' ? s.hskLevel : 'English'}',
-                sub: card == null ? 'Không còn thẻ đến hạn' : 'Chủ đề: ${topicById(card.topic).name} · ${_done + 1} / $total',
-                trailing: IconButton.outlined(
-                  tooltip: 'Lịch sử học thẻ',
-                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashHistoryScreen())),
-                  icon: const Icon(Icons.history),
-                )),
-            const SizedBox(height: 12),
+            BackHeader('Flashcard · ${s.lang == 'zh' ? s.hskLevel : 'English'}',
+                sub: card == null ? 'Không còn thẻ đến hạn' : '${topicById(card.topic).name} · ${_ahead ? 'học trước' : '${_done + 1} / $total'}',
+                trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                  IconButton.outlined(
+                    tooltip: 'Từ điển & sổ từ',
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DictionaryScreen())),
+                    icon: const Icon(Icons.menu_book_outlined),
+                  ),
+                  const SizedBox(width: 6),
+                  IconButton.outlined(
+                    tooltip: 'Lịch sử học thẻ',
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FlashHistoryScreen())),
+                    icon: const Icon(Icons.history),
+                  ),
+                ])),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 38,
+              child: ListView(scrollDirection: Axis.horizontal, children: [
+                ChoiceChip(
+                  label: Text('Tất cả (${s.cards.where((c) => c.lang == s.lang).length})', style: const TextStyle(fontSize: 12)),
+                  selected: _deck == null,
+                  onSelected: (_) => setState(() {
+                    _deck = null;
+                    _show = false;
+                  }),
+                ),
+                for (final t in topics)
+                  if (s.countTopic(t.id) > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(left: 6),
+                      child: ChoiceChip(
+                        avatar: SIcon(t.icon, color: t.color, size: 16),
+                        label: Text('${t.name.split(' · ').first} (${s.countTopic(t.id)})', style: const TextStyle(fontSize: 12)),
+                        selected: _deck == t.id,
+                        onSelected: (_) => setState(() {
+                          _deck = t.id;
+                          _show = false;
+                        }),
+                      ),
+                    ),
+              ]),
+            ),
+            const SizedBox(height: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(3),
               child: LinearProgressIndicator(
@@ -80,6 +125,8 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
           const SizedBox(height: 6),
           const Text('Vào Chủ đề để AI tạo thêm từ mới.', style: TextStyle(color: C.muted)),
           const SizedBox(height: 16),
+          OutlinedButton(onPressed: () => setState(() => _ahead = true), child: const Text('Học trước thẻ sắp đến hạn')),
+          const SizedBox(height: 8),
           FilledButton(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TopicsScreen())), child: const Text('Mở Chủ đề')),
         ]),
       );

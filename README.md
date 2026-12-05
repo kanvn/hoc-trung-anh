@@ -19,7 +19,12 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Chụp ảnh dịch**: nhãn hoá chất, MSDS, báo cáo test, thực đơn → AI đọc, tóm tắt, tách từ.
 - **Chữ Hán**: bộ thủ, thành phần, âm Hán Việt, mẹo nhớ, xem thứ tự nét và tự viết (Hanzi Writer).
 - **Tiến độ**: mục tiêu lượt học/ngày, lịch hoạt động 15 tuần, đếm ngược ngày thi.
-- **Cài đặt**: chọn nhà cung cấp AI (Google Gemini, ChatGPT, DeepSeek, Qwen), nhập key + chọn model riêng cho từng loại. Chép lời YouTube chỉ chạy với Gemini.
+- **Tài khoản học**: nhiều người dùng chung máy, mỗi tài khoản lưu riêng thẻ, kho câu, lịch sử, sổ tay, chuỗi ngày.
+- **Từ điển**: tra bằng tiếng Việt / chữ Hán / pinyin / tiếng Anh (AI), âm Hán Việt, ví dụ, từ liên quan; sổ từ của tôi (lọc chủ đề, sắp xếp, chuyển bộ thẻ, xoá).
+- **Flashcard theo bộ chủ đề**, học trước thẻ sắp đến hạn.
+- **Giọng Hồng Kông (Quảng Đông)**, Đài Loan, đại lục; tuỳ chọn chữ phồn thể.
+- **Tên gia sư AI** tuỳ đặt (vd. A Lý).
+- **Cài đặt**: chọn nhà cung cấp AI (Google Gemini, ChatGPT, DeepSeek, Qwen, Claude, Groq, OpenRouter, Tuỳ chỉnh), nhập key + chọn model riêng cho từng loại. Chép lời YouTube chỉ chạy với Gemini.
 
 ## Cách 1 — Build APK trên Mac
 1. Cài Android Studio (mở 1 lần, chọn Standard để tải Android SDK).
