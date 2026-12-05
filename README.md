@@ -7,7 +7,9 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
 - **Lịch sử học thẻ**: lưu mọi lượt ôn (ngày giờ, Quên/Khó/Nhớ/Dễ), tỉ lệ nhớ 7 ngày, danh sách thẻ hay quên, lịch sử từng thẻ.
 - **Kho 500 câu mỗi chủ đề**: AI soạn dần 25 câu/lần (tiếng Trung giản thể + pinyin + dịch Việt/Anh) theo 20 tình huống xoay vòng, tới đủ 500 câu; nghe liên tục, đánh dấu đã thuộc, thêm vào thẻ, luyện nói.
-- **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
+- **Giọng đọc**: chọn tiếng phổ thông Trung Quốc đại lục hoặc Đài Loan, nam/nữ, trẻ em / thanh niên / trung niên / người già, trầm/bổng, tốc độ, chọn giọng cụ thể của máy. Mỗi bạn AI trong nhóm chat có giọng riêng.
+- **Luyện pinyin & viết**: bảng thanh mẫu, vận mẫu, 4 thanh (chạm để nghe); nhìn chữ Hán → gõ pinyin; nghe → gõ pinyin (gõ số hoặc bấm nút dấu thanh); sai tự ghi sổ lỗi; luyện viết theo thứ tự nét.
+- **Ôn tập mỗi khi mở app**: có thẻ đến hạn thì mở thẳng màn hình ôn (bật/tắt trong Cài đặt).
 - **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.
 - **Luyện nói & chấm phát âm**: nói vào micro → Gemini chấm từng từ, gợi ý sửa.

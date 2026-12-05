@@ -138,7 +138,7 @@ class Speaker {
       if (picked != null && (picked['name'] ?? '').isNotEmpty) await _tts.setVoice(picked);
     } catch (_) {}
     await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
-    await _tts.setPitch((pitch ?? v.pitch).clamp(0.5, 2.0).toDouble());
+    await _tts.setPitch(((pitch ?? v.pitch) * s.voicePitch).clamp(0.5, 2.0).toDouble());
     await _tts.speak(text);
   }
 

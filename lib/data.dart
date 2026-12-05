@@ -255,6 +255,10 @@ class Store extends ChangeNotifier {
   // Giọng đọc
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
+  double voicePitch = 1.0; // <1 trầm, >1 bổng
+  bool reviewOnOpen = true; // mở app là vào ôn thẻ
+  bool pinyinStrict = true; // chấm cả thanh điệu
+  int pinyinRight = 0, pinyinTotal = 0;
   Map<String, String> voiceNames = {}; // 'cn-f' -> 'tên giọng|locale'
   Map<String, String> personaVoices = {}; // tên nhân vật -> 'cn-m-young'
   VoiceProfile get voice => VoiceProfile(voiceRegion, voiceGender, voiceAge);
@@ -310,6 +314,11 @@ class Store extends ChangeNotifier {
     voiceGender = _p.getString('voiceGender') ?? 'f';
     voiceAge = _p.getString('voiceAge') ?? 'young';
     voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
+    voicePitch = _p.getDouble('voicePitch') ?? 1.0;
+    reviewOnOpen = _p.getBool('reviewOnOpen') ?? true;
+    pinyinStrict = _p.getBool('pinyinStrict') ?? true;
+    pinyinRight = _p.getInt('pinyinRight') ?? 0;
+    pinyinTotal = _p.getInt('pinyinTotal') ?? 0;
     voiceNames = Map<String, String>.from(jsonDecode(_p.getString('voiceNames') ?? '{}'));
     personaVoices = Map<String, String>.from(jsonDecode(_p.getString('personaVoices') ?? '{}'));
     tutorName = _p.getString('tutorName') ?? 'A Lý';
@@ -378,6 +387,9 @@ class Store extends ChangeNotifier {
     await _p.setString('voiceGender', voiceGender);
     await _p.setString('voiceAge', voiceAge);
     await _p.setDouble('voiceSpeed', voiceSpeed);
+    await _p.setDouble('voicePitch', voicePitch);
+    await _p.setBool('reviewOnOpen', reviewOnOpen);
+    await _p.setBool('pinyinStrict', pinyinStrict);
     await _p.setString('voiceNames', jsonEncode(voiceNames));
     await _p.setString('personaVoices', jsonEncode(personaVoices));
     await _p.setString('tutorName', tutorName);
@@ -443,6 +455,13 @@ class Store extends ChangeNotifier {
     lang = l;
     _p.setString(_k('lang'), l);
     notifyListeners();
+  }
+
+  /// Mở tab ôn thẻ nếu bật "Ôn tập mỗi khi mở app" và có thẻ đến hạn.
+  bool openReviewIfDue() {
+    if (!reviewOnOpen || dueCards().isEmpty) return false;
+    go(1);
+    return true;
   }
 
   void go(int t) {
@@ -649,6 +668,16 @@ Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","v
     }
     await appendNotebook(md.toString());
     return n2;
+  }
+
+  // ----- Luyện pinyin -----
+  Future<void> addPinyinResult(bool ok, String wrongNote) async {
+    pinyinTotal++;
+    if (ok) pinyinRight++;
+    await _p.setInt('pinyinRight', pinyinRight);
+    await _p.setInt('pinyinTotal', pinyinTotal);
+    if (!ok) await addMistake('Pinyin: $wrongNote');
+    await markStudied();
   }
 
   // ----- Lịch sử ôn thẻ -----

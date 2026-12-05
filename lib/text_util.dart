@@ -58,3 +58,27 @@ List<MapEntry<String, bool>> diffUnits(String guess, String target, {required bo
   }
   return [for (var k = 0; k < n; k++) MapEntry(t[k], ok[k])];
 }
+
+const _toneOf = {
+  'ā': 1, 'á': 2, 'ǎ': 3, 'à': 4, 'ē': 1, 'é': 2, 'ě': 3, 'è': 4, 'ī': 1, 'í': 2, 'ǐ': 3, 'ì': 4,
+  'ō': 1, 'ó': 2, 'ǒ': 3, 'ò': 4, 'ū': 1, 'ú': 2, 'ǔ': 3, 'ù': 4, 'ǖ': 1, 'ǘ': 2, 'ǚ': 3, 'ǜ': 4,
+};
+
+/// Dãy thanh điệu theo thứ tự: "xiémiàn" hoặc "xie2mian4" -> [2, 4] (bỏ thanh nhẹ).
+List<int> toneSeq(String s) {
+  final out = <int>[];
+  for (final ch in s.toLowerCase().split('')) {
+    final t = _toneOf[ch] ?? int.tryParse(ch);
+    if (t != null && t >= 1 && t <= 4) out.add(t);
+  }
+  return out;
+}
+
+/// Kiểm tra pinyin gõ vào: đúng chữ cái, và (nếu strict) đúng thanh điệu.
+/// Chấp nhận dấu thanh (xiémiàn) hoặc số (xie2mian4), có/không khoảng trắng, ü = v.
+bool pinyinOk(String guess, String answer, {bool strict = true}) {
+  final g = plainPinyin(guess), a = plainPinyin(answer);
+  if (g.isEmpty || g != a) return false;
+  if (!strict) return true;
+  return toneSeq(guess).join() == toneSeq(answer).join();
+}

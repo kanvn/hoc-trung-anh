@@ -358,6 +358,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
               const Divider(height: 1),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                secondary: const SIcon(Ico.cards, color: C.red, size: 20),
+                title: const Text('Ôn tập mỗi khi mở app', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Có thẻ đến hạn thì mở thẳng màn hình ôn thẻ', style: TextStyle(fontSize: 12)),
+                value: s.reviewOnOpen,
+                onChanged: (v) {
+                  setState(() => s.reviewOnOpen = v);
+                  s.saveSettings();
+                },
+              ),
+              const Divider(height: 1),
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: const SIcon(Ico.note, color: Color(0xFF7A4E12), size: 20),
@@ -494,6 +506,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     onChangeEnd: (_) => s.saveSettings(),
                   ),
                 ),
+              ]),
+              Row(children: [
+                SizedBox(
+                  width: 92,
+                  child: Text(s.voicePitch < 0.95 ? 'Trầm' : s.voicePitch > 1.05 ? 'Bổng' : 'Vừa',
+                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                ),
+                const Text('trầm', style: TextStyle(fontSize: 12, color: C.muted)),
+                Expanded(
+                  child: Slider(
+                    value: s.voicePitch,
+                    min: 0.6,
+                    max: 1.5,
+                    divisions: 9,
+                    onChanged: (v) => setState(() => s.voicePitch = v),
+                    onChangeEnd: (_) => s.saveSettings(),
+                  ),
+                ),
+                const Text('bổng', style: TextStyle(fontSize: 12, color: C.muted)),
               ]),
               const Text('Giọng của máy (tuỳ chọn)', style: TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),

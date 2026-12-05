@@ -8,6 +8,7 @@ import 'topics.dart';
 import 'group_chat.dart';
 import 'reading.dart';
 import 'hanzi.dart';
+import 'pinyin.dart';
 import 'youtube.dart';
 import 'dictionary.dart';
 import 'progress.dart';
@@ -132,6 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 _tool(Icons.auto_stories_outlined, C.green, 'Truyện AI', 'đọc dễ hiểu', const StoryScreen()),
                 _tool(Icons.document_scanner_outlined, C.amber, 'Chụp dịch', 'nhãn, MSDS…', const PhotoTranslateScreen()),
                 _tool(Icons.draw_outlined, C.red, 'Chữ Hán', 'nét & bộ thủ', const HanziScreen()),
+                _tool(Icons.spellcheck, const Color(0xFF5B4A9E), 'Pinyin', 'đọc, nghe, gõ', const PinyinScreen()),
                 _tool(Icons.smart_display_outlined, const Color(0xFFA12A21), 'YouTube', 'nghe video', const YoutubeScreen()),
               ],
             ),

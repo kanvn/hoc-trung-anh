@@ -10,6 +10,7 @@ import 'screens/listening.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.i.load();
+  Store.i.openReviewIfDue();
   runApp(const App());
 }
 
@@ -43,8 +44,38 @@ class App extends StatelessWidget {
   }
 }
 
-class Shell extends StatelessWidget {
+class Shell extends StatefulWidget {
   const Shell({super.key});
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> with WidgetsBindingObserver {
+  DateTime? _pausedAt;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Quay lại app sau ≥ 20 phút → mở ôn thẻ nếu có thẻ đến hạn.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) _pausedAt = DateTime.now();
+    if (state == AppLifecycleState.resumed && _pausedAt != null &&
+        DateTime.now().difference(_pausedAt!) >= const Duration(minutes: 20)) {
+      Navigator.of(context).popUntil((r) => r.isFirst);
+      Store.i.openReviewIfDue();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
