@@ -175,14 +175,14 @@ class VoiceProfile {
   String get locale => const {'tw': 'zh-TW', 'hk': 'zh-HK'}[region] ?? 'zh-CN';
 
   /// Cao độ giọng: nữ cao hơn nam, trẻ em cao nhất, người già trầm hơn.
-  double get pitch {
-    final base = gender == 'f' ? 1.12 : 0.82;
-    const add = {'child': 0.38, 'young': 0.08, 'adult': 0.0, 'old': -0.14};
-    return (base + (add[age] ?? 0)).clamp(0.5, 2.0).toDouble();
-  }
+  /// Chỉnh cao độ rất nhẹ theo tuổi (chỉnh mạnh làm giọng máy bị rè).
+  double get pitch => const {'child': 1.12, 'young': 1.03, 'adult': 1.0, 'old': 0.95}[age] ?? 1.0;
+
+  /// Bù nhẹ khi máy không có giọng đúng giới tính.
+  double get genderShift => gender == 'f' ? 1.06 : 0.92;
 
   /// Tốc độ: người già nói chậm hơn, thanh niên nhanh hơn chút.
-  double get rateFactor => const {'child': 1.0, 'young': 1.08, 'adult': 1.0, 'old': 0.82}[age] ?? 1.0;
+  double get rateFactor => const {'child': 1.0, 'young': 1.05, 'adult': 1.0, 'old': 0.88}[age] ?? 1.0;
 
   String get label => '${regionNames[region]} · ${genderNames[gender]} · ${ageNames[age]}';
 
@@ -269,6 +269,7 @@ class Store extends ChangeNotifier {
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
   double voicePitch = 1.0; // <1 trầm, >1 bổng
+  bool naturalVoice = true; // giữ cao độ gốc của giọng máy (không rè)
   bool reviewOnOpen = true; // mở app là vào ôn thẻ
   bool pinyinStrict = true; // chấm cả thanh điệu
   bool toneColor = true; // tô màu pinyin theo thanh
@@ -328,7 +329,8 @@ class Store extends ChangeNotifier {
     voiceGender = _p.getString('voiceGender') ?? 'f';
     voiceAge = _p.getString('voiceAge') ?? 'young';
     voiceSpeed = _p.getDouble('voiceSpeed') ?? 1.0;
-    voicePitch = _p.getDouble('voicePitch') ?? 1.0;
+    voicePitch = (_p.getDouble('voicePitch') ?? 1.0).clamp(0.85, 1.15).toDouble();
+    naturalVoice = _p.getBool('naturalVoice') ?? true;
     reviewOnOpen = _p.getBool('reviewOnOpen') ?? true;
     pinyinStrict = _p.getBool('pinyinStrict') ?? true;
     toneColor = _p.getBool('toneColor') ?? true;
@@ -403,6 +405,7 @@ class Store extends ChangeNotifier {
     await _p.setString('voiceAge', voiceAge);
     await _p.setDouble('voiceSpeed', voiceSpeed);
     await _p.setDouble('voicePitch', voicePitch);
+    await _p.setBool('naturalVoice', naturalVoice);
     await _p.setBool('reviewOnOpen', reviewOnOpen);
     await _p.setBool('pinyinStrict', pinyinStrict);
     await _p.setBool('toneColor', toneColor);

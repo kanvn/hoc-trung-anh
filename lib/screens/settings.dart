@@ -533,15 +533,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Expanded(
                   child: Slider(
                     value: s.voicePitch,
-                    min: 0.6,
-                    max: 1.5,
-                    divisions: 9,
+                    min: 0.85,
+                    max: 1.15,
+                    divisions: 6,
                     onChanged: (v) => setState(() => s.voicePitch = v),
                     onChangeEnd: (_) => s.saveSettings(),
                   ),
                 ),
                 const Text('bổng', style: TextStyle(fontSize: 12, color: C.muted)),
               ]),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Giọng tự nhiên (không bị rè)', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                subtitle: const Text('Giữ cao độ gốc; nam/nữ lấy từ giọng thật của máy. Tắt để giả giọng trẻ/già bằng cao độ (có thể rè).',
+                    style: TextStyle(fontSize: 12)),
+                value: s.naturalVoice,
+                onChanged: (v) {
+                  setState(() => s.naturalVoice = v);
+                  s.saveSettings();
+                },
+              ),
               const Text('Giọng của máy (tuỳ chọn)', style: TextStyle(fontSize: 13, color: C.muted)),
               const SizedBox(height: 6),
               DropdownButtonFormField<String>(
@@ -583,7 +594,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Text(
                   _devVoices.isEmpty
                       ? 'Máy chưa có giọng ${s.voiceRegion == 'tw' ? 'Đài Loan (zh-TW)' : 'Trung Quốc (zh-CN)'}. Vào Cài đặt Android → Đầu ra văn bản sang lời nói → Google → tải gói giọng tiếng Trung.'
-                      : 'Máy có ${_devVoices.length} giọng cho vùng này. Nam/nữ, tuổi được chỉnh thêm bằng cao độ và tốc độ.',
+                      : 'Máy có ${_devVoices.length} giọng cho vùng này. Vẫn rè? Chọn giọng khác ở trên, hoặc cài "Dịch vụ lời nói của Google" và tải gói giọng tiếng Trung chất lượng cao.',
                   style: const TextStyle(fontSize: 12, color: C.muted)),
             ]),
           ),

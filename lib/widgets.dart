@@ -103,25 +103,37 @@ class Speaker {
     return null;
   }
 
-  static Future<Map<String, String>?> _pick(String locale, String key, String gender) async {
+  static int _quality(Map<String, String> v) {
+    final q = (v['quality'] ?? '').toLowerCase();
+    final n = int.tryParse(q);
+    if (n != null) return n; // Android: 100–500
+    if (q.contains('very high') || q.contains('premium')) return 500;
+    if (q.contains('high') || q.contains('enhanced')) return 400;
+    if (q.contains('low')) return 200;
+    return 300;
+  }
+
+  /// Chọn giọng; matched = đúng giới tính (khỏi phải bóp cao độ).
+  static Future<({Map<String, String> voice, bool matched})?> _pick(String locale, String key, String gender) async {
     final s = Store.i;
     final chosen = s.voiceNames[key];
     if (chosen != null && chosen.contains('|')) {
       final p = chosen.split('|');
-      return {'name': p[0], 'locale': p[1]};
+      return (voice: {'name': p[0], 'locale': p[1]}, matched: true);
     }
     final list = await voicesFor(locale);
     if (list.isEmpty) return null;
     final same = list.where((v) => guessGender(v) == gender).toList();
     final pool = same.isEmpty ? list : same;
-    // ưu tiên giọng cài sẵn trên máy (không cần mạng)
+    // ưu tiên giọng chất lượng cao, rồi giọng cài sẵn trên máy (không cần mạng)
+    int local(Map<String, String> v) =>
+        ((v['network_required'] ?? '') == '1' || (v['name'] ?? '').contains('network')) ? 1 : 0;
     pool.sort((a, b) {
-      int score(Map<String, String> v) =>
-          ((v['network_required'] ?? '') == '1' || (v['name'] ?? '').contains('network')) ? 1 : 0;
-      return score(a).compareTo(score(b));
+      final q = _quality(b).compareTo(_quality(a));
+      return q != 0 ? q : local(a).compareTo(local(b));
     });
     final v = pool.first;
-    return {'name': v['name'] ?? '', 'locale': v['locale'] ?? locale};
+    return (voice: {'name': v['name'] ?? '', 'locale': v['locale'] ?? locale}, matched: same.isNotEmpty);
   }
 
   /// voice: giọng riêng (vd. nhân vật trong nhóm chat); để trống = giọng chung trong Cài đặt.
@@ -134,12 +146,19 @@ class Speaker {
     await _tts.stop();
     await _tts.awaitSpeakCompletion(wait);
     await _tts.setLanguage(locale);
+    var matched = false;
     try {
       final picked = await _pick(locale, key, v.gender);
-      if (picked != null && (picked['name'] ?? '').isNotEmpty) await _tts.setVoice(picked);
+      if (picked != null && (picked.voice['name'] ?? '').isNotEmpty) {
+        await _tts.setVoice(picked.voice);
+        matched = picked.matched;
+      }
     } catch (_) {}
     await _tts.setSpeechRate((rate * v.rateFactor * s.voiceSpeed).clamp(0.1, 1.0).toDouble());
-    await _tts.setPitch(((pitch ?? v.pitch) * s.voicePitch).clamp(0.5, 2.0).toDouble());
+    // Chỉnh cao độ nhiều làm giọng máy bị rè → giữ trong khoảng hẹp.
+    var p = s.voicePitch;
+    if (!s.naturalVoice) p *= (pitch ?? v.pitch) * (matched ? 1.0 : v.genderShift);
+    await _tts.setPitch(p.clamp(0.85, 1.2).toDouble());
     await _tts.speak(text);
   }
 
