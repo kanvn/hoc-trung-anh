@@ -1,0 +1,330 @@
+import 'package:flutter/material.dart';
+import '../data.dart';
+import '../gemini.dart';
+import '../stt.dart';
+import '../widgets.dart';
+
+class Msg {
+  final bool me;
+  final String text;
+  final String reading;
+  final String vi;
+  final Map<String, dynamic>? fix;
+  Msg(this.me, this.text, {this.reading = '', this.vi = '', this.fix});
+}
+
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({super.key});
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  final _input = TextEditingController();
+  final _scroll = ScrollController();
+  final List<Msg> _msgs = [];
+  String _topic = Store.i.chatTopic;
+  String _lang = Store.i.lang;
+  bool _busy = false;
+  bool _mic = false;
+
+  String get _role {
+    switch (_topic) {
+      case 'sales':
+        return 'khách mua hàng (buyer) đến từ Đài Loan đang hỏi về đơn hàng giày';
+      case 'production':
+        return 'quản đốc xưởng sản xuất người Trung Quốc';
+      case 'shoes':
+        return 'kỹ thuật viên phát triển mẫu giày của brand';
+      case 'textile':
+        return 'nhà cung cấp vải đến từ Quảng Châu';
+      case 'food':
+        return 'khách hàng đang được mời ăn tối tại nhà hàng ở TP.HCM';
+      case 'solvent':
+        return 'nhà cung cấp hoá chất/dung môi và keo';
+      case 'qa':
+        return 'chuyên gia đánh giá (auditor) của brand đến kiểm tra lab và hệ thống ISO';
+      default:
+        return 'đồng nghiệp văn phòng trong công ty';
+    }
+  }
+
+  String get _system {
+    final zh = _lang == 'zh';
+    return '''
+Bạn là gia sư ${zh ? 'tiếng Trung giản thể' : 'tiếng Anh'} kiêm bạn luyện hội thoại cho Kan (người Việt, quản lý QA/lab ở nhà máy giày – vải). Trình độ: ${zh ? Store.i.hskLevel : Store.i.enLevel}.
+Hãy nhập vai: $_role. Nói ngắn gọn 1–2 câu tự nhiên như ngoài đời, bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, rồi đẩy hội thoại tiếp.
+Nếu Kan viết bằng tiếng Việt, hiểu ý và vẫn trả lời bằng ${zh ? 'tiếng Trung' : 'tiếng Anh'}, kèm cách nói câu đó trong "fix".
+Luôn trả về JSON:
+{"reply":"câu trả lời của bạn","reading":"${zh ? 'pinyin' : ''}","vi":"dịch tiếng Việt",
+"fix": null hoặc {"score": 1-10, "better":"câu của Kan viết lại tự nhiên/đúng hơn","explain":"giải thích ngắn bằng tiếng Việt"}}
+Chỉ đưa "fix" khi câu của Kan có lỗi hoặc có cách nói tự nhiên hơn rõ rệt.''';
+  }
+
+  List<Map<String, dynamic>> _history() => [
+        for (final m in _msgs)
+          {
+            'role': m.me ? 'user' : 'model',
+            'parts': [
+              {'text': m.me ? m.text : '{"reply":"${m.text.replaceAll('"', '\\"')}"}'}
+            ]
+          }
+      ];
+
+  Future<void> _send([String? preset]) async {
+    final text = (preset ?? _input.text).trim();
+    if (text.isEmpty || _busy) return;
+    _input.clear();
+    setState(() {
+      _msgs.add(Msg(true, text));
+      _busy = true;
+    });
+    _toEnd();
+    try {
+      final raw = await Store.i.ai.generate(system: _system, contents: _history(), json: true);
+      final j = Map<String, dynamic>.from(await _parse(raw));
+      final fix = j['fix'] is Map ? Map<String, dynamic>.from(j['fix']) : null;
+      _msgs.add(Msg(false, '${j['reply'] ?? ''}', reading: '${j['reading'] ?? ''}', vi: '${j['vi'] ?? ''}', fix: fix));
+      if (fix != null) {
+        await Store.i.appendNotebook('- ✍️ Câu: "$text" → **${fix['better']}** (${fix['score']}/10) — ${fix['explain']}');
+        if ((fix['score'] ?? 10) is num && (fix['score'] as num) < 7) {
+          await Store.i.addMistake('$text → ${fix['better']}');
+        }
+      }
+      await Store.i.markStudied();
+    } catch (e) {
+      if (mounted) toast(context, '$e');
+    }
+    if (!mounted) return;
+    setState(() => _busy = false);
+    _toEnd();
+  }
+
+  Future<dynamic> _parse(String raw) async {
+    try {
+      final j = Gemini.parseJson(raw);
+      if (j is Map) return j;
+    } catch (_) {}
+    return {'reply': raw, 'vi': '', 'fix': null};
+  }
+
+  Future<void> _suggest() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final last = _msgs.lastWhere((m) => !m.me, orElse: () => Msg(false, '')).text;
+      final j = await Store.i.ai.askJson(
+          'Gợi ý 1 câu trả lời ngắn, tự nhiên bằng ${_lang == 'zh' ? 'tiếng Trung giản thể' : 'tiếng Anh'} cho câu: "$last" '
+          '(vai của Kan: nhân viên QA nhà máy giày Việt Nam). Trả JSON {"text":""}');
+      _input.text = '${j['text'] ?? ''}';
+    } catch (e) {
+      if (mounted) toast(context, '$e');
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  Future<void> _toggleMic() async {
+    if (_mic) {
+      await Stt.stop();
+      setState(() => _mic = false);
+      return;
+    }
+    final ok = await Stt.start(_lang, (t, fin) {
+      _input.text = t;
+      if (fin && mounted) setState(() => _mic = false);
+    });
+    if (!ok && mounted) toast(context, 'Máy chưa cho phép micro / nhận dạng giọng nói');
+    if (mounted) setState(() => _mic = ok);
+  }
+
+  void _toEnd() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (_scroll.hasClients) _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      });
+
+  void _restart() {
+    setState(() => _msgs.clear());
+    _send(_lang == 'zh' ? '你好！（Bắt đầu hội thoại, bạn nói trước nhé）' : 'Hello! (Bắt đầu hội thoại, bạn nói trước nhé)');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Store.i;
+    if (s.chatTopic != _topic && _msgs.isEmpty) _topic = s.chatTopic;
+    if (s.lang != _lang && _msgs.isEmpty) _lang = s.lang;
+    final t = topicById(_topic);
+    return Column(children: [
+      Container(
+        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
+        child: Row(children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(color: t.bg, borderRadius: BorderRadius.circular(12)),
+            alignment: Alignment.center,
+            child: SIcon(t.icon, color: t.color, size: 22),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Gia sư AI · ${t.name}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700), overflow: TextOverflow.ellipsis),
+              Text('Vai: $_role', style: const TextStyle(fontSize: 12, color: C.muted), maxLines: 1, overflow: TextOverflow.ellipsis),
+            ]),
+          ),
+          PopupMenuButton<String>(
+            tooltip: 'Đổi chủ đề',
+            icon: const Icon(Icons.swap_horiz),
+            onSelected: (v) {
+              s.chatTopic = v;
+              setState(() {
+                _topic = v;
+                _lang = s.lang;
+              });
+              _restart();
+            },
+            itemBuilder: (_) => [for (final x in topics) PopupMenuItem(value: x.id, child: Text(x.name))],
+          ),
+          IconButton(tooltip: 'Hội thoại mới', onPressed: _restart, icon: const Icon(Icons.refresh)),
+        ]),
+      ),
+      const Divider(height: 1),
+      Expanded(
+        child: _msgs.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    SIcon(Ico.chat, color: _lang == 'zh' ? C.red : C.blue, size: 44),
+                    const SizedBox(height: 10),
+                    Text('Luyện hội thoại ${_lang == 'zh' ? 'tiếng Trung' : 'tiếng Anh'} — AI nhập vai $_role, sửa từng câu cho anh.',
+                        textAlign: TextAlign.center, style: const TextStyle(color: C.muted, height: 1.5)),
+                    const SizedBox(height: 14),
+                    FilledButton(onPressed: _restart, child: const Text('Bắt đầu')),
+                  ]),
+                ),
+              )
+            : ListView(
+                controller: _scroll,
+                padding: const EdgeInsets.all(16),
+                children: [for (final m in _msgs) ..._bubble(m), if (_busy) const _Typing()],
+              ),
+      ),
+      if (_msgs.isNotEmpty)
+        SizedBox(
+          height: 44,
+          child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 16), children: [
+            ActionChip(label: const Text('Gợi ý trả lời'), onPressed: _suggest),
+            const SizedBox(width: 8),
+            ActionChip(label: const Text('Giải thích câu vừa rồi'), onPressed: () => _send('Giải thích ngữ pháp và từ vựng câu bạn vừa nói bằng tiếng Việt (vẫn trả JSON, để giải thích ở "vi").')),
+          ]),
+        ),
+      Container(
+        color: Colors.white,
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+        child: Row(children: [
+          Expanded(
+            child: TextField(
+              controller: _input,
+              minLines: 1,
+              maxLines: 4,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) => _send(),
+              decoration: const InputDecoration(hintText: 'Gõ tiếng Trung, Anh hoặc Việt…', isDense: true),
+            ),
+          ),
+          const SizedBox(width: 8),
+          IconButton.filled(
+            tooltip: _mic ? 'Dừng nghe' : 'Nói',
+            style: IconButton.styleFrom(backgroundColor: _mic ? C.red : C.greenBg, minimumSize: const Size(46, 46)),
+            onPressed: _toggleMic,
+            icon: SIcon(Ico.mic, color: _mic ? Colors.white : C.green),
+          ),
+          const SizedBox(width: 6),
+          IconButton.filled(
+            tooltip: 'Gửi',
+            style: IconButton.styleFrom(backgroundColor: C.red, minimumSize: const Size(46, 46)),
+            onPressed: _busy ? null : () => _send(),
+            icon: const SIcon(Ico.send, color: Colors.white),
+          ),
+        ]),
+      ),
+    ]);
+  }
+
+  List<Widget> _bubble(Msg m) {
+    final zh = _lang == 'zh';
+    final w = <Widget>[
+      Align(
+        alignment: m.me ? Alignment.centerRight : Alignment.centerLeft,
+        child: Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          constraints: const BoxConstraints(maxWidth: 300),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: m.me ? (zh ? C.red : C.blue) : Colors.white,
+            border: m.me ? null : Border.all(color: C.line),
+            borderRadius: BorderRadius.only(
+              topLeft: const Radius.circular(18),
+              topRight: const Radius.circular(18),
+              bottomLeft: Radius.circular(m.me ? 18 : 4),
+              bottomRight: Radius.circular(m.me ? 4 : 18),
+            ),
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(m.text, style: TextStyle(fontSize: 16, height: 1.45, color: m.me ? Colors.white : C.ink)),
+            if (!m.me && (m.reading.isNotEmpty || m.vi.isNotEmpty))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text([m.reading, m.vi].where((x) => x.isNotEmpty).join(' · '), style: const TextStyle(fontSize: 12, color: C.muted)),
+              ),
+            if (!m.me)
+              Align(
+                alignment: Alignment.centerRight,
+                child: InkWell(
+                  onTap: () => Speaker.say(m.text, lang: _lang),
+                  child: Padding(padding: const EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: zh ? C.red : C.blue)),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    ];
+    final f = m.fix;
+    if (f != null) {
+      w.add(Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: const Color(0xFFFFF8EC), border: Border.all(color: const Color(0xFFF1D9A8)), borderRadius: BorderRadius.circular(14)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const SIcon(Ico.pen, color: C.amber, size: 16),
+            const SizedBox(width: 6),
+            Text('Sửa câu · ${f['score'] ?? '-'}/10', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: C.amber)),
+          ]),
+          const SizedBox(height: 6),
+          InkWell(
+            onTap: () => Speaker.say('${f['better']}', lang: _lang),
+            child: Text('${f['better']}', style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.4)),
+          ),
+          const SizedBox(height: 4),
+          Text('${f['explain']}', style: const TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+          const SizedBox(height: 4),
+          const Text('Đã ghi vào sổ tay .md', style: TextStyle(fontSize: 12, color: C.green)),
+        ]),
+      ));
+    }
+    return w;
+  }
+}
+
+class _Typing extends StatelessWidget {
+  const _Typing();
+  @override
+  Widget build(BuildContext context) => const Align(
+        alignment: Alignment.centerLeft,
+        child: Padding(
+          padding: EdgeInsets.all(8),
+          child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
+        ),
+      );
+}

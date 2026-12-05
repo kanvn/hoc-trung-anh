@@ -1,0 +1,212 @@
+import 'package:flutter/material.dart';
+import '../data.dart';
+import '../widgets.dart';
+import 'lesson.dart';
+import 'notebook.dart';
+import 'settings.dart';
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _loading = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _autoLesson());
+  }
+
+  Future<void> _autoLesson() async {
+    final s = Store.i;
+    if (s.dailyLesson && s.apiKey.isNotEmpty && s.todayLesson() == null) await _make();
+  }
+
+  Future<void> _make() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      await Store.i.generateLesson();
+    } catch (e) {
+      _error = '$e';
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  String _greet() {
+    final h = DateTime.now().hour;
+    if (h < 11) return 'Chào buổi sáng,';
+    if (h < 14) return 'Chào buổi trưa,';
+    if (h < 18) return 'Chào buổi chiều,';
+    return 'Chào buổi tối,';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Store.i,
+      builder: (context, _) {
+        final s = Store.i;
+        final lesson = s.todayLesson();
+        final isZh = s.lang == 'zh';
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          children: [
+            Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(_greet(), style: const TextStyle(fontSize: 13, color: C.muted)),
+                  const Text('Kan', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                ]),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(99), border: Border.all(color: C.line)),
+                child: Row(children: [
+                  const SIcon(Ico.flame, color: C.red, size: 18),
+                  const SizedBox(width: 6),
+                  Text('${s.shownStreak} ngày', style: const TextStyle(fontWeight: FontWeight.w600)),
+                ]),
+              ),
+              const SizedBox(width: 8),
+              IconButton.outlined(
+                tooltip: 'Cài đặt',
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen())),
+                icon: const SIcon(Ico.gear, size: 20),
+              ),
+            ]),
+            const SizedBox(height: 16),
+            SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'zh', label: Text('中文  Tiếng Trung')),
+                ButtonSegment(value: 'en', label: Text('EN  Tiếng Anh')),
+              ],
+              selected: {s.lang},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) => s.setLang(v.first),
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: isZh ? C.red : C.blue,
+                selectedForegroundColor: Colors.white,
+                minimumSize: const Size(44, 48),
+              ),
+            ),
+            const SizedBox(height: 16),
+            _lessonCard(lesson),
+            const SizedBox(height: 16),
+            Row(children: [
+              _stat(Ico.cards, C.red, '${s.dueCards().length}', 'thẻ cần ôn', () => s.go(1)),
+              const SizedBox(width: 10),
+              _stat(Ico.chat, C.blue, 'Chat', 'với gia sư AI', () => s.go(2)),
+              const SizedBox(width: 10),
+              _stat(Ico.mic, C.green, s.avgSpeak == 0 ? '–' : '${s.avgSpeak}', 'điểm phát âm', () => s.go(3)),
+            ]),
+            const SizedBox(height: 16),
+            Panel(
+              onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const NotebookScreen())),
+              child: const Row(children: [
+                SIcon(Ico.note, color: Color(0xFF7A4E12), size: 28),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('Sổ tay hằng ngày (.md)', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+                    Text('AI tự bồi thêm từ mới, lỗi sai và câu mẫu mỗi ngày', style: TextStyle(fontSize: 12, color: C.muted)),
+                  ]),
+                ),
+                Icon(Icons.chevron_right, color: C.muted),
+              ]),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _stat(String ico, Color c, String big, String small, VoidCallback onTap) => Expanded(
+        child: Panel(
+          padding: const EdgeInsets.all(12),
+          onTap: onTap,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SIcon(ico, color: c, size: 24),
+            const SizedBox(height: 6),
+            Text(big, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+            Text(small, style: const TextStyle(fontSize: 12, color: C.muted)),
+          ]),
+        ),
+      );
+
+  Widget _lessonCard(Map<String, dynamic>? lesson) {
+    final s = Store.i;
+    final d = DateTime.now();
+    final words = (lesson?['words'] as List?) ?? [];
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(color: C.ink, borderRadius: BorderRadius.circular(20)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const SIcon(Ico.spark, color: Color(0xFFF2C9C5), size: 16),
+          const SizedBox(width: 8),
+          Text('BÀI AI SOẠN HÔM NAY · ${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}',
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFFF2C9C5), letterSpacing: .6)),
+        ]),
+        const SizedBox(height: 10),
+        if (_loading) ...[
+          const Text('Gemini đang soạn bài cho anh…', style: TextStyle(color: Colors.white, fontSize: 16)),
+          const SizedBox(height: 12),
+          const LinearProgressIndicator(color: C.red, backgroundColor: Color(0xFF2C2C33)),
+        ] else if (lesson == null) ...[
+          Text(
+            s.apiKey.isEmpty
+                ? 'Nhập Gemini API key trong Cài đặt để AI soạn bài mới mỗi ngày theo công việc của anh.'
+                : 'Chưa có bài hôm nay cho ${s.langName}.',
+            style: const TextStyle(color: Color(0xFFC9C9D1), fontSize: 14, height: 1.5),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 8),
+            Text(_error!, style: const TextStyle(color: Color(0xFFF2C9C5), fontSize: 12)),
+          ],
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: s.apiKey.isEmpty
+                  ? () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))
+                  : _make,
+              child: Text(s.apiKey.isEmpty ? 'Mở Cài đặt' : 'Nhờ AI soạn bài'),
+            ),
+          ),
+        ] else ...[
+          Text('${lesson['title']}', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700, height: 1.35)),
+          const SizedBox(height: 6),
+          Text(
+            '${words.length} từ mới · 1 hội thoại · ${(lesson['speaking'] as List?)?.length ?? 0} câu luyện nói'
+            '${s.mistakes.isNotEmpty ? ' — bám theo lỗi anh làm sai gần đây.' : ''}',
+            style: const TextStyle(color: Color(0xFFC9C9D1), fontSize: 13, height: 1.5),
+          ),
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final w in words.take(3))
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(color: const Color(0xFF2C2C33), borderRadius: BorderRadius.circular(8)),
+                child: Text('${w['term']} ${s.lang == 'zh' ? w['reading'] : ''}', style: const TextStyle(color: Colors.white, fontSize: 15)),
+              ),
+          ]),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonScreen(lesson: lesson))),
+              child: const Text('Bắt đầu học · 15 phút'),
+            ),
+          ),
+        ],
+      ]),
+    );
+  }
+}

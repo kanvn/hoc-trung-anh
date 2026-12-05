@@ -1,0 +1,33 @@
+# Học Trung Anh AI (Flutter · Android + iOS · Gemini API)
+
+App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, bán hàng, sản xuất, giày, vải, thực phẩm, dung môi/hoá chất, Lab/QA/ISO.
+
+## Tính năng
+- **Bài AI hằng ngày**: Gemini tự soạn 8 từ + hội thoại + 3 câu luyện nói, bám theo lỗi sai gần đây.
+- **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
+- **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.
+- **Luyện nói & chấm phát âm**: nói vào micro → Gemini chấm từng từ, gợi ý sửa.
+- **Sổ tay Markdown (.md)**: AI tự ghi từ mới, lỗi sai, câu sửa mỗi ngày; xuất ra Drive/Zalo.
+- **Cài đặt**: nhập Gemini API key (lấy tại https://aistudio.google.com/apikey), chọn model.
+
+## Cách 1 — Build APK trên Mac
+1. Cài Android Studio (mở 1 lần, chọn Standard để tải Android SDK).
+2. Cài Flutter: `brew install --cask flutter` rồi `flutter doctor --android-licenses` (gõ y).
+3. Bấm đúp file `build_apk.command` (lần đầu có thể phải chuột phải → Open).
+   Xong sẽ có `HocTrungAnh.apk` ngay trong thư mục này.
+
+Bản iPhone: cài thêm Xcode, chạy `build_apk.command` một lần (để tạo thư mục ios/), rồi `open ios/Runner.xcworkspace`, chọn Team (Apple ID) và bấm Run với iPhone cắm cáp.
+
+## Cách 2 — Để GitHub build (không cần cài gì)
+1. Tạo repo mới trên github.com, upload toàn bộ thư mục này (kể cả thư mục `.github`).
+2. Vào tab **Actions** → chờ "Build APK" chạy xong (~6–8 phút).
+3. Mở lần chạy đó → mục **Artifacts** → tải `HocTrungAnh-apk` (file zip chứa APK).
+
+## Cài lên điện thoại Android
+Gửi file APK sang điện thoại → mở → cho phép "Cài ứng dụng không rõ nguồn gốc" → Cài đặt.
+Mở app → bánh răng (Cài đặt) → dán API key → Kiểm tra.
+
+## Ghi chú
+- Phát âm dùng giọng đọc có sẵn của máy (Google TTS). Nếu không đọc được tiếng Trung, vào Cài đặt Android → Đầu ra văn bản sang lời nói → tải gói tiếng Trung.
+- Nhận dạng giọng dùng bộ nhận dạng có sẵn của máy (Google). Chấm phát âm dựa trên chữ máy nghe được, nên chủ yếu bắt được từ đọc sai; thanh điệu chỉ đánh giá gần đúng.
+- Key lưu trên máy. Nếu đưa lên Google Play / App Store, nên chuyển sang Firebase AI Logic để không lộ key.
