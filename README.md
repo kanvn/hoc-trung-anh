@@ -27,6 +27,7 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Khoá mật khẩu**: mật khẩu ≥ 6 ký tự băm SHA-256 nhiều vòng có muối; khoá ngay / sau 1 / 5 phút khi rời app; sai 5 lần khoá tạm, càng sai càng lâu.
 - **Karaoke từ YouTube**: dán link → AI Gemini chép lời theo dòng kèm thời gian, pinyin, nghĩa → lời tự chạy theo nhạc; nút tìm bài karaoke trên YouTube.
 - **Dữ liệu trên máy**: mọi thứ tải về (giọng AI, lời YouTube/karaoke, ảnh…) được lưu lại, lần sau không tải lại; màn quản lý dung lượng; xoá thì hỏi có giữ dữ liệu không; gỡ app thì Android hỏi giữ dữ liệu (hasFragileUserData) và Google tự sao lưu thẻ/lịch sử/cài đặt.
+- **Hỏi AI 1 lần, lưu mãi**: tra từ, chữ Hán, đọc văn bản, chụp dịch, chấm nói, dịch tin nhắn, gợi ý trả lời, nghĩa từ HSK… đều lưu kết quả trên máy; hỏi lại đúng câu đó thì lấy ngay, không gọi AI. Truyện AI và bài nghe đã tạo được lưu để mở lại (nút 🔖), bài nghe còn dùng làm kịch bản hội thoại offline.
 - **Ôn tập mỗi khi mở app**: có thẻ đến hạn thì mở thẳng màn hình ôn (bật/tắt trong Cài đặt).
 - **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.

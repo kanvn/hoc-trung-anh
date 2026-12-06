@@ -13,6 +13,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.i.load();
   await AppLockStore.init();
+  Store.i.attachAiCache();
   Store.i.ensureHsk();
   if (Store.i.voiceSource == 'local') LocalTts.warmUp();
   Store.i.openReviewIfDue();

@@ -229,7 +229,7 @@ Trả JSON: {"title":"tên bài tiếng Trung + tên tiếng Việt","lines":[{"
         final j = await s.ai.askJson('''
 Với từng dòng tiếng Trung sau (lời bài hát người học tự dán), cho pinyin có dấu thanh và dịch tiếng Việt ngắn gọn. Giữ đúng thứ tự, đúng số dòng.
 ${raw.asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n')}
-Trả JSON: {"lines":[{"p":"pinyin","vi":"dịch"}]}''', temperature: 0.2);
+Trả JSON: {"lines":[{"p":"pinyin","vi":"dịch"}]}''', temperature: 0.2, cache: true);
         final out = j is Map ? (j['lines'] as List? ?? []) : Gemini.asList(j);
         for (var i = 0; i < lines.length && i < out.length; i++) {
           final o = out[i];

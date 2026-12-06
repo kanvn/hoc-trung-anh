@@ -46,7 +46,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
 Tra từ điển cho người Việt học ${zh ? 'tiếng Trung (chữ ${s.zhScript})' : 'tiếng Anh'} (trình độ ${s.level}). Từ cần tra (có thể là tiếng Việt, ${zh ? 'chữ Hán, pinyin' : 'tiếng Anh'} hoặc tiếng Anh): "$q".
 Nếu là tiếng Việt thì đưa các từ ${zh ? 'tiếng Trung' : 'tiếng Anh'} tương ứng (tối đa 4 từ, từ thông dụng nhất trước).
 JSON: {"entries":[{"term":"${zh ? 'chữ Hán' : 'từ tiếng Anh'}","reading":"${zh ? 'pinyin có dấu' : 'IPA'}",${zh ? '"hanViet":"âm Hán Việt",' : ''}"pos":"loại từ","vi":"nghĩa tiếng Việt (nhiều nghĩa thì cách bằng ;)","other":"${zh ? 'nghĩa tiếng Anh' : 'nghĩa tiếng Trung'}","level":"${zh ? 'HSK mấy (nếu có)' : 'CEFR'}","note":"cách dùng / phân biệt với từ gần nghĩa, ngắn gọn",
-"examples":[{"text":"câu ví dụ (ưu tiên ngữ cảnh nhà máy, văn phòng)","reading":"${zh ? 'pinyin' : ''}","vi":"dịch"}] (2 câu),"related":["từ liên quan"] (tối đa 4)}]}''', temperature: 0.3);
+"examples":[{"text":"câu ví dụ (ưu tiên ngữ cảnh nhà máy, văn phòng)","reading":"${zh ? 'pinyin' : ''}","vi":"dịch"}] (2 câu),"related":["từ liên quan"] (tối đa 4)}]}''', temperature: 0.3, cache: true);
       final list = (j is Map ? j['entries'] : j) as List? ?? [];
       _entries = [for (final e in list) Map<String, dynamic>.from(e as Map)];
       await s.markStudied();

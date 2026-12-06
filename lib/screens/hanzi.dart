@@ -64,7 +64,7 @@ Phân tích chữ/từ tiếng Trung "$q" cho người Việt học (trình đ�
 JSON: {"word":"","pinyin":"","hanViet":"âm Hán Việt","vi":"nghĩa","en":"","hsk":"cấp HSK nếu có",
 "chars":[{"c":"chữ","pinyin":"","hanViet":"","meaning":"","radical":"bộ thủ + tên bộ","strokes":số nét,"components":[{"part":"","meaning":""}],"mnemonic":"mẹo nhớ ngắn bằng tiếng Việt"}],
 "words":[{"w":"từ ghép thường gặp","p":"","vi":""}] (5 từ, ưu tiên từ dùng trong nhà máy/văn phòng),
-"example":{"text":"","pinyin":"","vi":""}}''', temperature: 0.3);
+"example":{"text":"","pinyin":"","vi":""}}''', temperature: 0.3, cache: true);
       _r = Map<String, dynamic>.from(j);
       await Store.i.markStudied();
     } catch (e) {

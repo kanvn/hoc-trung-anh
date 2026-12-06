@@ -348,6 +348,7 @@ Tạo bài nghe hiểu ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiế
 JSON: {"title":"tên tiếng Việt","lines":[{"who":"A|B","text":"","reading":"${zh ? 'pinyin' : ''}","vi":""}] (6-10 câu),
 "questions":[{"q":"câu hỏi tiếng Việt","options":["","","",""],"answer":0-3,"why":"giải thích ngắn"}] (3 câu)}''');
       _d = Map<String, dynamic>.from(j);
+      await s.saveGenerated('listening', {..._d!, 'topic': _topic, 'lang': s.lang});
     } catch (e) {
       if (mounted) toast(context, '$e');
     }
@@ -372,7 +373,18 @@ JSON: {"title":"tên tiếng Việt","lines":[{"who":"A|B","text":"","reading":"
     return Scaffold(
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
-          BackHeader(_d == null ? 'Hội thoại nghe hiểu' : '${_d!['title']}', sub: topicById(_topic).name, showBack: true),
+          BackHeader(_d == null ? 'Hội thoại nghe hiểu' : '${_d!['title']}', sub: topicById(_topic).name, showBack: true,
+              trailing: Store.i.savedOf('listening').isEmpty
+                  ? null
+                  : PopupMenuButton<int>(
+                      tooltip: 'Bài đã lưu trên máy',
+                      icon: const Icon(Icons.bookmarks_outlined),
+                      onSelected: (i) => setState(() => _d = Map<String, dynamic>.from(Store.i.savedOf('listening')[i])),
+                      itemBuilder: (_) => [
+                        for (final (i, x) in Store.i.savedOf('listening').indexed)
+                          PopupMenuItem(value: i, child: Text('${x['title']}', maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),),
           const SizedBox(height: 12),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final t in topics)

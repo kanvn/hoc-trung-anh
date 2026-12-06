@@ -121,7 +121,7 @@ Chấm phát âm ${zh ? 'tiếng Trung' : 'tiếng Anh'} cho người Việt.
 Câu mẫu: "${_cur['text']}"
 Bộ nhận dạng giọng nói nghe được: "$_heard"
 Dựa vào chỗ khác nhau giữa 2 câu để đoán từ phát âm sai (${zh ? 'chú ý thanh điệu, âm zh/ch/sh, j/q/x, ü' : 'chú ý âm cuối, trọng âm, th, r/l'}).
-Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/cụm trong câu mẫu theo thứ tự","ok":"good|warn|bad"}],"tips":"2-3 gợi ý ngắn bằng tiếng Việt, chỉ rõ từ nào và sửa thế nào"}''', temperature: 0.3);
+Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/cụm trong câu mẫu theo thứ tự","ok":"good|warn|bad"}],"tips":"2-3 gợi ý ngắn bằng tiếng Việt, chỉ rõ từ nào và sửa thế nào"}''', temperature: 0.3, cache: true);
       _result = Map<String, dynamic>.from(j);
       final sc = (_result!['score'] as num?)?.round() ?? 0;
       await s.addSpeakScore(sc);

@@ -801,7 +801,10 @@ class Store extends ChangeNotifier {
     final rnd = Random();
     final ds = [
       for (final l in lessons.values)
-        if (l is Map && (l['dialogue'] as List? ?? []).length >= 4) l
+        if (l is Map && (l['dialogue'] as List? ?? []).length >= 4) l,
+      // bài nghe AI đã tạo cũng là hội thoại liền mạch
+      for (final l in savedOf('listening'))
+        if ((l['lines'] as List? ?? []).length >= 4 && '${l['lang'] ?? lang}' == lang) {...l, 'dialogue': l['lines']},
     ]..shuffle(rnd);
     final pick = ds.where((l) => '${l['topic']}' == topic).firstOrNull ?? ds.firstOrNull;
     if (pick != null) {
@@ -932,7 +935,7 @@ Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","v
         final j = await ai.askJson('''
 Cho người Việt học tiếng Trung (chữ $zhScript). Với mỗi từ sau, cho nghĩa tiếng Việt ngắn gọn và 1 câu ví dụ đơn giản (trình độ ${hskLevelName(level)}), ưu tiên ngữ cảnh đời thường / công việc.
 Từ: ${picked.map((w) => w.term(traditional)).join('、')}
-Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví dụ chữ $zhScript","exVi":"dịch câu ví dụ"}]}''', temperature: 0.4);
+Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví dụ chữ $zhScript","exVi":"dịch câu ví dụ"}]}''', temperature: 0.4, cache: true);
         for (final e in Gemini.asList(j)) {
           if (e is Map) extra['${e['term']}'] = e;
         }
@@ -1047,6 +1050,27 @@ Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví
       h = (h * 0x100000001b3) & 0x7fffffffffffffff;
     }
     return File('${dir.path}/${h.toRadixString(16)}.json');
+  }
+
+  /// Gắn bộ nhớ đệm AI (gọi 1 lần khi mở app).
+  void attachAiCache() {
+    Gemini.cacheRead = (k) => cacheGet('ai', k);
+    Gemini.cacheWrite = (k, v) => cachePut('ai', k, v);
+  }
+
+  /// Bài AI đã tạo (truyện, bài nghe…) lưu lại để mở lại không cần AI.
+  List<Map<String, dynamic>> savedOf(String kind) {
+    try {
+      return [for (final e in jsonDecode(_p.getString(_k('saved_$kind')) ?? '[]') as List) Map<String, dynamic>.from(e as Map)];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveGenerated(String kind, Map<String, dynamic> item) async {
+    final l = savedOf(kind);
+    l.insert(0, {...item, '_at': DateTime.now().millisecondsSinceEpoch});
+    await _p.setString(_k('saved_$kind'), jsonEncode(l.take(60).toList()));
   }
 
   Future<void> cacheDelete(String kind, String key) async {

@@ -261,8 +261,30 @@ class Gemini {
     return text.length > 300 ? text.substring(0, 300) : text;
   }
 
+  /// Bộ nhớ đệm lâu dài (Store gắn vào khi mở app): hỏi đúng câu cũ thì lấy kết quả trên máy, không gọi AI.
+  static Future<dynamic> Function(String key)? cacheRead;
+  static Future<void> Function(String key, dynamic value)? cacheWrite;
+
+  static String _cacheKey(String prompt, String? system, List<Map<String, dynamic>>? parts) {
+    final b = StringBuffer('$system|$prompt');
+    for (final p in parts ?? const []) {
+      if (p['text'] != null) b.write('|t:${p['text']}');
+      if (p['fileData'] != null) b.write('|f:${p['fileData']['fileUri']}');
+      if (p['inlineData'] != null) {
+        final d = '${p['inlineData']['data']}';
+        b.write('|i:${d.length}:${d.hashCode}:${d.substring(0, d.length < 64 ? d.length : 64)}');
+      }
+    }
+    return b.toString();
+  }
+
   /// Gửi 1 câu hỏi, nhận về JSON đã parse.
-  Future<dynamic> askJson(String prompt, {String? system, double temperature = 0.7}) async {
+  Future<dynamic> askJson(String prompt, {String? system, double temperature = 0.7, bool cache = false}) async {
+    final key = cache ? _cacheKey(prompt, system, null) : '';
+    if (cache && cacheRead != null) {
+      final hit = await cacheRead!(key);
+      if (hit != null) return hit;
+    }
     final t = await generate(
       system: system,
       json: true,
@@ -276,13 +298,20 @@ class Gemini {
         }
       ],
     );
-    return parseJson(t);
+    final out = parseJson(t);
+    if (cache && cacheWrite != null) await cacheWrite!(key, out);
+    return out;
   }
 
   /// Gửi nhiều phần (ảnh, video YouTube, chữ), nhận về JSON.
   /// Ảnh: {'inlineData': {'mimeType': 'image/jpeg', 'data': base64}}
   /// YouTube: {'fileData': {'fileUri': 'https://www.youtube.com/watch?v=...'}} (chỉ Gemini)
-  Future<dynamic> askJsonParts(List<Map<String, dynamic>> parts, {double temperature = 0.4}) async {
+  Future<dynamic> askJsonParts(List<Map<String, dynamic>> parts, {double temperature = 0.4, bool cache = false}) async {
+    final key = cache ? _cacheKey('', null, parts) : '';
+    if (cache && cacheRead != null) {
+      final hit = await cacheRead!(key);
+      if (hit != null) return hit;
+    }
     final t = await generate(
       json: true,
       temperature: temperature,
@@ -290,7 +319,9 @@ class Gemini {
         {'role': 'user', 'parts': parts}
       ],
     );
-    return parseJson(t);
+    final out = parseJson(t);
+    if (cache && cacheWrite != null) await cacheWrite!(key, out);
+    return out;
   }
 
   static dynamic parseJson(String t) {

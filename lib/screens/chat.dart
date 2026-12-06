@@ -209,7 +209,7 @@ Luôn trả về JSON:
       final last = _msgs.lastWhere((m) => !m.me, orElse: () => Msg(false, '')).text;
       final j = await Store.i.ai.askJson(
           'Gợi ý 1 câu trả lời ngắn, tự nhiên bằng ${_lang == 'zh' ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} cho câu: "$last" '
-          '(vai của ${Store.i.name}: nhân viên QA nhà máy giày Việt Nam). Trả JSON {"text":""}');
+          '(vai của ${Store.i.name}: nhân viên QA nhà máy giày Việt Nam). Trả JSON {"text":""}', cache: true);
       _input.text = '${j['text'] ?? ''}';
     } catch (e) {
       if (mounted) toast(context, '$e');

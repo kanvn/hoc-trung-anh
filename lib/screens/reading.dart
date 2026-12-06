@@ -131,6 +131,7 @@ Viết 1 truyện ngắn ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'ti�
 Dùng chủ yếu từ dễ và các từ đã biết: $known. Lồng thêm các từ đang ôn: $fresh. Khoảng 90% từ phải dễ hiểu.
 JSON: {"title":"","titleVi":"","lines":[{"text":"câu","vi":"dịch",${_tokenSpec(zh)}}],"questions":[{"q":"câu hỏi tiếng Việt","a":"đáp án"}] (2 câu)}''');
       _story = Map<String, dynamic>.from(j);
+      await s.saveGenerated('story', _story!);
       await s.markStudied(2);
     } catch (e) {
       if (mounted) toast(context, '$e');
@@ -146,7 +147,18 @@ JSON: {"title":"","titleVi":"","lines":[{"text":"câu","vi":"dịch",${_tokenSpe
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(20), children: [
           BackHeader(_story == null ? 'Truyện ngắn AI' : '${_story!['title']}',
-              sub: _story == null ? 'Đọc truyện dùng từ anh đã học · chạm từ để tra' : '${_story!['titleVi']}', showBack: true),
+              sub: _story == null ? 'Đọc truyện dùng từ anh đã học · chạm từ để tra' : '${_story!['titleVi']}', showBack: true,
+              trailing: Store.i.savedOf('story').isEmpty
+                  ? null
+                  : PopupMenuButton<int>(
+                      tooltip: 'Bài đã lưu trên máy',
+                      icon: const Icon(Icons.bookmarks_outlined),
+                      onSelected: (i) => setState(() => _story = Map<String, dynamic>.from(Store.i.savedOf('story')[i])),
+                      itemBuilder: (_) => [
+                        for (final (i, x) in Store.i.savedOf('story').indexed)
+                          PopupMenuItem(value: i, child: Text('${x['title']} · ${x['titleVi'] ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),),
           const SizedBox(height: 12),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final t in topics)
@@ -236,7 +248,7 @@ class _PhotoTranslateScreenState extends State<PhotoTranslateScreen> {
 JSON: {"kind":"loại tài liệu (vd: nhãn hoá chất, MSDS, báo cáo test, thực đơn…) bằng tiếng Việt","summary":"tóm tắt nội dung chính bằng tiếng Việt, nêu cảnh báo an toàn nếu có",
 "lines":[{"text":"dòng chữ gốc","vi":"dịch tiếng Việt",${_tokenSpec(zh)}}]}'''
         },
-      ]);
+      ], cache: true);
       _r = Map<String, dynamic>.from(j);
       final md = StringBuffer('### Ảnh dịch: ${_r!['kind']}\n${_r!['summary']}\n');
       for (final l in (_r!['lines'] as List? ?? [])) {

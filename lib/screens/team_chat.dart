@@ -150,7 +150,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
       var vi = '';
       if (s.chatSendVi && t.isNotEmpty && type == 'text' && s.aiOn) {
         try {
-          final j = await s.ai.askJson('Dịch tin nhắn sau sang ${hasHan ? 'tiếng Việt' : 'tiếng Trung giản thể'}, tự nhiên, ngắn gọn. Trả JSON {"t":"bản dịch"}.\n$t', temperature: 0.2);
+          final j = await s.ai.askJson('Dịch tin nhắn sau sang ${hasHan ? 'tiếng Việt' : 'tiếng Trung giản thể'}, tự nhiên, ngắn gọn. Trả JSON {"t":"bản dịch"}.\n$t', temperature: 0.2, cache: true);
           vi = '${j is Map ? j['t'] ?? '' : ''}';
         } catch (_) {}
       }
@@ -219,7 +219,7 @@ class _TeamChatScreenState extends State<TeamChatScreen> {
     }
     final t = '${m['text']}';
     try {
-      final j = await s.ai.askJson('Dịch sang ${_hanRe.hasMatch(t) ? 'tiếng Việt' : 'tiếng Trung giản thể'} tự nhiên. Trả JSON {"t":"bản dịch"}.\n$t', temperature: 0.2);
+      final j = await s.ai.askJson('Dịch sang ${_hanRe.hasMatch(t) ? 'tiếng Việt' : 'tiếng Trung giản thể'} tự nhiên. Trả JSON {"t":"bản dịch"}.\n$t', temperature: 0.2, cache: true);
       setState(() => _viCache['${m['id']}'] = '${j is Map ? j['t'] ?? '' : ''}');
     } catch (e) {
       if (mounted) toast(context, '$e');

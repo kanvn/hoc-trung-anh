@@ -59,7 +59,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
 Tách đoạn văn tiếng Trung sau thành từng câu, mỗi câu tách thành từ (giữ nguyên chữ gốc, không đổi giản/phồn thể), cho người Việt trình độ ${s.hskLevel}.
 Đoạn văn:
 $text
-Trả JSON: {"lines":[{"text":"câu gốc","vi":"dịch tiếng Việt tự nhiên","tokens":[{"w":"từ","p":"pinyin có dấu thanh (để trống nếu là dấu câu)","vi":"nghĩa tiếng Việt theo ngữ cảnh (để trống nếu là dấu câu)","new":true nếu từ khó so với trình độ}]}]}''', temperature: 0.2);
+Trả JSON: {"lines":[{"text":"câu gốc","vi":"dịch tiếng Việt tự nhiên","tokens":[{"w":"từ","p":"pinyin có dấu thanh (để trống nếu là dấu câu)","vi":"nghĩa tiếng Việt theo ngữ cảnh (để trống nếu là dấu câu)","new":true nếu từ khó so với trình độ}]}]}''', temperature: 0.2, cache: true);
       final lines = j is Map ? (j['lines'] as List? ?? []) : Gemini.asList(j);
       setState(() {
         _ai = true;
