@@ -5,6 +5,7 @@ import '../data.dart';
 import '../gemini.dart';
 import '../stt.dart';
 import '../widgets.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final _han = RegExp(r'[㐀-鿿]');
 
@@ -76,7 +77,16 @@ class KaraokeListScreen extends StatelessWidget {
                           if (v == 'edit') {
                             Navigator.push(context, MaterialPageRoute(builder: (_) => SongEditScreen(song: song)));
                           } else {
-                            s.deleteSong('${song['id']}');
+                            confirmDelete(context,
+                                    title: 'Xoá bài "${song['title']}"?',
+                                    keepLabel: 'Giữ lời đã tải (lần sau thêm lại không tốn lượt)')
+                                .then((r) async {
+                              if (r == null) return;
+                              await s.deleteSong('${song['id']}');
+                              if (r == false && '${song['youtube'] ?? ''}'.isNotEmpty) {
+                                await s.cacheDelete('karaoke', '${s.zhScript}|${song['youtube']}');
+                              }
+                            });
                           }
                         },
                         itemBuilder: (_) => const [
@@ -115,6 +125,59 @@ class _SongEditScreenState extends State<SongEditScreen> {
   final _idea = TextEditingController();
   String _style = 'Pop nhẹ nhàng';
   bool _busy = false;
+
+  /// Lấy lời + thời gian từng dòng từ video YouTube (Gemini nghe video). Lưu lại trên máy, lần sau mở ngay.
+  Future<void> _fromYoutube() async {
+    final u = _yt.text.trim();
+    if (!u.contains('youtu')) {
+      toast(context, 'Dán link YouTube trước (youtube.com hoặc youtu.be)');
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      final key = '${s.zhScript}|$u';
+      var j = await s.cacheGet('karaoke', key);
+      final fromCache = j != null;
+      if (j == null) {
+        if (!s.aiOn || !s.aiProvider.isGemini) {
+          throw Exception('Lấy lời từ YouTube cần AI Google Gemini (Cài đặt → Mô hình AI → Google Gemini + key).');
+        }
+        j = await s.ai.askJsonParts([
+          {
+            'fileData': {'fileUri': u}
+          },
+          {
+            'text': '''
+Nghe video này và chép lại lời hát / lời nói tiếng Trung theo từng dòng (chữ ${s.zhScript}), đúng thứ tự, kèm thời điểm bắt đầu mỗi dòng (giây).
+Người dùng tự cung cấp video để luyện hát cho riêng mình. Nếu không phải tiếng Trung thì trả lines rỗng.
+JSON: {"title":"tên bài","lines":[{"start":giây (số),"text":"dòng lời","p":"pinyin có dấu thanh","vi":"dịch tiếng Việt ngắn"}]}'''
+          },
+        ]);
+      }
+      final lines = [for (final l in ((j is Map ? j['lines'] : null) as List? ?? [])) Map<String, dynamic>.from(l as Map)];
+      if (lines.isEmpty) throw Exception('Không lấy được lời từ video này.');
+      if (!fromCache) await s.cachePut('karaoke', key, j);
+      final times = [for (final l in lines) (l['start'] is num ? l['start'] as num : num.tryParse('${l['start']}') ?? 0).toDouble()];
+      final song = {
+        ...?widget.song,
+        'id': widget.song?['id'] ?? '${DateTime.now().millisecondsSinceEpoch}',
+        'title': _title.text.trim().isNotEmpty ? _title.text.trim() : '${(j as Map)['title'] ?? 'Bài hát YouTube'}',
+        'youtube': u,
+        'lines': [
+          for (final l in lines) {'text': '${l['text']}', 'p': '${l['p'] ?? s.autoPinyin('${l['text']}')}', 'vi': '${l['vi'] ?? ''}'}
+        ],
+        'times': times,
+      };
+      await s.saveSong(song);
+      if (mounted) {
+        if (fromCache) toast(context, 'Dùng lời đã lưu trên máy (không tốn lượt AI)');
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => KaraokeScreen(song: song)));
+      }
+    } catch (e) {
+      if (mounted) toast(context, '$e'.replaceFirst('Exception: ', ''));
+    }
+    if (mounted) setState(() => _busy = false);
+  }
 
   Future<void> _compose() async {
     setState(() => _busy = true);
@@ -221,7 +284,30 @@ Trả JSON: {"lines":[{"p":"pinyin","vi":"dịch"}]}''', temperature: 0.2);
           ] else ...[
             TextField(controller: _title, decoration: const InputDecoration(labelText: 'Tên bài')),
             const SizedBox(height: 10),
-            TextField(controller: _yt, decoration: const InputDecoration(labelText: 'Link YouTube (tuỳ chọn, để hát theo nhạc)')),
+            TextField(controller: _yt, decoration: const InputDecoration(labelText: 'Link YouTube (để hát theo nhạc)')),
+            const SizedBox(height: 8),
+            Row(children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _busy ? null : _fromYoutube,
+                  icon: const Icon(Icons.smart_display, size: 18),
+                  label: const Text('Lấy lời + nhịp từ YouTube'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.outlined(
+                tooltip: 'Tìm bài karaoke trên YouTube',
+                onPressed: () => launchUrl(
+                    Uri.parse('https://www.youtube.com/results?search_query=${Uri.encodeComponent('${_title.text.trim()} 拼音 歌词 karaoke')}'),
+                    mode: LaunchMode.externalApplication),
+                icon: const Icon(Icons.search),
+              ),
+            ]),
+            const Padding(
+              padding: EdgeInsets.only(top: 4, bottom: 4),
+              child: Text('AI Gemini nghe video, chép lời theo dòng kèm thời gian → lời tự chạy theo nhạc. Lưu trên máy, lần sau mở không tốn lượt. Hoặc tự dán lời bên dưới.',
+                  style: TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+            ),
             const SizedBox(height: 10),
             TextField(
               controller: _lyrics,

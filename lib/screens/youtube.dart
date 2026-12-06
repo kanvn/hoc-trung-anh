@@ -30,6 +30,17 @@ class _YoutubeScreenState extends State<YoutubeScreen> {
     setState(() => _loading = true);
     final s = Store.i;
     final zh = s.lang == 'zh';
+    final cacheKey = '${s.lang}|${s.zhScript}|$u';
+    final cached = await s.cacheGet('youtube', cacheKey);
+    if (cached is Map) {
+      _title = '${cached['title'] ?? ''}';
+      _lines = [for (final l in (cached['lines'] as List? ?? [])) Map<String, dynamic>.from(l)];
+      if (mounted) {
+        setState(() => _loading = false);
+        toast(context, 'Mở lại bản đã lưu trên máy (không tốn lượt AI)');
+      }
+      return;
+    }
     try {
       final j = await s.ai.askJsonParts([
         {
@@ -43,6 +54,7 @@ JSON: {"title":"tên video tiếng Việt ngắn","lines":[{"start":giây bắt 
       ]);
       _title = '${j['title'] ?? ''}';
       _lines = [for (final l in (j['lines'] as List? ?? [])) Map<String, dynamic>.from(l)];
+      if (_lines.isNotEmpty) await s.cachePut('youtube', cacheKey, {'title': _title, 'lines': _lines});
       await s.markStudied();
     } catch (e) {
       if (mounted) toast(context, '$e');

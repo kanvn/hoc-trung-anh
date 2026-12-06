@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="kokoro-int8-multi-lang-v1_1/" />
+        <exclude domain="file" path="ltts/" />
+        <exclude domain="file" path="tts/" />
+        <exclude domain="file" path="teamchat_img/" />
+        <exclude domain="file" path="cache/" />
+        <exclude domain="file" path="kokoro-int8-multi-lang-v1_1.tar.bz2" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="kokoro-int8-multi-lang-v1_1.tar.bz2" />
+    </device-transfer>
+</data-extraction-rules>

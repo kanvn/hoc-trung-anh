@@ -184,7 +184,10 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
       ]),
       TextButton.icon(
         onPressed: () async {
-          await LocalTts.deleteModel();
+          final r = await confirmDelete(context,
+              title: 'Xoá giọng AI offline (~${(_size / 1048576).round()} MB)?', keepLabel: 'Giữ các câu đã tạo giọng');
+          if (r == null) return;
+          await LocalTts.deleteModel(keepAudio: r);
           if (s.voiceSource == 'local') {
             s.voiceSource = 'device';
             s.saveSettings(notify: false);

@@ -8,6 +8,7 @@ import '../widgets.dart';
 import 'notebook.dart';
 import 'voice_settings.dart';
 import 'characters.dart';
+import 'data_storage.dart';
 import '../app_lock.dart';
 import 'local_voice_panel.dart';
 import '../ai_voice.dart';
@@ -919,6 +920,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 14),
           Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46)),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DataStorageScreen())),
+                icon: const Icon(Icons.storage_outlined, size: 18),
+                label: const Text('Dữ liệu đã tải về máy (dung lượng, xoá)'),
+              ),
+              const SizedBox(height: 12),
               const Text('Sao lưu & khôi phục', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               const SizedBox(height: 4),
               const Text('Lưu thẻ từ, lịch sử ôn, kho câu, sổ tay ra 1 file .json (gửi lên Google Drive / Zalo). Đổi máy thì mở lại file đó. Không kèm API key.',

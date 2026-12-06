@@ -1037,6 +1037,39 @@ Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví
     await _p.setString(_k('pinyinWeak'), jsonEncode(m));
   }
 
+  // ----- Bộ nhớ đệm lâu dài: dữ liệu AI / mạng đã tải về, lần sau dùng lại không tải nữa -----
+  Future<File> _cacheFile(String kind, String key) async {
+    final dir = Directory('${(await getApplicationSupportDirectory()).path}/cache/$kind');
+    if (!await dir.exists()) await dir.create(recursive: true);
+    var h = 0xcbf29ce484222325;
+    for (final c in utf8.encode(key)) {
+      h ^= c;
+      h = (h * 0x100000001b3) & 0x7fffffffffffffff;
+    }
+    return File('${dir.path}/${h.toRadixString(16)}.json');
+  }
+
+  Future<void> cacheDelete(String kind, String key) async {
+    try {
+      final f = await _cacheFile(kind, key);
+      if (await f.exists()) await f.delete();
+    } catch (_) {}
+  }
+
+  Future<dynamic> cacheGet(String kind, String key) async {
+    try {
+      final f = await _cacheFile(kind, key);
+      if (await f.exists()) return jsonDecode(await f.readAsString());
+    } catch (_) {}
+    return null;
+  }
+
+  Future<void> cachePut(String kind, String key, dynamic data) async {
+    try {
+      await (await _cacheFile(kind, key)).writeAsString(jsonEncode(data));
+    } catch (_) {}
+  }
+
   // ----- Luyện pinyin -----
   Future<void> addPinyinResult(bool ok, String wrongNote) async {
     pinyinTotal++;

@@ -88,12 +88,12 @@ class LocalTts {
     onProgress(1, 'Xong!');
   }
 
-  static Future<void> deleteModel() async {
+  static Future<void> deleteModel({bool keepAudio = false}) async {
     await _stop();
     final d = Directory(await _modelDir());
     if (await d.exists()) await d.delete(recursive: true);
     final c = Directory('${(await _base()).path}/ltts');
-    if (await c.exists()) await c.delete(recursive: true);
+    if (!keepAudio && await c.exists()) await c.delete(recursive: true);
     _readyCache = false;
   }
 

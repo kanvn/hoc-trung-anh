@@ -482,3 +482,20 @@ class AiAvatar extends StatelessWidget {
     );
   }
 }
+
+/// Hỏi trước khi xoá. Trả về: null = huỷ, true = xoá nhưng GIỮ dữ liệu đã tải, false = xoá hết.
+Future<bool?> confirmDelete(BuildContext context, {required String title, String keepLabel = 'Giữ dữ liệu đã tải về máy'}) {
+  return showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(title),
+      content: const Text('Có giữ lại dữ liệu đã tải về máy không? Giữ lại thì lần sau dùng lại không phải tải / tốn lượt AI.'),
+      actionsAlignment: MainAxisAlignment.end,
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Huỷ')),
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Xoá hết', style: TextStyle(color: C.red))),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(keepLabel, textAlign: TextAlign.center)),
+      ],
+    ),
+  );
+}

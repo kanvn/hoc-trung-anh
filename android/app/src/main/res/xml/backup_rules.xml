@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao lưu tự động lên Google (cài lại app là có lại thẻ, lịch sử, cài đặt). Bỏ các file lớn tải lại được. -->
+<full-backup-content>
+    <exclude domain="file" path="kokoro-int8-multi-lang-v1_1/" />
+    <exclude domain="file" path="ltts/" />
+    <exclude domain="file" path="tts/" />
+    <exclude domain="file" path="teamchat_img/" />
+    <exclude domain="file" path="cache/" />
+    <exclude domain="file" path="kokoro-int8-multi-lang-v1_1.tar.bz2" />
+</full-backup-content>
