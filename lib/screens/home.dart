@@ -12,6 +12,7 @@ import 'pinyin.dart';
 import 'hsk.dart';
 import 'reader.dart';
 import 'karaoke.dart';
+import 'team_chat.dart';
 import 'youtube.dart';
 import 'dictionary.dart';
 import 'progress.dart';
@@ -131,6 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
               childAspectRatio: 0.95,
               children: [
                 _tool(Icons.menu_book_outlined, const Color(0xFF1C6E75), 'Từ điển', 'tra & sổ từ', const DictionaryScreen()),
+                _tool(Icons.forum_outlined, const Color(0xFF2B5C8A), 'Chat mọi người', 'pinyin, gọi video', const TeamChatScreen()),
                 _tool(Icons.groups_outlined, const Color(0xFF7A2E8E), 'Nhóm chat', 'AI + 2 bạn', const GroupChatScreen()),
                 _tool(Icons.grid_view_rounded, const Color(0xFF1D4AA8), 'Chủ đề', 'theo công việc', const TopicsScreen()),
                 _tool(Icons.auto_stories_outlined, C.green, 'Truyện AI', 'đọc dễ hiểu', const StoryScreen()),

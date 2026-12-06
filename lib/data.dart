@@ -246,6 +246,7 @@ class Store extends ChangeNotifier {
   static final Store i = Store._();
 
   late SharedPreferences _p;
+  SharedPreferences get prefs => _p;
   File? _notebook;
 
   // AI: mỗi nhà cung cấp có key + model riêng
@@ -291,6 +292,9 @@ class Store extends ChangeNotifier {
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
   double voicePitch = 1.0; // <1 trầm, >1 bổng
+  // Chat nhóm (máy chủ Apps Script trên Drive của chủ)
+  String chatUrl = '', chatCode = '', chatName = '', chatRole = '';
+  bool chatShowVi = true, chatSendVi = false;
   double sttPause = 2.0; // ngừng nói bao nhiêu giây thì tự dừng nghe
   int sttNoise = 1; // lọc tiếng ồn: 0 tắt, 1 vừa, 2 mạnh
   bool offlineMode = false; // không gọi AI (dùng dữ liệu có sẵn)
@@ -394,6 +398,12 @@ class Store extends ChangeNotifier {
     naturalVoice = _p.getBool('naturalVoice') ?? true;
     offlineMode = _p.getBool('offlineMode') ?? false;
     sttPause = _p.getDouble('sttPause') ?? 2.0;
+    chatUrl = _p.getString('chatUrl') ?? '';
+    chatCode = _p.getString('chatCode') ?? '';
+    chatName = _p.getString('chatName') ?? '';
+    chatRole = _p.getString('chatRole') ?? '';
+    chatShowVi = _p.getBool('chatShowVi') ?? true;
+    chatSendVi = _p.getBool('chatSendVi') ?? false;
     sttNoise = _p.getInt('sttNoise') ?? 1;
     useAiCache = _p.getBool('useAiCache') ?? true;
     aiCacheSource = _p.getString('aiCacheSource') ?? 'gemini';
@@ -491,6 +501,12 @@ class Store extends ChangeNotifier {
     await _p.setBool('naturalVoice', naturalVoice);
     await _p.setBool('offlineMode', offlineMode);
     await _p.setDouble('sttPause', sttPause);
+    await _p.setString('chatUrl', chatUrl);
+    await _p.setString('chatCode', chatCode);
+    await _p.setString('chatName', chatName);
+    await _p.setString('chatRole', chatRole);
+    await _p.setBool('chatShowVi', chatShowVi);
+    await _p.setBool('chatSendVi', chatSendVi);
     await _p.setInt('sttNoise', sttNoise);
     await _p.setBool('useAiCache', useAiCache);
     await _p.setString('aiCacheSource', aiCacheSource);

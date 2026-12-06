@@ -22,6 +22,9 @@ App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, 
 - **Tải trước giọng AI**: khi còn lượt, tạo sẵn giọng AI cho từ, câu ví dụ, kho câu và lưu lâu dài trên máy → nghe offline mãi, không tốn lượt.
 - **Nhân vật AI**: tải ảnh đại diện lên cho gia sư và từng bạn trong nhóm chat, chọn giọng riêng (vùng, nam/nữ, tuổi, giọng AI offline cụ thể).
 - **Nhận dạng giọng nói**: hiện mức micro khi đang nghe, tự dừng khi ngừng nói (1–5 giây, chỉnh được), lọc tiếng ồn 3 mức (bỏ tiếng đệm 嗯/啊, câu nghe không chắc, tiếng quá nhỏ), máy thiếu tiếng Trung Đài Loan thì nhận dạng bằng tiếng Trung đại lục.
+- **Chat với mọi người** (người thật): tin nhắn tiếng Trung tự gắn pinyin, bật/tắt bản dịch (gửi kèm dịch bằng AI hoặc bấm dịch từng tin), ghim tin, thả cảm xúc, trả lời, gửi ảnh, nói thay gõ, nhiều phòng, gọi video bằng link Jitsi. Máy chủ là Apps Script trên Google của chủ nhóm (`apps_script/chat/Code.gs`): tin lưu trong Google Sheet, ảnh lưu trong Drive; chủ tạo mã mời / khoá thành viên.
+- **Luyện đọc & nhớ pinyin** (tab Nhớ): âm đầu, vần, âm ghép — nhìn pinyin đọc to cho máy chấm hoặc tự chấm; mục hay sai được ôn lại nhiều hơn.
+- **Khoá mật khẩu**: mật khẩu ≥ 6 ký tự băm SHA-256 nhiều vòng có muối; khoá ngay / sau 1 / 5 phút khi rời app; sai 5 lần khoá tạm, càng sai càng lâu.
 - **Ôn tập mỗi khi mở app**: có thẻ đến hạn thì mở thẳng màn hình ôn (bật/tắt trong Cài đặt).
 - **Sao lưu / khôi phục**: xuất toàn bộ thẻ, lịch sử, kho câu, sổ tay ra file .json (gửi Drive/Zalo), đổi máy thì mở lại.
 - **Hội thoại nhập vai** với gia sư AI, sửa từng câu, chấm điểm.
