@@ -862,7 +862,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   showSelectedIcon: false,
                   onSelectionChanged: (v) => setState(() => AppLockStore.delaySec = v.first),
                 ),
-                const SizedBox(height: 10),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.fingerprint, color: C.green),
+                  title: const Text('Mở khoá bằng vân tay', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                  subtitle: const Text('Mở app là hỏi vân tay; vẫn mở được bằng mật khẩu', style: TextStyle(fontSize: 12)),
+                  value: AppLockStore.bio,
+                  onChanged: (v) async {
+                    if (v) {
+                      if (!await AppLockStore.bioAvailable()) {
+                        if (mounted) toast(context, 'Máy chưa cài vân tay / khuôn mặt (vào Cài đặt Android → Bảo mật để thêm)');
+                        return;
+                      }
+                      if (!await AppLockStore.bioUnlock()) return; // xác nhận đúng người
+                    }
+                    setState(() => AppLockStore.bio = v);
+                  },
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  secondary: const Icon(Icons.screenshot_monitor, color: C.green),
+                  title: const Text('Che nội dung & chặn chụp màn hình', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                  subtitle: const Text('Ẩn app trong màn đa nhiệm, không chụp / quay màn hình được', style: TextStyle(fontSize: 12)),
+                  value: AppLockStore.secure,
+                  onChanged: (v) => setState(() => AppLockStore.secure = v),
+                ),
+                const SizedBox(height: 6),
               ],
               Row(children: [
                 Expanded(

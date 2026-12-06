@@ -19,6 +19,34 @@ jobs:
           cache: true
       - name: Tạo khung Android
         run: flutter create --org com.kan --project-name hoc_trung_anh --platforms android .
+      - name: Vân tay (FlutterFragmentActivity) + chặn chụp màn hình khi khoá
+        run: |
+          f=$(find android/app/src/main -name MainActivity.kt | head -1)
+          pkg=$(grep '^package' "$f")
+          cat > "$f" <<EOF
+          $pkg
+
+          import android.view.WindowManager
+          import io.flutter.embedding.android.FlutterFragmentActivity
+          import io.flutter.embedding.engine.FlutterEngine
+          import io.flutter.plugin.common.MethodChannel
+
+          class MainActivity : FlutterFragmentActivity() {
+              override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+                  super.configureFlutterEngine(flutterEngine)
+                  MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "hta/secure").setMethodCallHandler { call, result ->
+                      if (call.method == "set") {
+                          if (call.arguments == true) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                          else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                          result.success(null)
+                      } else {
+                          result.notImplemented()
+                      }
+                  }
+              }
+          }
+          EOF
+          cat "$f"
       - run: flutter pub get
       - run: flutter build apk --release --target-platform android-arm,android-arm64
       - uses: actions/upload-artifact@v4

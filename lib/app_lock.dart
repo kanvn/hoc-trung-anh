@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Khoá app bằng mật khẩu: băm SHA-256 nhiều vòng + muối, khoá tạm khi nhập sai nhiều lần,
@@ -9,14 +11,55 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AppLockStore {
   AppLockStore._();
   static late SharedPreferences _p;
-  static Future<void> init() async => _p = await SharedPreferences.getInstance();
+  static Future<void> init() async {
+    _p = await SharedPreferences.getInstance();
+    await applySecure();
+  }
+
+  // ----- vân tay / khuôn mặt -----
+  static final _auth = LocalAuthentication();
+  static bool get bio => _p.getBool('lockBio') ?? false;
+  static set bio(bool v) => _p.setBool('lockBio', v);
+
+  static Future<bool> bioAvailable() async {
+    try {
+      return await _auth.isDeviceSupported() && await _auth.canCheckBiometrics && (await _auth.getAvailableBiometrics()).isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  static Future<bool> bioUnlock() async {
+    try {
+      return await _auth.authenticate(
+        localizedReason: 'Mở khoá Học Trung Anh',
+        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // ----- che nội dung trong đa nhiệm + chặn chụp màn hình khi đã đặt khoá -----
+  static const _ch = MethodChannel('hta/secure');
+  static bool get secure => _p.getBool('lockSecure') ?? true;
+  static set secure(bool v) {
+    _p.setBool('lockSecure', v);
+    applySecure();
+  }
+
+  static Future<void> applySecure() async {
+    try {
+      await _ch.invokeMethod('set', enabled && secure);
+    } catch (_) {}
+  }
 
   static bool get enabled => (_p.getString('lockHash') ?? '').isNotEmpty;
   static int get delaySec => _p.getInt('lockDelay') ?? 0; // 0 = khoá ngay khi rời app
   static set delaySec(int v) => _p.setInt('lockDelay', v);
 
   static String _hash(String pw, String salt) {
-    var h = utf8.encode('$salt|$pw');
+    List<int> h = utf8.encode('$salt|$pw');
     for (var i = 0; i < 20000; i++) {
       h = sha256.convert([...h, ...utf8.encode(salt)]).bytes;
     }
@@ -30,13 +73,16 @@ class AppLockStore {
     await _p.setString('lockHash', _hash(pw, salt));
     await _p.remove('lockFails');
     await _p.remove('lockUntil');
+    await applySecure();
   }
 
   static Future<void> remove() async {
+    await _p.remove('lockBio');
     await _p.remove('lockHash');
     await _p.remove('lockSalt');
     await _p.remove('lockFails');
     await _p.remove('lockUntil');
+    await applySecure();
   }
 
   /// Còn bị khoá tạm (do nhập sai nhiều lần) bao lâu.
@@ -125,6 +171,18 @@ class _LockScreenState extends State<LockScreen> {
   String? _err;
   bool _busy = false, _hide = true;
 
+  @override
+  void initState() {
+    super.initState();
+    if (AppLockStore.bio) WidgetsBinding.instance.addPostFrameCallback((_) => _finger());
+  }
+
+  Future<void> _finger() async {
+    if (AppLockStore.wait > Duration.zero) return;
+    final ok = await AppLockStore.bioUnlock();
+    if (ok && mounted) widget.onUnlock();
+  }
+
   Future<void> _go() async {
     if (_busy) return;
     final w = AppLockStore.wait;
@@ -195,6 +253,14 @@ class _LockScreenState extends State<LockScreen> {
                       : const Text('Mở khoá'),
                 ),
               ),
+              if (AppLockStore.bio) ...[
+                const SizedBox(height: 10),
+                TextButton.icon(
+                  onPressed: _finger,
+                  icon: const Icon(Icons.fingerprint, color: Colors.white, size: 30),
+                  label: const Text('Mở bằng vân tay', style: TextStyle(color: Colors.white)),
+                ),
+              ],
               const SizedBox(height: 14),
               const Text('Quên mật khẩu: phải xoá dữ liệu app (Cài đặt Android → Ứng dụng → Học Trung Anh → Xoá dữ liệu). Nên sao lưu trước.',
                   textAlign: TextAlign.center, style: TextStyle(color: Colors.white38, fontSize: 12)),
