@@ -291,6 +291,8 @@ class Store extends ChangeNotifier {
   String voiceRegion = 'cn', voiceGender = 'f', voiceAge = 'young';
   double voiceSpeed = 1.0;
   double voicePitch = 1.0; // <1 trầm, >1 bổng
+  double sttPause = 2.0; // ngừng nói bao nhiêu giây thì tự dừng nghe
+  int sttNoise = 1; // lọc tiếng ồn: 0 tắt, 1 vừa, 2 mạnh
   bool offlineMode = false; // không gọi AI (dùng dữ liệu có sẵn)
   bool useAiCache = true; // có giọng AI đã tải trước thì dùng (offline)
   String aiCacheSource = 'gemini';
@@ -310,8 +312,32 @@ class Store extends ChangeNotifier {
   bool toneColor = true; // tô màu pinyin theo thanh
   int pinyinRight = 0, pinyinTotal = 0;
   Map<String, String> voiceNames = {}; // 'cn-f' -> 'tên giọng|locale'
-  Map<String, String> personaVoices = {}; // tên nhân vật -> 'cn-m-young'
+  Map<String, String> personaVoices = {}; // tên nhân vật (hoặc 'tutor') -> 'cn-m-young'
+  Map<String, String> avatars = {}; // nhân vật -> đường dẫn ảnh đại diện
+  Map<String, int> charSid = {}; // nhân vật -> giọng AI offline riêng
   VoiceProfile get voice => VoiceProfile(voiceRegion, voiceGender, voiceAge);
+  /// Giọng của gia sư AI (mặc định = giọng chung).
+  VoiceProfile get tutorVoice => personaVoices['tutor'] != null ? VoiceProfile.parse(personaVoices['tutor']!, voice) : voice;
+
+  /// Lưu ảnh đại diện cho nhân vật (copy vào thư mục app).
+  Future<void> setAvatar(String key, String? srcPath) async {
+    final old = avatars[key];
+    if (old != null) {
+      try {
+        await File(old).delete();
+      } catch (_) {}
+    }
+    if (srcPath == null) {
+      avatars.remove(key);
+    } else {
+      final dir = Directory('${(await getApplicationSupportDirectory()).path}/avatars');
+      if (!await dir.exists()) await dir.create(recursive: true);
+      final safe = key.codeUnits.map((c) => c.toRadixString(16)).join();
+      final f = await File(srcPath).copy('${dir.path}/${safe}_${DateTime.now().millisecondsSinceEpoch}.jpg');
+      avatars[key] = f.path;
+    }
+    await saveSettings();
+  }
 
   // Kho câu & lịch sử ôn thẻ
   List<Sentence> sentences = [];
@@ -367,6 +393,8 @@ class Store extends ChangeNotifier {
     voicePitch = (_p.getDouble('voicePitch') ?? 1.0).clamp(0.85, 1.15).toDouble();
     naturalVoice = _p.getBool('naturalVoice') ?? true;
     offlineMode = _p.getBool('offlineMode') ?? false;
+    sttPause = _p.getDouble('sttPause') ?? 2.0;
+    sttNoise = _p.getInt('sttNoise') ?? 1;
     useAiCache = _p.getBool('useAiCache') ?? true;
     aiCacheSource = _p.getString('aiCacheSource') ?? 'gemini';
     voiceSource = _p.getString('voiceSource') ?? 'device';
@@ -391,6 +419,8 @@ class Store extends ChangeNotifier {
     pinyinTotal = _p.getInt('pinyinTotal') ?? 0;
     voiceNames = Map<String, String>.from(jsonDecode(_p.getString('voiceNames') ?? '{}'));
     personaVoices = Map<String, String>.from(jsonDecode(_p.getString('personaVoices') ?? '{}'));
+    avatars = Map<String, String>.from(jsonDecode(_p.getString('avatars') ?? '{}'));
+    charSid = (jsonDecode(_p.getString('charSid') ?? '{}') as Map).map((k, v) => MapEntry('$k', (v as num).toInt()));
     tutorName = _p.getString('tutorName') ?? 'A Lý';
     traditional = _p.getBool('traditional') ?? false;
     customBaseUrl = _p.getString('customBaseUrl') ?? '';
@@ -460,6 +490,8 @@ class Store extends ChangeNotifier {
     await _p.setDouble('voicePitch', voicePitch);
     await _p.setBool('naturalVoice', naturalVoice);
     await _p.setBool('offlineMode', offlineMode);
+    await _p.setDouble('sttPause', sttPause);
+    await _p.setInt('sttNoise', sttNoise);
     await _p.setBool('useAiCache', useAiCache);
     await _p.setString('aiCacheSource', aiCacheSource);
     await _p.setString('voiceSource', voiceSource);
@@ -477,6 +509,8 @@ class Store extends ChangeNotifier {
     await _p.setBool('toneColor', toneColor);
     await _p.setString('voiceNames', jsonEncode(voiceNames));
     await _p.setString('personaVoices', jsonEncode(personaVoices));
+    await _p.setString('avatars', jsonEncode(avatars));
+    await _p.setString('charSid', jsonEncode(charSid));
     await _p.setString('tutorName', tutorName);
     await _p.setBool('traditional', traditional);
     await _p.setString('customBaseUrl', customBaseUrl);

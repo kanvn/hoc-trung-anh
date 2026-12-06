@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:audioplayers/audioplayers.dart';
@@ -172,7 +173,7 @@ class Speaker {
 
   /// voice: giọng riêng (vd. nhân vật trong nhóm chat); để trống = giọng chung trong Cài đặt.
   static Future<void> say(String text,
-      {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, bool wait = false}) async {
+      {required String lang, double rate = 0.45, double? pitch, VoiceProfile? voice, int? localSid, bool wait = false}) async {
     final s = Store.i;
     final v = voice ?? s.voice;
     final my = ++_seq;
@@ -183,7 +184,7 @@ class Speaker {
       for (var i = 0; i < times && my == _seq; i++) {
         if (i > 0) await Future.delayed(const Duration(milliseconds: 700));
         if (my != _seq) return;
-        await _once(text, lang: lang, rate: rate, pitch: pitch, v: v, slow: slow, wait: wait || times > 1);
+        await _once(text, lang: lang, rate: rate, pitch: pitch, v: v, slow: slow, wait: wait || times > 1, localSid: localSid);
       }
     }
 
@@ -195,7 +196,7 @@ class Speaker {
   }
 
   static Future<void> _once(String text,
-      {required String lang, required double rate, double? pitch, required VoiceProfile v, required bool slow, required bool wait}) async {
+      {required String lang, required double rate, double? pitch, required VoiceProfile v, required bool slow, required bool wait, int? localSid}) async {
     final s = Store.i;
     final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
     // Giọng AI offline (chạy trong máy, không cần mạng / key)
@@ -203,7 +204,7 @@ class Speaker {
       try {
         if (!await LocalTts.isReady()) throw Exception('Chưa tải giọng AI offline — vào Cài đặt → Giọng đọc để tải (1 lần).');
         // giọng mặc định: giọng đã chọn; nhân vật (nhóm chat): mỗi người 1 giọng theo giới tính
-        final sid = identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code);
+        final sid = localSid ?? (identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code));
         // Chia câu dài thành đoạn ngắn: tạo xong đoạn đầu là đọc ngay, các đoạn sau tạo trong lúc đang đọc.
         final chunks = LocalTts.chunks(slow && s.slowSplit ? _split(text) : text);
         final sp = slow ? 0.7 : speed;
@@ -456,6 +457,28 @@ class PinyinText extends StatelessWidget {
           TextSpan(text: p.text, style: p.tone == 0 ? base : base.copyWith(color: toneColor(p.tone))),
       ]),
       textAlign: align,
+    );
+  }
+}
+
+/// Ảnh đại diện nhân vật AI (ảnh người dùng tải lên, không có thì hiện chữ cái đầu).
+class AiAvatar extends StatelessWidget {
+  final String keyName, label;
+  final Color color;
+  final double size;
+  const AiAvatar(this.keyName, {super.key, required this.label, this.color = C.red, this.size = 40});
+
+  @override
+  Widget build(BuildContext context) {
+    final path = Store.i.avatars[keyName];
+    if (path != null && File(path).existsSync()) {
+      return ClipOval(child: Image.file(File(path), width: size, height: size, fit: BoxFit.cover));
+    }
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: color.withValues(alpha: .15),
+      child: Text(label.isEmpty ? '?' : label.characters.first,
+          style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: size * .42)),
     );
   }
 }

@@ -7,6 +7,7 @@ import '../gemini.dart';
 import '../widgets.dart';
 import 'notebook.dart';
 import 'voice_settings.dart';
+import 'characters.dart';
 import 'local_voice_panel.dart';
 import '../ai_voice.dart';
 
@@ -243,6 +244,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const SizedBox(height: 4),
               const Text('AI xưng tên này khi chat, sửa lỗi và trong nhóm chat.', style: TextStyle(fontSize: 12, color: C.muted)),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46)),
+                onPressed: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const CharactersScreen()));
+                  if (mounted) setState(() => _tutor.text = s.tutorName);
+                },
+                icon: const Icon(Icons.face_retouching_natural, size: 18),
+                label: const Text('Nhân vật AI: ảnh đại diện & giọng riêng'),
+              ),
             ]),
           ),
           const SizedBox(height: 14),
@@ -399,6 +410,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   s.saveSettings();
                 },
               ),              const Divider(height: 1),
+              const Padding(
+                padding: EdgeInsets.only(top: 6, bottom: 4),
+                child: Text('Nhận dạng giọng nói', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
+              ),
+              Row(children: [
+                SizedBox(
+                  width: 150,
+                  child: Text('Ngừng nói ${s.sttPause.toStringAsFixed(1)}s thì tự dừng', style: const TextStyle(fontSize: 13)),
+                ),
+                Expanded(
+                  child: Slider(
+                    value: s.sttPause,
+                    min: 1.0,
+                    max: 5.0,
+                    divisions: 8,
+                    onChanged: (v) => setState(() => s.sttPause = v),
+                    onChangeEnd: (_) => s.saveSettings(),
+                  ),
+                ),
+              ]),
+              const Text('Lọc tiếng ồn', style: TextStyle(fontSize: 13)),
+              const SizedBox(height: 6),
+              SegmentedButton<int>(
+                segments: const [
+                  ButtonSegment(value: 0, label: Text('Tắt')),
+                  ButtonSegment(value: 1, label: Text('Vừa')),
+                  ButtonSegment(value: 2, label: Text('Mạnh')),
+                ],
+                selected: {s.sttNoise},
+                showSelectedIcon: false,
+                onSelectionChanged: (v) {
+                  setState(() => s.sttNoise = v.first);
+                  s.saveSettings();
+                },
+              ),
+              const SizedBox(height: 4),
+              const Text('Vừa: bỏ tiếng đệm (嗯, 啊, uh…) và câu nghe không chắc. Mạnh: chỗ ồn (xưởng, quán), bỏ cả tiếng nói quá nhỏ ở xa. '
+                  'Bộ nhận dạng của điện thoại tự lọc ồn sẵn; nói gần micro sẽ chính xác nhất.',
+                  style: TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+              const Divider(height: 20),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 secondary: const SIcon(Ico.cards, color: C.red, size: 20),

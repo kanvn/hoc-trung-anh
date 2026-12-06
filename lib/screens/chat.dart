@@ -4,6 +4,7 @@ import '../data.dart';
 import '../gemini.dart';
 import '../stt.dart';
 import '../widgets.dart';
+import 'characters.dart';
 import '../text_util.dart';
 
 class Msg {
@@ -254,12 +255,20 @@ Luôn trả về JSON:
         color: Colors.white,
         padding: const EdgeInsets.fromLTRB(20, 12, 12, 12),
         child: Row(children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: t.bg, borderRadius: BorderRadius.circular(12)),
-            alignment: Alignment.center,
-            child: SIcon(t.icon, color: t.color, size: 22),
+          GestureDetector(
+            onTap: () async {
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => const CharactersScreen()));
+              if (mounted) setState(() {});
+            },
+            child: s.avatars['tutor'] != null
+                ? AiAvatar('tutor', label: s.tutorName, size: 40)
+                : Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(color: t.bg, borderRadius: BorderRadius.circular(12)),
+                    alignment: Alignment.center,
+                    child: SIcon(t.icon, color: t.color, size: 22),
+                  ),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -318,6 +327,7 @@ Luôn trả về JSON:
             ActionChip(label: const Text('Giải thích câu vừa rồi'), onPressed: () => _send('Giải thích ngữ pháp và từ vựng câu bạn vừa nói bằng tiếng Việt (vẫn trả JSON, để giải thích ở "vi").')),
           ]),
         ),
+      const SttIndicator(),
       Container(
         color: Colors.white,
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -383,7 +393,7 @@ Luôn trả về JSON:
               Align(
                 alignment: Alignment.centerRight,
                 child: InkWell(
-                  onTap: () => Speaker.say(m.text, lang: _lang),
+                  onTap: () => Speaker.say(m.text, lang: _lang, voice: Store.i.tutorVoice, localSid: Store.i.charSid['tutor']),
                   child: Padding(padding: const EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: zh ? C.red : C.blue)),
                 ),
               ),
@@ -416,7 +426,7 @@ Luôn trả về JSON:
             Align(
               alignment: Alignment.centerRight,
               child: InkWell(
-                onTap: () => Speaker.say(m.question, lang: _lang),
+                onTap: () => Speaker.say(m.question, lang: _lang, voice: Store.i.tutorVoice, localSid: Store.i.charSid['tutor']),
                 child: const Padding(padding: EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: C.blue)),
               ),
             ),

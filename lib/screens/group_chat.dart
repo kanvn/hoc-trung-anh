@@ -108,7 +108,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
         if (m.who == Store.i.tutorName) {
           await Store.i.appendNotebook('- 👥 Nhóm chat — ${Store.i.tutorName}: ${m.text}');
         } else if (_autoVoice) {
-          await Speaker.say(m.text, lang: _lang, voice: _p(m.who)?.voice, wait: true);
+          await Speaker.say(m.text, lang: _lang, voice: m.who == Store.i.tutorName ? Store.i.tutorVoice : _p(m.who)?.voice, localSid: Store.i.charSid[m.who == Store.i.tutorName ? 'tutor' : m.who], wait: true);
         }
       }
       await Store.i.markStudied();
@@ -208,6 +208,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
                     ],
                   ),
           ),
+          const SttIndicator(),
           Container(
             color: Colors.white,
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -266,7 +267,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
                 Expanded(child: Text(p.role, style: TextStyle(fontWeight: FontWeight.w700, color: p.color))),
                 IconButton(
                   tooltip: 'Nghe thử',
-                  onPressed: () => Speaker.say(_lang == 'zh' ? '你好，我是${p.name}。今天的样品已经检查好了。' : 'Hi, I am ${p.name}. The samples are ready.',
+                  onPressed: () => Speaker.say(_lang == 'zh' ? '你好，我是${p.name}。今天的样品已经检查好了。' : 'Hi, I am ${p.name}. The samples are ready.', localSid: Store.i.charSid[p.name],
                       lang: _lang, voice: v),
                   icon: const Icon(Icons.play_circle_outline),
                 ),
@@ -291,11 +292,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
     if (mounted) setState(() {});
   }
 
-  Widget _avatar(Persona p) => CircleAvatar(
-        radius: 16,
-        backgroundColor: p.color.withValues(alpha: .15),
-        child: Text(p.name.characters.first, style: TextStyle(color: p.color, fontWeight: FontWeight.w700)),
-      );
+  Widget _avatar(Persona p) => AiAvatar(p.name, label: p.name, color: p.color, size: 32);
 
   Widget _bubble(GMsg m) {
     final me = m.who == 'me';
@@ -334,7 +331,7 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
             Align(
               alignment: Alignment.centerRight,
               child: InkWell(
-                onTap: () => Speaker.say(m.text, lang: _lang, voice: p?.voice),
+                onTap: () => Speaker.say(m.text, lang: _lang, voice: p?.voice ?? Store.i.tutorVoice, localSid: Store.i.charSid[p?.name ?? 'tutor']),
                 child: Padding(padding: const EdgeInsets.all(4), child: SIcon(Ico.speaker, size: 18, color: p?.color ?? C.blue)),
               ),
             ),
@@ -343,3 +340,6 @@ Trả về JSON: {"turns":[{"who":"${f[0].name}|${f[1].name}|${Store.i.tutorName
     );
   }
 }
+
+/// Tất cả nhân vật trong nhóm chat (cho màn "Nhân vật AI").
+List<Persona> get allPersonas => [..._zhFriends, ..._enFriends];

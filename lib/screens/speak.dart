@@ -219,7 +219,9 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          const SttIndicator(),
+          const SizedBox(height: 8),
           Center(
             child: Text(_listening ? 'Đang nghe… thả tay để chấm điểm' : 'Chạm (hoặc giữ) nút để nói · nói xong AI chấm điểm',
                 style: const TextStyle(fontSize: 13, color: C.muted)),
