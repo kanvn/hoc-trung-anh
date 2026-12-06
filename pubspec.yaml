@@ -22,6 +22,7 @@ dependencies:
   audioplayers: ^6.1.0
   sherpa_onnx: ^2.0.3
   archive: ^4.0.2
+  crypto: ^3.0.3
   file_picker: ^10.1.0
 
 dev_dependencies:

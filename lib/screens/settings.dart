@@ -8,6 +8,7 @@ import '../widgets.dart';
 import 'notebook.dart';
 import 'voice_settings.dart';
 import 'characters.dart';
+import '../app_lock.dart';
 import 'local_voice_panel.dart';
 import '../ai_voice.dart';
 
@@ -62,6 +63,70 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _loadVoices();
+  }
+
+  /// Hỏi mật khẩu hiện tại (khi đổi / tắt khoá).
+  Future<bool> _askCurrent() async {
+    final c = TextEditingController();
+    final pw = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Mật khẩu hiện tại'),
+        content: TextField(controller: c, obscureText: true, autofocus: true),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Huỷ')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: const Text('OK')),
+        ],
+      ),
+    );
+    if (pw == null) return false;
+    final ok = await AppLockStore.check(pw);
+    if (!ok && mounted) toast(context, AppLockStore.wait > Duration.zero ? 'Sai nhiều lần, thử lại sau ${AppLockStore.wait.inSeconds} giây' : 'Sai mật khẩu');
+    return ok;
+  }
+
+  Future<void> _setPassword() async {
+    if (AppLockStore.enabled && !await _askCurrent()) return;
+    final a = TextEditingController(), b = TextEditingController();
+    String? err;
+    if (!mounted) return;
+    final pw = await showDialog<String>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSt) => AlertDialog(
+          title: const Text('Đặt mật khẩu mới'),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            TextField(controller: a, obscureText: true, autofocus: true, decoration: const InputDecoration(labelText: 'Mật khẩu (≥ 6 ký tự)')),
+            const SizedBox(height: 8),
+            TextField(controller: b, obscureText: true, decoration: const InputDecoration(labelText: 'Nhập lại')),
+            if (err != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(err!, style: const TextStyle(color: C.red, fontSize: 12))),
+            const SizedBox(height: 8),
+            const Text('Nên trộn chữ + số. Quên mật khẩu thì phải xoá dữ liệu app.', style: TextStyle(fontSize: 12, color: C.muted)),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Huỷ')),
+            FilledButton(
+              onPressed: () {
+                if (a.text.length < 6) {
+                  setSt(() => err = 'Mật khẩu phải từ 6 ký tự');
+                } else if (a.text != b.text) {
+                  setSt(() => err = 'Hai lần nhập không giống nhau');
+                } else {
+                  Navigator.pop(ctx, a.text);
+                }
+              },
+              child: const Text('Lưu'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (pw == null) return;
+    await AppLockStore.setPassword(pw);
+    if (mounted) {
+      setState(() {});
+      toast(context, 'Đã bật khoá mật khẩu');
+    }
   }
 
   Future<void> _backup() async {
@@ -769,6 +834,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   label: const Text('Nghe thử giọng AI'),
                 ),
               ],
+            ]),
+          ),
+          const SizedBox(height: 14),
+          Panel(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(AppLockStore.enabled ? Icons.lock : Icons.lock_open, color: AppLockStore.enabled ? C.green : C.muted, size: 20),
+                const SizedBox(width: 8),
+                Text(AppLockStore.enabled ? 'Khoá mật khẩu: ĐANG BẬT' : 'Khoá mật khẩu: tắt',
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+              ]),
+              const SizedBox(height: 4),
+              const Text('Mật khẩu ít nhất 6 ký tự, lưu dạng mã hoá một chiều (không ai đọc ngược được). Sai 5 lần app tự khoá tạm, càng sai càng khoá lâu.',
+                  style: TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+              const SizedBox(height: 10),
+              if (AppLockStore.enabled) ...[
+                const Text('Tự khoá khi rời app', style: TextStyle(fontSize: 13)),
+                const SizedBox(height: 6),
+                SegmentedButton<int>(
+                  segments: const [
+                    ButtonSegment(value: 0, label: Text('Ngay')),
+                    ButtonSegment(value: 60, label: Text('1 phút')),
+                    ButtonSegment(value: 300, label: Text('5 phút')),
+                  ],
+                  selected: {AppLockStore.delaySec},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (v) => setState(() => AppLockStore.delaySec = v.first),
+                ),
+                const SizedBox(height: 10),
+              ],
+              Row(children: [
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () => _setPassword(),
+                    child: Text(AppLockStore.enabled ? 'Đổi mật khẩu' : 'Đặt mật khẩu'),
+                  ),
+                ),
+                if (AppLockStore.enabled) ...[
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
+                      onPressed: () async {
+                        if (!await _askCurrent()) return;
+                        await AppLockStore.remove();
+                        if (mounted) {
+                          setState(() {});
+                          toast(context, 'Đã tắt khoá mật khẩu');
+                        }
+                      },
+                      child: const Text('Tắt khoá'),
+                    ),
+                  ),
+                ],
+              ]),
             ]),
           ),
           const SizedBox(height: 14),

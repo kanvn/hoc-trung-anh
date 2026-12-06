@@ -4,6 +4,8 @@ import '../data.dart';
 import '../text_util.dart';
 import '../widgets.dart';
 import 'hanzi.dart';
+import 'karaoke.dart';
+import '../stt.dart';
 
 /// Luyện pinyin: bảng âm (chạm để nghe), đọc chữ Hán → gõ pinyin, nghe → gõ pinyin, luyện viết chữ.
 class PinyinScreen extends StatefulWidget {
@@ -59,23 +61,36 @@ class _PinyinScreenState extends State<PinyinScreen> {
                       showBack: true);
                 },
               ),
-              const SizedBox(height: 10),
-              SegmentedButton<int>(
+              const SizedBox(height: 6),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const KaraokeListScreen())),
+                  icon: const Icon(Icons.mic_external_on, size: 18),
+                  label: const Text('Hát karaoke có pinyin'),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: SegmentedButton<int>(
                 segments: const [
                   ButtonSegment(value: 0, label: Text('Bảng âm')),
                   ButtonSegment(value: 1, label: Text('Đọc chữ')),
                   ButtonSegment(value: 2, label: Text('Nghe')),
                   ButtonSegment(value: 3, label: Text('Thanh')),
                   ButtonSegment(value: 4, label: Text('Ghép')),
+                  ButtonSegment(value: 5, label: Text('Nhớ')),
                 ],
                 selected: {_tab},
                 showSelectedIcon: false,
                 onSelectionChanged: (v) => setState(() => _tab = v.first),
               ),
+              ),
             ]),
           ),
           Expanded(
-            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true), _ToneQuiz(), _Blend()]),
+            child: IndexedStack(index: _tab, children: const [_Chart(), _Quiz(listen: false), _Quiz(listen: true), _ToneQuiz(), _Blend(), _Memo()]),
           ),
         ]),
       ),
@@ -881,5 +896,249 @@ class _BlendState extends State<_Blend> {
         FilledButton(onPressed: _nextQ, child: const Text('Câu tiếp')),
       ],
     ];
+  }
+}
+
+
+// ---------- Luyện đọc & nhớ pinyin: âm đơn (thanh mẫu, vận mẫu) và âm ghép ----------
+/// Mục luyện: loại i = thanh mẫu, f = vận mẫu, s = âm tiết ghép (có thanh).
+class _Item {
+  final String kind, py, plain; // plain: không dấu, ü = v; với âm ghép kèm số thanh
+  final String zh, en; // chữ ví dụ
+  const _Item(this.kind, this.py, this.plain, this.zh, this.en);
+  String get key => '$kind:$plain';
+}
+
+class _Memo extends StatefulWidget {
+  const _Memo();
+  @override
+  State<_Memo> createState() => _MemoState();
+}
+
+class _MemoState extends State<_Memo> {
+  final _rnd = Random();
+  String _mode = 's'; // i, f, s
+  List<_Item> _pool = [];
+  _Item? _cur;
+  bool _show = false, _mic = false;
+  String _heard = '';
+  bool? _ok;
+  int _right = 0, _total = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Store.i.ensureHsk().then((_) => _build());
+  }
+
+  void _build() {
+    final out = <_Item>[];
+    if (_mode == 'i') {
+      for (final x in _initials) {
+        out.add(_Item('i', x[0], x[0], x[1], x[2]));
+      }
+    } else if (_mode == 'f') {
+      for (final x in _finals) {
+        out.add(_Item('f', x[0], plainPinyin(x[0]), x[1], x[2]));
+      }
+    } else {
+      final m = _sylMap();
+      for (final e in m.entries) {
+        if (e.value.level > 3 || e.key.endsWith('5')) continue;
+        out.add(_Item('s', e.value.p, e.key, e.value.term(Store.i.traditional), e.value.en));
+      }
+    }
+    setState(() => _pool = out);
+    _next();
+  }
+
+  /// Ưu tiên mục hay sai (ghi nhớ trên máy), thỉnh thoảng xen mục mới.
+  void _next() {
+    if (_pool.isEmpty) return;
+    final weak = Store.i.pinyinWeak;
+    final hard = _pool.where((x) => (weak[x.key] ?? 0) > 0).toList();
+    final pick = hard.isNotEmpty && _rnd.nextDouble() < 0.6 ? hard[_rnd.nextInt(hard.length)] : _pool[_rnd.nextInt(_pool.length)];
+    setState(() {
+      _cur = pick;
+      _show = false;
+      _heard = '';
+      _ok = null;
+    });
+  }
+
+  void _play() {
+    final c = _cur;
+    if (c != null) Speaker.say(c.zh, lang: 'zh', rate: 0.32);
+  }
+
+  /// So pinyin chữ máy nghe được với mục đang luyện.
+  bool _match(String heard) {
+    final c = _cur!;
+    final han = heard.characters.where((ch) => RegExp(r'[㐀-鿿]').hasMatch(ch)).toList();
+    if (han.isEmpty) return false;
+    for (final ch in han.take(3)) {
+      final py = Store.i.hskWord(ch)?.p ?? Store.i.autoPinyin(ch);
+      if (py.isEmpty) continue;
+      final plain = plainPinyin(py);
+      final t = toneSeq(py);
+      switch (c.kind) {
+        case 'i':
+          final ini = ['zh', 'ch', 'sh'].firstWhere(plain.startsWith, orElse: () => plain.isEmpty ? '' : plain[0]);
+          if (ini == c.plain) return true;
+        case 'f':
+          if (plain.endsWith(c.plain) || plainPinyin(_joinPy('', c.py)) == plain) return true;
+        default:
+          final want = c.plain;
+          final got = '$plain${t.isEmpty ? 5 : t.first}';
+          if (Store.i.pinyinStrict ? got == want : plain == want.substring(0, want.length - 1)) return true;
+      }
+    }
+    return false;
+  }
+
+  Future<void> _grade(bool ok) async {
+    final c = _cur!;
+    setState(() {
+      _ok = ok;
+      _show = true;
+      _total++;
+      if (ok) _right++;
+    });
+    await Store.i.markPinyinItem(c.key, ok);
+    if (!ok) await Store.i.addPinyinResult(false, 'Đọc ${c.py} (${c.zh})${_heard.isNotEmpty ? ' — máy nghe: $_heard' : ''}');
+  }
+
+  Future<void> _read() async {
+    if (_mic) {
+      await Stt.stop();
+      setState(() => _mic = false);
+      return;
+    }
+    setState(() {
+      _heard = '';
+      _mic = true;
+    });
+    final ok = await Stt.start('zh', (t, fin) {
+      if (!mounted) return;
+      setState(() => _heard = t);
+      if (fin) {
+        setState(() => _mic = false);
+        if (t.trim().isEmpty) {
+          toast(context, 'Chưa nghe rõ, đọc lại to hơn nhé');
+        } else {
+          _grade(_match(t));
+        }
+      }
+    });
+    if (!ok && mounted) {
+      setState(() => _mic = false);
+      toast(context, 'Máy chưa cho phép micro / nhận dạng giọng nói');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = _cur;
+    final weakN = Store.i.pinyinWeak.entries.where((e) => e.key.startsWith('$_mode:') && e.value > 0).length;
+    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+      SegmentedButton<String>(
+        segments: const [
+          ButtonSegment(value: 'i', label: Text('Âm đầu')),
+          ButtonSegment(value: 'f', label: Text('Vần')),
+          ButtonSegment(value: 's', label: Text('Âm ghép')),
+        ],
+        selected: {_mode},
+        showSelectedIcon: false,
+        onSelectionChanged: (v) {
+          _mode = v.first;
+          _build();
+        },
+      ),
+      const SizedBox(height: 10),
+      if (c == null)
+        const Center(child: CircularProgressIndicator())
+      else ...[
+        Panel(
+          padding: const EdgeInsets.all(20),
+          child: Column(children: [
+            Text(
+                '${_total == 0 ? 'Nhìn pinyin, đọc to rồi bấm 🎤 (hoặc tự chấm)' : 'Lượt này đúng $_right / $_total'}'
+                '${weakN > 0 ? ' · $weakN mục hay sai đang được ôn lại' : ''}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: C.muted, fontSize: 12)),
+            const SizedBox(height: 10),
+            c.kind == 's'
+                ? PinyinText(c.py, size: 52, weight: FontWeight.w700, align: TextAlign.center)
+                : Text(c.py, style: TextStyle(fontSize: 52, fontWeight: FontWeight.w700, color: c.kind == 'i' ? C.blue : C.red)),
+            Text(c.kind == 'i' ? 'thanh mẫu (âm đầu)' : c.kind == 'f' ? 'vận mẫu (vần)' : 'âm tiết', style: const TextStyle(fontSize: 12, color: C.muted)),
+            const SizedBox(height: 8),
+            if (_show) ...[
+              Text('Ví dụ: ${c.zh}  ${c.en}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
+              if (c.kind == 's' && Store.i.hskWord(c.zh) != null)
+                Text(Store.i.hskWord(c.zh)!.en, maxLines: 2, textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: C.muted)),
+            ],
+            if (_heard.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text('Máy nghe: $_heard  ${Store.i.autoPinyin(_heard)}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12, color: C.blue)),
+              ),
+            if (_ok != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(_ok! ? 'Đọc đúng!' : 'Chưa đúng — nghe mẫu rồi đọc lại',
+                    style: TextStyle(fontWeight: FontWeight.w700, color: _ok! ? C.green : C.red)),
+              ),
+          ]),
+        ),
+        const SttIndicator(),
+        const SizedBox(height: 10),
+        Row(children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(minimumSize: const Size(44, 52)),
+              onPressed: () {
+                setState(() => _show = true);
+                _play();
+              },
+              icon: const SIcon(Ico.speaker, size: 18, color: C.red),
+              label: const Text('Nghe mẫu'),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(minimumSize: const Size(44, 52), backgroundColor: _mic ? C.red : C.green),
+              onPressed: _ok != null ? null : _read,
+              icon: SIcon(Ico.mic, size: 18, color: Colors.white),
+              label: Text(_mic ? 'Dừng' : 'Đọc'),
+            ),
+          ),
+        ]),
+        const SizedBox(height: 8),
+        if (_ok == null)
+          Row(children: [
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46), foregroundColor: C.red),
+                onPressed: () => _grade(false),
+                child: const Text('Chưa nhớ'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(44, 46), foregroundColor: C.green),
+                onPressed: () => _grade(true),
+                child: const Text('Đã nhớ'),
+              ),
+            ),
+          ])
+        else
+          FilledButton(onPressed: _next, child: const Text('Tiếp')),
+        const SizedBox(height: 10),
+        const Text('Âm đầu / vần đọc kèm 1 chữ ví dụ (máy chỉ nhận chữ). Mục sai được ghi nhớ và hỏi lại nhiều hơn cho tới khi thuộc.',
+            style: TextStyle(fontSize: 12, color: C.muted, height: 1.4)),
+      ],
+    ]);
   }
 }

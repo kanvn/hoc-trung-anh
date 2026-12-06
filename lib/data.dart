@@ -1001,6 +1001,26 @@ Trả JSON: {"items":[{"term":"từ","vi":"nghĩa tiếng Việt","ex":"câu ví
     notifyListeners();
   }
 
+  // ----- Ghi nhớ mục pinyin hay sai (âm đầu / vần / âm ghép) -----
+  Map<String, int> get pinyinWeak {
+    try {
+      return (jsonDecode(_p.getString(_k('pinyinWeak')) ?? '{}') as Map).map((k, v) => MapEntry('$k', (v as num).toInt()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> markPinyinItem(String key, bool ok) async {
+    final m = pinyinWeak;
+    final v = (m[key] ?? 0) + (ok ? -1 : 2);
+    if (v <= 0) {
+      m.remove(key);
+    } else {
+      m[key] = v.clamp(0, 10);
+    }
+    await _p.setString(_k('pinyinWeak'), jsonEncode(m));
+  }
+
   // ----- Luyện pinyin -----
   Future<void> addPinyinResult(bool ok, String wrongNote) async {
     pinyinTotal++;

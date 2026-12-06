@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'data.dart';
 import 'local_tts.dart';
+import 'app_lock.dart';
 import 'widgets.dart';
 import 'screens/home.dart';
 import 'screens/flashcard.dart';
@@ -11,6 +12,7 @@ import 'screens/listening.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Store.i.load();
+  await AppLockStore.init();
   Store.i.ensureHsk();
   if (Store.i.voiceSource == 'local') LocalTts.warmUp();
   Store.i.openReviewIfDue();
@@ -23,6 +25,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       scaffoldMessengerKey: messengerKey,
+      builder: (context, child) => AppLock(child: child ?? const SizedBox()),
       title: 'Học Trung Anh AI',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
