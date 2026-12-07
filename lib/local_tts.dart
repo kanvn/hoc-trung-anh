@@ -54,38 +54,80 @@ class LocalTts {
     return ok;
   }
 
-  /// Tải + giải nén mô hình. onProgress(0..1, chữ mô tả).
+  /// Tải + giải nén mô hình. Tải dở (mất mạng, tắt app) thì lần sau TẢI TIẾP, không tải lại từ đầu.
   static Future<void> download(void Function(double p, String label) onProgress, bool Function() cancelled) async {
+    if (await isReady()) {
+      onProgress(1, 'Đã có sẵn trên máy');
+      return;
+    }
     final base = await _base();
     final tmp = File('${base.path}/$modelName.tar.bz2');
     final client = http.Client();
     try {
-      final res = await client.send(http.Request('GET', Uri.parse(url)));
-      if (res.statusCode != 200) throw Exception('Tải lỗi ${res.statusCode}');
-      final total = res.contentLength ?? sizeMb * 1024 * 1024;
-      final sink = tmp.openWrite();
-      var got = 0;
-      await for (final chunk in res.stream) {
-        if (cancelled()) {
+      final have = await tmp.exists() ? await tmp.length() : 0;
+      final req = http.Request('GET', Uri.parse(url));
+      if (have > 0) req.headers['Range'] = 'bytes=$have-';
+      final res = await client.send(req);
+      if (res.statusCode == 416) {
+        // đã tải đủ từ lần trước
+      } else if (res.statusCode == 200 || res.statusCode == 206) {
+        final append = res.statusCode == 206;
+        final total = (res.contentLength ?? sizeMb * 1048576) + (append ? have : 0);
+        final sink = tmp.openWrite(mode: append ? FileMode.append : FileMode.write);
+        var got = append ? have : 0;
+        try {
+          await for (final chunk in res.stream) {
+            if (cancelled()) throw Exception('Đã tạm dừng — lần sau bấm tải sẽ tải tiếp phần còn lại');
+            sink.add(chunk);
+            got += chunk.length;
+            onProgress(got / total * 0.85,
+                '${append && got == have ? 'Tải tiếp' : 'Đang tải'} ${(got / 1048576).toStringAsFixed(0)} / ${(total / 1048576).toStringAsFixed(0)} MB');
+          }
+        } finally {
           await sink.close();
-          await tmp.delete();
-          throw Exception('Đã huỷ tải');
         }
-        sink.add(chunk);
-        got += chunk.length;
-        onProgress(got / total * 0.85, 'Đang tải ${(got / 1048576).toStringAsFixed(0)} / ${(total / 1048576).toStringAsFixed(0)} MB');
+      } else {
+        throw Exception('Tải lỗi ${res.statusCode}');
       }
-      await sink.close();
     } finally {
       client.close();
     }
+    await _extract(tmp.path, onProgress);
+  }
+
+  /// Nhập mô hình từ file .tar.bz2 có sẵn trong máy (vd. đã tải bằng trình duyệt, hoặc giữ lại từ lần trước).
+  static Future<void> importFile(String path, void Function(double p, String label) onProgress) async {
+    await _extract(path, onProgress, deleteAfter: false);
+  }
+
+  static Future<void> _extract(String src, void Function(double p, String label) onProgress, {bool deleteAfter = true}) async {
     onProgress(0.88, 'Đang giải nén (1–3 phút, đừng tắt app)…');
-    final src = tmp.path, dst = base.path;
-    await Isolate.run(() => extractFileToDisk(src, dst));
-    await tmp.delete();
+    final dst = (await _base()).path;
+    try {
+      await Isolate.run(() => extractFileToDisk(src, dst));
+    } catch (e) {
+      // file hỏng → xoá để lần sau tải lại sạch
+      if (deleteAfter) {
+        try {
+          await File(src).delete();
+        } catch (_) {}
+      }
+      throw Exception('Giải nén lỗi (file tải chưa đủ hoặc hỏng): $e');
+    }
+    if (deleteAfter) {
+      try {
+        await File(src).delete();
+      } catch (_) {}
+    }
     _readyCache = null;
     if (!await isReady()) throw Exception('Giải nén xong nhưng thiếu file mô hình');
     onProgress(1, 'Xong!');
+  }
+
+  /// Phần đã tải dở (MB), để hiện "tải tiếp".
+  static Future<int> partialMb() async {
+    final f = File('${(await _base()).path}/$modelName.tar.bz2');
+    return await f.exists() ? (await f.length()) ~/ 1048576 : 0;
   }
 
   static Future<void> deleteModel({bool keepAudio = false}) async {

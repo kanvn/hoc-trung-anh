@@ -49,6 +49,18 @@ jobs:
           cat "$f"
       - run: flutter pub get
       - run: flutter build apk --release --target-platform android-arm,android-arm64
+      # Ký bằng 1 khoá cố định (secret KEYSTORE_B64 + KEYSTORE_PASS) để bản mới cài đè bản cũ, KHÔNG mất dữ liệu.
+      - name: Ký APK bằng khoá cố định
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          if [ -z "$KS_B64" ]; then echo "Chưa có khoá cố định — giữ chữ ký mặc định"; exit 0; fi
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/ks.jks"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/ks.jks" --ks-key-alias hta --ks-pass env:KS_PASS --key-pass env:KS_PASS build/app/outputs/flutter-apk/app-release.apk
+          "$BT/apksigner" verify --print-certs build/app/outputs/flutter-apk/app-release.apk | head -3
+          rm -f "$RUNNER_TEMP/ks.jks"
       - uses: actions/upload-artifact@v4
         with:
           name: HocTrungAnh-apk

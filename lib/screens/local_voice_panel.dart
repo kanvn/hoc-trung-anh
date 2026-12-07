@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../data.dart';
 import '../local_tts.dart';
@@ -17,7 +18,7 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
   bool _busy = false, _cancel = false, _testing = false;
   double _p = 0;
   String _label = '';
-  int _size = 0;
+  int _size = 0, _partial = 0;
 
   @override
   void initState() {
@@ -33,12 +34,42 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
     final r = await LocalTts.isReady();
     if (r) LocalTts.warmUp(sid: s.localVoice, sample: _sample); // mở mô hình sẵn khi vào màn này
     final sz = r ? await LocalTts.sizeOnDisk() : 0;
+    final part = r ? 0 : await LocalTts.partialMb();
     if (mounted) {
       setState(() {
         _ready = r;
         _size = sz;
+        _partial = part;
       });
     }
+  }
+
+  Future<void> _importFile() async {
+    final r = await FilePicker.platform.pickFiles(type: FileType.any);
+    final path = r?.files.single.path;
+    if (path == null) return;
+    if (!path.endsWith('.tar.bz2')) {
+      toast(context, 'Chọn file ${LocalTts.modelName}.tar.bz2');
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _p = 0.88;
+      _label = 'Đang giải nén…';
+    });
+    try {
+      await LocalTts.importFile(path, (p, l) {
+        if (mounted) setState(() => _label = l);
+      });
+      s.voiceSource = 'local';
+      s.saveSettings(notify: false);
+      if (mounted) toast(context, 'Đã nhập giọng AI offline từ file!');
+    } catch (e) {
+      if (mounted) toast(context, '$e'.replaceFirst('Exception: ', ''));
+    }
+    if (mounted) setState(() => _busy = false);
+    await _check();
+    widget.onChanged?.call();
   }
 
   Future<void> _download() async {
@@ -62,7 +93,7 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
       LocalTts.warmUp();
       if (mounted) toast(context, 'Đã có giọng AI offline! Từ giờ đọc không cần mạng.');
     } catch (e) {
-      if (mounted) toast(context, '$e');
+      if (mounted) toast(context, '$e'.replaceFirst('Exception: ', ''));
     }
     if (mounted) setState(() => _busy = false);
     await _check();
@@ -97,13 +128,24 @@ class _LocalVoicePanelState extends State<LocalVoicePanel> {
           Text(_label, style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 6),
           if (_p < 0.86)
-            OutlinedButton(onPressed: () => setState(() => _cancel = true), child: const Text('Huỷ tải')),
-        ] else
+            OutlinedButton(onPressed: () => setState(() => _cancel = true), child: const Text('Tạm dừng (lần sau tải tiếp)')),
+        ] else ...[
           FilledButton.icon(
             onPressed: _download,
             icon: const Icon(Icons.download, size: 18),
-            label: const Text('Tải giọng AI offline (~140 MB)'),
+            label: Text(_partial > 0 ? 'Tải tiếp (đã có $_partial / ~140 MB)' : 'Tải giọng AI offline (~140 MB)'),
           ),
+          const SizedBox(height: 6),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(44, 44)),
+            onPressed: _importFile,
+            icon: const Icon(Icons.folder_open, size: 18),
+            label: const Text('Đã có file? Nhập từ máy (.tar.bz2)'),
+          ),
+          const SizedBox(height: 4),
+          const Text('Chỉ tải 1 lần: mô hình lưu trong máy, cập nhật app không mất. Muốn giữ phòng khi gỡ app: tải file bằng trình duyệt vào Download rồi bấm "Nhập từ máy".',
+              style: TextStyle(fontSize: 11, color: C.muted, height: 1.4)),
+        ],
       ]);
     }
     final female = LocalTts.femaleVoices, male = LocalTts.maleVoices;
