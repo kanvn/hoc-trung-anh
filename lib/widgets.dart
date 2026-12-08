@@ -200,11 +200,14 @@ class Speaker {
     final s = Store.i;
     final speed = (rate / 0.45 * s.voiceSpeed * v.rateFactor).clamp(0.4, 2.0).toDouble();
     // Giọng AI offline (chạy trong máy, không cần mạng / key)
-    if (s.voiceSource == 'local' && lang == 'zh') {
+    // Đã tải giọng AI offline thì luôn dùng (cả tiếng Trung lẫn tiếng Anh), không dùng giọng máy.
+    if (s.voiceSource == 'local' || (s.voiceSource == 'device' && await LocalTts.isReady())) {
       try {
         if (!await LocalTts.isReady()) throw Exception('Chưa tải giọng AI offline — vào Cài đặt → Giọng đọc để tải (1 lần).');
         // giọng mặc định: giọng đã chọn; nhân vật (nhóm chat): mỗi người 1 giọng theo giới tính
-        final sid = localSid ?? (identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code));
+        var sid = localSid ?? (identical(v, s.voice) || v.code == s.voice.code ? s.localVoice : LocalTts.pick(v.gender, v.code));
+        // tiếng Anh: giọng nữ dùng giọng Anh bản xứ của mô hình (af_sol); giọng nam giữ giọng nam đã chọn
+        if (lang != 'zh' && v.gender != 'm') sid = 1;
         // Chia câu dài thành đoạn ngắn: tạo xong đoạn đầu là đọc ngay, các đoạn sau tạo trong lúc đang đọc.
         final chunks = LocalTts.chunks(slow && s.slowSplit ? _split(text) : text);
         final sp = slow ? 0.7 : speed;

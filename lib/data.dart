@@ -389,6 +389,7 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> load() async {
+    await loadPresetIndex();
     _p = await SharedPreferences.getInstance();
     provider = _p.getString('provider') ?? 'gemini';
     keys = Map<String, String>.from(jsonDecode(_p.getString('aiKeys') ?? '{}'));
@@ -846,7 +847,7 @@ class Store extends ChangeNotifier {
       'dialogue': [
         for (var k = 0; k < dia.length && k < 8; k++) {'who': k.isEven ? 'A' : 'B', ...dia[k]}
       ],
-      'speaking': offlineSentences('', 3),
+      'speaking': offlineSentences('', 10),
     };
     await addCards([for (final w in (j['words'] as List)) VCard.fromAi(Map<String, dynamic>.from(w), 'zh', 'hsk')]);
     lessons['${today()}|$lang'] = j;
@@ -869,7 +870,7 @@ Trả về JSON đúng mẫu:
 {"title":"tên bài bằng tiếng Việt","topic":"một trong: office|sales|production|shoes|textile|food|solvent|qa",
 "words":[{"term":"${isZh ? 'chữ Hán' : 'từ tiếng Anh'}","reading":"${isZh ? 'pinyin có dấu' : 'phiên âm IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'nghĩa tiếng Anh' : 'nghĩa tiếng Trung'}","ex":"câu ví dụ","exVi":"dịch câu ví dụ"}] (đúng 8 từ),
 "dialogue":[{"who":"A hoặc B","text":"câu","reading":"${isZh ? 'pinyin' : ''}","vi":"dịch"}] (6-8 câu),
-"speaking":[{"text":"câu để luyện nói","reading":"${isZh ? 'pinyin' : ''}","vi":"dịch"}] (đúng 3 câu)}''';
+"speaking":[{"text":"câu để luyện nói","reading":"${isZh ? 'pinyin' : ''}","vi":"dịch"}] (đúng 10 câu, dễ đến khó)}''';
     final j = Map<String, dynamic>.from(await ai.askJson(prompt));
     final topic = (j['topic'] ?? 'office').toString();
     final words = (j['words'] as List? ?? []).map((w) => VCard.fromAi(Map<String, dynamic>.from(w), lang, topic)).toList();
@@ -890,6 +891,72 @@ Trả về JSON đúng mẫu:
     await appendNotebook(md.toString());
     notifyListeners();
     return j;
+  }
+
+  // ----- Bộ từ soạn sẵn (offline, không cần AI): assets/words/<chủ đề>.tsv -----
+  Map<String, int> presetIndex = {};
+  Future<void> loadPresetIndex() async {
+    try {
+      presetIndex = Map<String, int>.from(jsonDecode(await rootBundle.loadString('assets/words/index.json')));
+    } catch (_) {
+      presetIndex = {};
+    }
+  }
+
+  int presetCount(String topic) => lang == 'zh' ? (presetIndex[topic] ?? 0) : 0;
+
+  /// Số từ soạn sẵn của chủ đề chưa có trong flashcard.
+  int presetMissing(String topic) {
+    final n = presetCount(topic);
+    if (n == 0) return 0;
+    final have = cards.where((c) => c.lang == 'zh' && c.topic == topic).length;
+    return (n - have).clamp(0, n).toInt();
+  }
+
+  /// Nạp từ soạn sẵn của chủ đề vào flashcard (bỏ từ đã có). Mở dần [newWordsPerDay] từ / ngày.
+  Future<int> loadPresetWords(Topic t) async {
+    if (lang != 'zh') return 0;
+    String raw;
+    try {
+      raw = await rootBundle.loadString('assets/words/${t.id}.tsv');
+    } catch (_) {
+      return 0;
+    }
+    final mine = cards.where((c) => c.lang == 'zh' && c.topic == t.id).toList();
+    final ids = cards.map((c) => c.id).toSet();
+    final list = <VCard>[];
+    for (final line in raw.split('\n')) {
+      final p = line.split('\t');
+      if (p.length < 6 || p[0].isEmpty) continue;
+      final c = VCard(id: 'zh:${p[0]}', lang: 'zh', topic: t.id, term: p[0], reading: p[1], vi: p[2], other: p[3], ex: p[4], exVi: p[5]);
+      if (!ids.add(c.id)) continue;
+      list.add(c);
+    }
+    _stagger(mine, list);
+    return addCards(list);
+  }
+
+  /// Rải lịch từ mới: tiếp nối sau ngày mở từ mới xa nhất của chủ đề, mỗi ngày [newWordsPerDay] từ.
+  void _stagger(List<VCard> mine, List<VCard> list) {
+    final now = DateTime.now();
+    final today0 = DateTime(now.year, now.month, now.day);
+    var startDay = 0, inDay = mine.where((c) => c.reps == 0 && !DateTime.fromMillisecondsSinceEpoch(c.due).isAfter(now)).length;
+    for (final c in mine.where((c) => c.reps == 0)) {
+      final d = DateTime.fromMillisecondsSinceEpoch(c.due).difference(today0).inDays;
+      if (d > startDay) {
+        startDay = d;
+        inDay = 0;
+      }
+      if (d == startDay && d > 0) inDay++;
+    }
+    for (final c in list) {
+      if (inDay >= newWordsPerDay) {
+        startDay++;
+        inDay = 0;
+      }
+      c.due = startDay == 0 ? now.millisecondsSinceEpoch : today0.add(Duration(days: startDay, hours: 5)).millisecondsSinceEpoch;
+      inDay++;
+    }
   }
 
   /// AI tạo thêm [n] từ cho 1 chủ đề (tối đa [wordTarget] từ / chủ đề). Trả về số từ mới.
@@ -914,32 +981,15 @@ Từ phải dùng thật trong công việc; KHÔNG lặp bất kỳ từ nào �
 Trả về JSON: {"items":[{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'tiếng Anh' : 'tiếng Trung chữ $zhScript'}","ex":"câu ví dụ ngắn trong ngữ cảnh nhà máy","exVi":"dịch"}]}""";
     final j = await ai.askJson(prompt, temperature: 0.8);
     final seen = mine.map((c) => c.term.trim()).toSet();
-    final now = DateTime.now();
-    final today0 = DateTime(now.year, now.month, now.day);
-    // ngày bắt đầu học các từ mới: sau ngày của từ chưa học xa nhất trong chủ đề
-    var startDay = 0, inDay = mine.where((c) => c.reps == 0 && !DateTime.fromMillisecondsSinceEpoch(c.due).isAfter(now)).length;
-    for (final c in mine.where((c) => c.reps == 0)) {
-      final d = DateTime.fromMillisecondsSinceEpoch(c.due).difference(today0).inDays;
-      if (d > startDay) {
-        startDay = d;
-        inDay = 0;
-      }
-      if (d == startDay && d > 0) inDay++;
-    }
     final list = <VCard>[];
     for (final w in Gemini.asList(j)) {
       if (w is! Map) continue;
       final c = VCard.fromAi(Map<String, dynamic>.from(w), lang, t.id);
       if (c.term.isEmpty || !seen.add(c.term.trim())) continue;
       if (mine.length + list.length >= wordTarget) break;
-      if (inDay >= newWordsPerDay) {
-        startDay++;
-        inDay = 0;
-      }
-      c.due = startDay == 0 ? now.millisecondsSinceEpoch : today0.add(Duration(days: startDay, hours: 5)).millisecondsSinceEpoch;
-      inDay++;
       list.add(c);
     }
+    _stagger(mine, list);
     final added = await addCards(list);
     if (list.isNotEmpty) {
       final md = StringBuffer('### Từ mới chủ đề ${t.name} (${mine.length + added}/$wordTarget)\n');

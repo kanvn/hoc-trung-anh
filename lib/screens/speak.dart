@@ -21,6 +21,15 @@ class _SpeakScreenState extends State<SpeakScreen> {
 
   List<Map<String, String>> get _queue => Store.i.speakQueue;
 
+  @override
+  void initState() {
+    super.initState();
+    if (Store.i.speakQueue.isEmpty) {
+      final l = Store.i.offlineSentences(_topic, 10);
+      if (l.isNotEmpty) Store.i.speakQueue = l;
+    }
+  }
+
   Map<String, String> get _fallback {
     // câu mẫu khi chưa có bài AI
     final zh = Store.i.lang == 'zh';
@@ -39,7 +48,7 @@ class _SpeakScreenState extends State<SpeakScreen> {
   Future<void> _newSentence() async {
     final st = Store.i;
     if (st.apiKey.isEmpty || st.offlineMode) {
-      final l = st.offlineSentences(_topic, 3);
+      final l = st.offlineSentences(_topic, 10);
       if (l.isEmpty) {
         toast(context, 'Chưa có câu mẫu offline cho chủ đề này. Vào Chủ đề → Kho 500 câu (cần AI 1 lần) hoặc học thêm thẻ có câu ví dụ.');
         return;
@@ -57,8 +66,8 @@ class _SpeakScreenState extends State<SpeakScreen> {
       final t = topicById(_topic);
       final zh = s.lang == 'zh';
       final j = await s.ai.askJson(
-          'Tạo 3 câu ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} để luyện nói, chủ đề "${t.name}" (${t.hint}), trình độ ${s.level}, '
-          'là câu ${Store.i.name} (QA nhà máy giày Việt Nam) hay phải nói thật. Trả JSON [{"text":"","reading":"${zh ? 'pinyin có dấu' : 'IPA'}","vi":"dịch"}]');
+          'Tạo 10 câu ${zh ? 'tiếng Trung chữ ${Store.i.zhScript}' : 'tiếng Anh'} để luyện nói, chủ đề "${t.name}" (${t.hint}), trình độ ${s.level}, '
+          'là câu ${Store.i.name} (QA nhà máy giày Việt Nam) hay phải nói thật, từ dễ đến khó dần, không trùng ý. Trả JSON [{"text":"","reading":"${zh ? 'pinyin có dấu' : 'IPA'}","vi":"dịch"}]');
       s.speakQueue = [
         for (final e in Gemini.asList(j))
           {'text': '${e['text']}', 'reading': '${e['reading'] ?? ''}', 'vi': '${e['vi']}', 'topic': t.id}
@@ -76,27 +85,40 @@ class _SpeakScreenState extends State<SpeakScreen> {
     _result = null;
   }
 
+  bool _scoring = false;
+
   Future<void> _start() async {
+    if (_listening || _busy) return;
+    await Speaker.stop(); // tắt giọng mẫu để micro không nghe nhầm tiếng loa
     _reset();
     final ok = await Stt.start(Store.i.lang, (t, fin) {
       if (!mounted) return;
-      setState(() => _heard = t);
-      if (fin) _stop();
+      if (t.isNotEmpty) setState(() => _heard = t);
+      if (fin) _done();
     });
-    if (!ok && mounted) toast(context, 'Máy chưa cho phép micro / nhận dạng giọng nói');
-    setState(() => _listening = ok);
+    if (!ok && mounted) {
+      toast(context, 'Máy chưa cho phép micro / chưa có nhận dạng giọng nói. ${Stt.hint()}');
+    }
+    if (mounted) setState(() => _listening = ok);
   }
 
+  /// Người dùng bấm dừng / thả tay: dừng nghe, kết quả về qua _done().
   Future<void> _stop() async {
     if (!_listening) return;
     await Stt.stop();
+  }
+
+  /// Lượt nghe kết thúc (tự dừng khi im lặng, khi lỗi, hoặc khi bấm dừng).
+  Future<void> _done() async {
+    if (!mounted || _scoring) return;
     setState(() => _listening = false);
-    await Future.delayed(const Duration(milliseconds: 400));
     if (_heard.trim().isEmpty) {
-      if (mounted) toast(context, 'Chưa nghe được gì, thử nói lại to và rõ hơn');
+      toast(context, Stt.hint());
       return;
     }
+    _scoring = true;
     await _score();
+    _scoring = false;
   }
 
   Future<void> _score() async {
@@ -227,7 +249,7 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
                 style: const TextStyle(fontSize: 13, color: C.muted)),
           ),
           const SizedBox(height: 16),
-          if (_queue.length > 1)
+          if (_queue.length > 1 && (_i % _queue.length) < _queue.length - 1)
             Center(
               child: TextButton(
                 onPressed: () => setState(() {
@@ -235,6 +257,14 @@ Trả JSON: {"score":0-100,"label":"nhận xét 2-3 chữ","words":[{"w":"từ/c
                   _reset();
                 }),
                 child: const Text('Câu tiếp theo →'),
+              ),
+            )
+          else
+            Center(
+              child: FilledButton.icon(
+                onPressed: _busy ? null : _newSentence,
+                icon: const SIcon(Ico.spark, color: Colors.white, size: 18),
+                label: Text(_queue.isEmpty ? 'Lấy 10 câu để luyện' : 'Xong lượt · 10 câu mới'),
               ),
             ),
         ]);

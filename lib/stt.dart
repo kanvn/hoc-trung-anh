@@ -17,6 +17,35 @@ class Stt {
   static final state = ValueNotifier<String>('');
 
   static double _peak = 0; // âm lượng lớn nhất trong lượt nói (lọc tiếng ồn nền)
+  static bool _gotLevel = false; // máy có báo mức âm lượng không (nhiều máy Samsung không báo)
+  static String _partial = ''; // chữ nghe được gần nhất (giữ lại nếu kết quả cuối rỗng)
+  static bool _delivered = true; // đã trả kết quả cuối cho lượt nghe này chưa
+  static void Function(String, bool)? _onText;
+
+  /// Lỗi nhận dạng gần nhất (vd. error_no_match, error_network, error_language_unavailable).
+  static String lastError = '';
+
+  /// Kết thúc lượt nghe: luôn trả về chữ đã nghe được (kể cả khi bộ nhận dạng dừng vì lỗi / im lặng).
+  static void _finish([String? text]) {
+    if (_delivered) return;
+    _delivered = true;
+    state.value = '';
+    level.value = 0;
+    final t = (text == null || text.isEmpty) ? _partial : text;
+    _onText?.call(t, true);
+  }
+
+  /// Gợi ý cho người dùng theo lỗi nhận dạng.
+  static String hint() {
+    final e = lastError;
+    if (e.contains('permission')) return 'App chưa được dùng micro: vào Cài đặt điện thoại → Ứng dụng → Học Trung Anh → Quyền → bật Micro.';
+    if (e.contains('network') || e.contains('server')) return 'Nhận dạng giọng cần mạng (hoặc tải gói tiếng Trung ngoại tuyến của Google).';
+    if (e.contains('language') || e.contains('not_supported')) {
+      return 'Máy chưa có gói nhận dạng tiếng Trung: cài app "Google" + "Dịch vụ lời nói của Google", rồi vào Cài đặt → Quản lý chung → Nhận dạng giọng nói → tải tiếng Trung (Phổ thông).';
+    }
+    if (e.contains('busy')) return 'Micro đang bận, đợi 1 giây rồi bấm lại.';
+    return 'Chưa nghe rõ: bấm mic, đợi chấm xanh rồi nói to, rõ, gần máy (cách 20–30 cm).';
+  }
 
   static Future<bool> init() async {
     if (_ready) return true;
@@ -25,11 +54,15 @@ class Stt {
         if (st == 'done' || st == 'notListening') {
           state.value = '';
           level.value = 0;
+          // bộ nhận dạng dừng mà chưa có kết quả cuối → trả chữ nghe được
+          Future.delayed(const Duration(milliseconds: 600), () => _finish());
         }
       },
-      onError: (_) {
+      onError: (e) {
+        lastError = e.errorMsg;
         state.value = '';
         level.value = 0;
+        _finish();
       },
     );
     if (_ready) {
@@ -71,7 +104,13 @@ class Stt {
   static Future<bool> start(String lang, void Function(String text, bool isFinal) onText) async {
     if (!await init()) return false;
     final s = Store.i;
+    if (_s.isListening) await _s.cancel();
     _peak = 0;
+    _gotLevel = false;
+    _partial = '';
+    lastError = '';
+    _delivered = false;
+    _onText = onText;
     state.value = 'listening';
     // ngưỡng: Android trả mức âm khoảng -2..10 dB
     final minPeak = const [-99.0, 3.0, 5.5][s.sttNoise.clamp(0, 2)];
@@ -81,6 +120,7 @@ class Stt {
       listenFor: const Duration(seconds: 60),
       pauseFor: Duration(milliseconds: (s.sttPause * 1000).round()),
       onSoundLevelChange: (db) {
+        _gotLevel = true;
         if (db > _peak) _peak = db;
         level.value = ((db + 2) / 12).clamp(0.0, 1.0);
         if (db > minPeak) state.value = 'speech';
@@ -93,23 +133,29 @@ class Stt {
       ),
       onResult: (SpeechRecognitionResult r) {
         var text = _clean(r.recognizedWords);
-        if (r.finalResult) {
-          // lọc tiếng ồn: bỏ kết quả khi tiếng quá nhỏ (ồn nền) hoặc máy không chắc chắn
-          final conf = r.hasConfidenceRating ? r.confidence : 1.0;
-          if (s.sttNoise > 0 && (_peak < minPeak || (conf > 0 && conf < minConf))) text = '';
-          state.value = '';
-          level.value = 0;
+        if (!r.finalResult) {
+          if (text.isNotEmpty) _partial = text;
+          onText(text.isEmpty ? _partial : text, false);
+          return;
         }
-        onText(text, r.finalResult);
+        // Lọc tiếng ồn chỉ với kết quả rất ngắn (1 chữ) — câu dài hơn là người nói thật.
+        // Máy không báo mức âm lượng thì bỏ qua lọc theo âm lượng.
+        final units = RegExp(r'[\u3400-\u9fff]').allMatches(text).length + text.split(RegExp(r'\s+')).where((w) => RegExp(r'[a-zA-Z]').hasMatch(w)).length;
+        final conf = r.hasConfidenceRating ? r.confidence : 1.0;
+        if (s.sttNoise > 0 && units <= 1 && ((_gotLevel && _peak < minPeak) || (conf > 0 && conf < minConf))) text = '';
+        _finish(text);
       },
     );
     return true;
   }
 
+  /// Dừng nghe và đợi kết quả cuối (tối đa 2,5 giây).
   static Future<void> stop() async {
     await _s.stop();
-    state.value = '';
-    level.value = 0;
+    for (var i = 0; i < 25 && !_delivered; i++) {
+      await Future.delayed(const Duration(milliseconds: 100));
+    }
+    _finish();
   }
 }
 

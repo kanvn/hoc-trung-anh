@@ -15,6 +15,11 @@ Future<void> main() async {
   await AppLockStore.init();
   Store.i.attachAiCache();
   Store.i.ensureHsk();
+  // Đã tải giọng AI offline → luôn dùng giọng đó thay cho giọng máy.
+  if (Store.i.voiceSource == 'device' && await LocalTts.isReady()) {
+    Store.i.voiceSource = 'local';
+    await Store.i.saveSettings(notify: false);
+  }
   if (Store.i.voiceSource == 'local') LocalTts.warmUp();
   Store.i.openReviewIfDue();
   runApp(const App());

@@ -90,6 +90,19 @@ class _TopicsScreenState extends State<TopicsScreen> {
                   ]),
                 ),
                 const SizedBox(height: 10),
+                if (s.presetMissing(t.id) > 0) ...[
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: C.green, minimumSize: const Size(44, 50)),
+                    onPressed: () async {
+                      Navigator.pop(ctx);
+                      final k = await s.loadPresetWords(t);
+                      if (mounted) toast(context, 'Đã nạp $k từ soạn sẵn “${t.name}” · mỗi ngày mở $newWordsPerDay từ mới trong Flashcard');
+                    },
+                    icon: const Icon(Icons.download_done),
+                    label: Text('Nạp ${s.presetMissing(t.id)} từ soạn sẵn (không cần AI)'),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 if (n < wordTarget)
                   Row(children: [
                     Expanded(
@@ -100,7 +113,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                           _gen(t);
                         },
                         icon: const SIcon(Ico.spark, size: 16, color: C.red),
-                        label: const Text('Thêm 25 từ'),
+                        label: const Text('AI thêm 25'),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -111,7 +124,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                           _gen(t, full: true);
                         },
                         icon: const SIcon(Ico.spark, color: Colors.white, size: 16),
-                        label: Text(_loading == t.id ? 'Dừng tạo' : 'Tạo đủ $wordTarget từ'),
+                        label: Text(_loading == t.id ? 'Dừng tạo' : 'AI tạo đủ $wordTarget'),
                       ),
                     ),
                   ])
@@ -210,9 +223,24 @@ class _TopicsScreenState extends State<TopicsScreen> {
             ],
           ),
           const SizedBox(height: 14),
+          if (topics.any((t) => s.presetMissing(t.id) > 0)) ...[
+            FilledButton.icon(
+              style: FilledButton.styleFrom(backgroundColor: C.green, minimumSize: const Size(44, 52)),
+              onPressed: () async {
+                var k = 0;
+                for (final t in topics) {
+                  k += await s.loadPresetWords(t);
+                }
+                if (mounted) toast(context, 'Đã nạp $k từ soạn sẵn cho mọi chủ đề · mỗi chủ đề mở $newWordsPerDay từ mới / ngày');
+              },
+              icon: const Icon(Icons.download_done),
+              label: Text('Nạp từ soạn sẵn cho mọi chủ đề (${topics.fold<int>(0, (a, t) => a + s.presetMissing(t.id))} từ)'),
+            ),
+            const SizedBox(height: 8),
+          ],
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(minimumSize: const Size(44, 52)),
-            onPressed: () => toast(context, 'Chạm vào 1 chủ đề rồi chọn “Tạo đủ $wordTarget từ”'),
+            onPressed: () => toast(context, 'Chạm vào 1 chủ đề để nạp từ soạn sẵn hoặc nhờ AI tạo thêm'),
             icon: const SIcon(Ico.spark, size: 18, color: C.red),
             label: const Text('Mỗi chủ đề: $wordTarget từ flashcard + $sentenceTarget câu'),
           ),
