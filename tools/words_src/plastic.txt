@@ -1,0 +1,500 @@
+塑料|nhựa|plastic|塑料制品。|Sản phẩm nhựa.
+塑胶|nhựa (cách nói Đài/HK)|plastic (TW/HK)|塑胶厂。|Xưởng nhựa.
+塑料袋|túi nilon|plastic bag|塑料袋要收费。|Túi nilon phải tính phí.
+塑料瓶|chai nhựa|plastic bottle|塑料瓶回收。|Thu hồi chai nhựa.
+塑料桶|thùng nhựa|plastic bucket|二十升塑料桶。|Thùng nhựa 20 lít.
+塑料盒|hộp nhựa|plastic box|外卖塑料盒。|Hộp nhựa đựng đồ ăn mang về.
+塑料膜|màng nhựa|plastic film|包装塑料膜。|Màng nhựa đóng gói.
+保鲜膜|màng bọc thực phẩm|cling film|用保鲜膜包好。|Bọc bằng màng bọc thực phẩm.
+缠绕膜|màng quấn pallet|stretch wrap|托盘用缠绕膜。|Pallet quấn màng.
+收缩膜|màng co|shrink film|收缩膜包装。|Đóng gói màng co.
+气泡膜|màng xốp hơi|bubble wrap|易碎品用气泡膜。|Hàng dễ vỡ dùng màng xốp hơi.
+珍珠棉|mút xốp PE foam|EPE foam|珍珠棉做缓冲。|Mút PE foam làm đệm.
+泡沫箱|thùng xốp|foam box|海鲜用泡沫箱。|Hải sản dùng thùng xốp.
+聚乙烯|polyethylene (PE)|polyethylene|塑料袋是聚乙烯。|Túi nilon là PE.
+高密度聚乙烯|HDPE|HDPE|牛奶瓶用高密度聚乙烯。|Chai sữa dùng HDPE.
+低密度聚乙烯|LDPE|LDPE|保鲜膜用低密度聚乙烯。|Màng bọc dùng LDPE.
+线性低密度|LLDPE|LLDPE|缠绕膜用线性低密度聚乙烯。|Màng quấn dùng LLDPE.
+聚丙烯|polypropylene (PP)|polypropylene|微波饭盒用聚丙烯。|Hộp dùng lò vi sóng dùng PP.
+聚苯乙烯|polystyrene (PS)|polystyrene|一次性杯子用聚苯乙烯。|Cốc dùng một lần dùng PS.
+聚对苯二甲酸乙二醇酯|PET|PET|矿泉水瓶是PET。|Chai nước khoáng là PET.
+聚碳酸酯|polycarbonate (PC)|polycarbonate|水桶用PC。|Bình nước dùng PC.
+ABS塑料|nhựa ABS|ABS plastic|电器外壳用ABS塑料。|Vỏ điện máy dùng nhựa ABS.
+亚克力|mica (acrylic)|acrylic|亚克力展示架。|Kệ trưng bày mica.
+塑料粒子|hạt nhựa|plastic pellets|进口塑料粒子。|Nhập hạt nhựa.
+原料粒|hạt nguyên sinh|virgin resin|用原料粒质量好。|Dùng hạt nguyên sinh chất lượng tốt.
+回料|nhựa tái chế nội bộ|regrind|加百分之二十回料。|Thêm 20% nhựa xay tái chế.
+破碎机|máy xay nhựa|granulator|水口料用破碎机打碎。|Đuôi keo xay bằng máy xay.
+造粒|tạo hạt|pelletizing|废料造粒。|Phế liệu tạo hạt.
+色母|hạt màu masterbatch|color masterbatch|加百分之二色母。|Thêm 2% hạt màu.
+填充母料|hạt phụ gia độn|filler masterbatch|加碳酸钙填充母料。|Thêm hạt độn canxi cacbonat.
+抗氧剂|chất chống oxy hoá|antioxidant|加抗氧剂防老化。|Thêm chất chống oxy hoá chống lão hoá.
+抗紫外线剂|chất chống UV|UV stabilizer|户外产品加抗紫外线剂。|Sản phẩm ngoài trời thêm chất chống UV.
+开口剂|chất chống dính màng|anti-block agent|薄膜加开口剂。|Màng thêm chất chống dính.
+爽滑剂|chất trợ trượt|slip agent|爽滑剂让薄膜更滑。|Chất trợ trượt làm màng trơn hơn.
+注塑|ép phun|injection molding|注塑车间三十台机。|Xưởng ép phun 30 máy.
+吹塑|thổi khuôn|blow molding|瓶子用吹塑。|Chai dùng thổi khuôn.
+吹膜|thổi màng|film blowing|吹膜机做塑料袋。|Máy thổi màng làm túi nilon.
+挤出|đùn|extrusion|管材用挤出。|Ống dùng phương pháp đùn.
+吸塑|hút chân không định hình|thermoforming|吸塑包装。|Bao bì vỉ định hình.
+滚塑|đúc quay|rotational molding|水箱用滚塑。|Bồn nước dùng đúc quay.
+流延膜|màng cast (CPP)|cast film|流延膜透明度高。|Màng cast độ trong cao.
+双向拉伸|kéo giãn hai chiều|biaxially oriented|BOPP是双向拉伸聚丙烯。|BOPP là PP kéo giãn hai chiều.
+复合膜|màng ghép|laminated film|零食包装用复合膜。|Bao bì đồ ăn vặt dùng màng ghép.
+镀铝膜|màng mạ nhôm|metallized film|镀铝膜阻隔性好。|Màng mạ nhôm cản tốt.
+铝箔袋|túi nhôm|foil bag|咖啡用铝箔袋。|Cà phê dùng túi nhôm.
+阻隔性|tính cản (khí, ẩm)|barrier property|阻隔性要好。|Tính cản phải tốt.
+透氧率|độ thấm oxy|oxygen transmission rate|测透氧率。|Đo độ thấm oxy.
+透湿率|độ thấm hơi nước|water vapor transmission rate|透湿率要低。|Độ thấm hơi nước phải thấp.
+自立袋|túi đứng (doypack)|stand-up pouch|自立袋带拉链。|Túi đứng có khoá zip.
+拉链袋|túi zip|zipper bag|拉链袋可以重复用。|Túi zip dùng lại được.
+八边封|túi 8 cạnh|flat-bottom pouch|八边封袋子很高档。|Túi 8 cạnh trông cao cấp.
+三边封|túi hàn 3 cạnh|three-side seal bag|三边封最常用。|Túi hàn 3 cạnh thông dụng nhất.
+背封袋|túi hàn lưng|back-seal bag|方便面用背封袋。|Mì gói dùng túi hàn lưng.
+吸嘴袋|túi có vòi|spout pouch|果冻吸嘴袋。|Túi có vòi đựng thạch.
+真空袋|túi hút chân không|vacuum bag|肉类用真空袋。|Thịt dùng túi hút chân không.
+蒸煮袋|túi tiệt trùng (retort)|retort pouch|蒸煮袋耐高温。|Túi retort chịu nhiệt cao.
+背心袋|túi xốp quai|T-shirt bag|超市背心袋。|Túi quai siêu thị.
+垃圾袋|túi rác|garbage bag|黑色垃圾袋。|Túi rác đen.
+吨袋|bao jumbo|FIBC; jumbo bag|一吨装吨袋。|Bao jumbo một tấn.
+可降解袋|túi phân huỷ sinh học|biodegradable bag|可降解袋比较贵。|Túi phân huỷ sinh học khá đắt.
+生物降解|phân huỷ sinh học|biodegradation|生物降解塑料。|Nhựa phân huỷ sinh học.
+聚乳酸|PLA|polylactic acid|聚乳酸是可降解材料。|PLA là vật liệu phân huỷ được.
+全降解|phân huỷ hoàn toàn|fully degradable|全降解吸管。|Ống hút phân huỷ hoàn toàn.
+堆肥|ủ phân compost|compost|可以工业堆肥。|Có thể ủ compost công nghiệp.
+限塑令|lệnh hạn chế nhựa|plastic restriction policy|限塑令以后要收费。|Sau lệnh hạn chế nhựa phải thu phí túi.
+一次性塑料|nhựa dùng một lần|single-use plastic|减少一次性塑料。|Giảm nhựa dùng một lần.
+白色污染|ô nhiễm trắng (rác nhựa)|white pollution|塑料袋造成白色污染。|Túi nilon gây ô nhiễm trắng.
+锁模力|lực kẹp khuôn|clamping force|锁模力两百吨。|Lực kẹp khuôn 200 tấn.
+射胶|phun nhựa|injection (shot)|射胶压力。|Áp lực phun.
+射胶量|lượng phun|shot weight|射胶量五百克。|Lượng phun 500 g.
+保压|giữ áp|holding pressure|保压时间五秒。|Giữ áp 5 giây.
+冷却时间|thời gian làm nguội|cooling time|冷却时间太短会变形。|Làm nguội ngắn quá sẽ biến dạng.
+成型周期|chu kỳ ép|cycle time|成型周期三十秒。|Chu kỳ ép 30 giây.
+料筒温度|nhiệt độ xi lanh|barrel temperature|料筒温度二百二十度。|Nhiệt xi lanh 220 độ.
+模温|nhiệt độ khuôn|mold temperature|模温机控制模温。|Máy điều nhiệt khuôn kiểm soát nhiệt khuôn.
+模温机|máy điều nhiệt khuôn|mold temperature controller|开模温机预热。|Bật máy điều nhiệt khuôn làm nóng trước.
+烘料|sấy hạt nhựa|dry resin|尼龙要先烘料。|Nylon phải sấy hạt trước.
+干燥机|máy sấy hạt|dryer|干燥机八十度烘四小时。|Máy sấy 80 độ sấy 4 giờ.
+自动上料机|máy hút hạt tự động|auto loader|自动上料机。|Máy hút hạt tự động.
+机械手取件|tay máy gắp sản phẩm|robot pick-up|机械手取件。|Tay máy gắp sản phẩm.
+模具钢|thép làm khuôn|mold steel|模具钢用P20。|Thép khuôn dùng P20.
+型腔|lòng khuôn|cavity|一模四腔。|Một khuôn bốn lòng.
+模穴|lòng khuôn (cavity)|mold cavity|八个模穴。|Tám lòng khuôn.
+浇口|cổng phun|gate|浇口位置不对。|Vị trí cổng phun sai.
+流道|kênh dẫn nhựa|runner|热流道省料。|Kênh nóng tiết kiệm nhựa.
+热流道|kênh nóng|hot runner|热流道模具贵。|Khuôn kênh nóng đắt.
+水口|đuôi keo|sprue|水口料回收。|Đuôi keo tái chế.
+顶针|chốt đẩy|ejector pin|顶针印。|Vết chốt đẩy.
+分型线|đường phân khuôn|parting line|分型线有毛边。|Đường phân khuôn có bavia.
+试模|thử khuôn|mold trial|新模具试模。|Thử khuôn mới.
+修模|sửa khuôn|mold repair|尺寸不对要修模。|Sai kích thước phải sửa khuôn.
+改模|chỉnh khuôn|mold modification|改模费谁出？|Phí chỉnh khuôn ai chịu?
+模具寿命|tuổi thọ khuôn|mold life|模具寿命五十万次。|Tuổi thọ khuôn 500.000 lần.
+毛边|bavia|flash|产品有毛边。|Sản phẩm có bavia.
+银纹|vệt bạc|silver streak|没烘干会有银纹。|Sấy chưa khô sẽ có vệt bạc.
+熔接线|đường hàn nhựa|weld line|熔接线太明显。|Đường hàn nhựa quá rõ.
+翘曲|cong vênh|warpage|产品翘曲变形。|Sản phẩm cong vênh.
+烧焦|cháy đen|burn mark|排气不良会烧焦。|Thoát khí kém sẽ cháy.
+黑点|đốm đen|black spot|料不干净有黑点。|Nhựa không sạch có đốm đen.
+流痕|vết chảy|flow mark|表面有流痕。|Bề mặt có vết chảy.
+顶白|trắng chốt đẩy|ejector stress mark|顶针位置顶白。|Vị trí chốt đẩy bị trắng.
+拉伤|trầy do kéo khuôn|drag mark|脱模拉伤。|Trầy khi tách khuôn.
+粘模|dính khuôn|sticking|产品粘模。|Sản phẩm dính khuôn.
+开裂|nứt|cracking|产品开裂。|Sản phẩm bị nứt.
+应力|ứng suất|stress|内应力大容易开裂。|Ứng suất trong lớn dễ nứt.
+色差大|lệch màu nhiều|big color difference|这批色差大。|Lô này lệch màu nhiều.
+雾度|độ mờ đục|haze|测薄膜雾度。|Đo độ mờ của màng.
+光泽度|độ bóng|gloss|表面光泽度。|Độ bóng bề mặt.
+丝|dem (0,01 mm)|0.01 mm (si)|袋子厚度八丝。|Túi dày 8 dem.
+微米|micromet|micron|厚度二十五微米。|Dày 25 micron.
+断裂伸长率|độ giãn dài khi đứt|elongation at break|断裂伸长率百分之五百。|Độ giãn dài khi đứt 500%.
+热封强度|độ bền mối hàn nhiệt|heat seal strength|热封强度不够会漏。|Mối hàn yếu sẽ rò.
+落镖冲击|thử va đập phi tiêu|dart impact test|做落镖冲击。|Thử va đập phi tiêu.
+熔融指数|chỉ số chảy (MFI)|melt flow index|原料熔融指数。|Chỉ số chảy nguyên liệu.
+维卡软化点|điểm hoá mềm Vicat|Vicat softening point|测维卡软化点。|Đo điểm hoá mềm Vicat.
+耐寒|chịu lạnh|cold resistant|耐寒零下四十度。|Chịu lạnh âm 40 độ.
+耐冲击|chịu va đập|impact resistant|耐冲击的ABS。|ABS chịu va đập.
+吹膜机|máy thổi màng|film blowing machine|三层共挤吹膜机。|Máy thổi màng đồng đùn 3 lớp.
+共挤|đồng đùn|co-extrusion|五层共挤膜。|Màng đồng đùn 5 lớp.
+膜泡|bóng màng|film bubble|膜泡不稳定。|Bóng màng không ổn định.
+吹胀比|tỉ lệ thổi|blow-up ratio|调整吹胀比。|Điều chỉnh tỉ lệ thổi.
+折径|khổ màng gấp|lay-flat width|折径六十厘米。|Khổ gấp 60 cm.
+制袋机|máy làm túi|bag making machine|制袋机封切。|Máy làm túi hàn cắt.
+封切|hàn cắt|seal and cut|制袋机自动封切。|Máy làm túi tự động hàn cắt.
+手提孔|lỗ quai xách|handle hole|手提孔袋。|Túi có lỗ quai.
+印刷机|máy in|printing machine|八色印刷机。|Máy in 8 màu.
+凹版印刷|in ống đồng|gravure printing|软包装用凹版印刷。|Bao bì mềm in ống đồng.
+柔版印刷|in flexo|flexographic printing|柔版印刷成本低。|In flexo chi phí thấp.
+版辊|trục in|printing cylinder|每个颜色一个版辊。|Mỗi màu một trục in.
+制版费|phí làm trục in|cylinder making fee|制版费一个颜色一百美元。|Phí trục mỗi màu 100 USD.
+套印|chồng màu in|registration|套印不准。|Chồng màu in lệch.
+溶剂残留|dư lượng dung môi|solvent residue|食品包装测溶剂残留。|Bao bì thực phẩm kiểm dư lượng dung môi.
+复合机|máy ghép màng|laminating machine|干式复合机。|Máy ghép khô.
+干式复合|ghép khô|dry lamination|干式复合用胶水。|Ghép khô dùng keo.
+无溶剂复合|ghép không dung môi|solventless lamination|无溶剂复合更环保。|Ghép không dung môi thân thiện hơn.
+熟化|ủ màng|curing|复合后熟化四十八小时。|Ghép xong ủ 48 giờ.
+分切机|máy chia cuộn|slitting machine|分切机分成小卷。|Máy chia cuộn chia thành cuộn nhỏ.
+卷膜|màng cuộn|roll film|自动包装用卷膜。|Đóng gói tự động dùng màng cuộn.
+吹瓶机|máy thổi chai|bottle blowing machine|全自动吹瓶机。|Máy thổi chai tự động.
+瓶坯|phôi chai|preform|PET瓶坯。|Phôi chai PET.
+瓶口|miệng chai|bottle neck|瓶口尺寸二十八毫米。|Miệng chai 28 mm.
+壁厚|độ dày thành|wall thickness|瓶子壁厚不均。|Thành chai dày không đều.
+密封性|độ kín|sealing performance|测瓶盖密封性。|Kiểm độ kín nắp chai.
+扭矩|mô men xoắn|torque|瓶盖开启扭矩。|Mô men mở nắp.
+防盗环|vòng chống mở trộm|tamper-evident ring|瓶盖有防盗环。|Nắp có vòng chống mở.
+儿童安全盖|nắp an toàn trẻ em|child-resistant cap|药瓶用儿童安全盖。|Chai thuốc dùng nắp an toàn trẻ em.
+喷头|vòi xịt|sprayer|洗手液喷头。|Vòi xịt nước rửa tay.
+泵头|vòi bơm|pump dispenser|乳液泵头。|Vòi bơm sữa dưỡng.
+化妆品瓶|chai mỹ phẩm|cosmetic bottle|化妆品瓶要漂亮。|Chai mỹ phẩm phải đẹp.
+管材|ống nhựa|pipe|PVC管材。|Ống PVC.
+PVC管|ống PVC|PVC pipe|下水道用PVC管。|Thoát nước dùng ống PVC.
+PPR管|ống PPR|PPR pipe|热水用PPR管。|Nước nóng dùng ống PPR.
+板材|tấm nhựa|plastic sheet|PP板材。|Tấm PP.
+型材|thanh profile|profile|塑钢门窗型材。|Profile cửa nhựa lõi thép.
+片材|tấm mỏng|sheet (thin)|吸塑片材。|Tấm hút định hình.
+EVA发泡|xốp EVA|EVA foam|EVA发泡鞋底。|Đế giày xốp EVA.
+聚氨酯泡沫|xốp PU|PU foam|聚氨酯泡沫做海绵。|Xốp PU làm mút.
+塑料托盘|pallet nhựa|plastic pallet|出口用塑料托盘。|Xuất khẩu dùng pallet nhựa.
+周转筐|sọt nhựa|plastic crate|蔬菜周转筐。|Sọt rau.
+塑料椅|ghế nhựa|plastic chair|越南路边塑料椅。|Ghế nhựa vỉa hè VN.
+日用品|đồ gia dụng|household goods|塑料日用品。|Đồ gia dụng nhựa.
+玩具|đồ chơi|toy|塑料玩具要测试。|Đồ chơi nhựa phải thử nghiệm.
+电器外壳|vỏ thiết bị điện|appliance housing|电器外壳注塑。|Ép vỏ thiết bị điện.
+汽车配件|phụ tùng ô tô|auto parts|塑料汽车配件。|Phụ tùng ô tô nhựa.
+塑料厂|nhà máy nhựa|plastics factory|平阳有很多塑料厂。|Bình Dương có nhiều nhà máy nhựa.
+包装厂家|nhà sản xuất bao bì|packaging manufacturer|找包装厂家定做袋子。|Tìm nhà sản xuất bao bì đặt túi.
+定做袋子|đặt làm túi|custom bags|定做袋子印logo。|Đặt túi in logo.
+袋子尺寸|kích thước túi|bag size|袋子尺寸三十乘四十。|Túi 30×40.
+宽乘高|rộng × cao|width × height|尺寸写宽乘高。|Kích thước ghi rộng × cao.
+底折|đáy gấp|bottom gusset|袋子有底折。|Túi có đáy gấp.
+侧折|hông gấp|side gusset|侧折五厘米。|Hông gấp 5 cm.
+单面印刷|in một mặt|single-sided printing|单面印刷两色。|In một mặt hai màu.
+双面印刷|in hai mặt|double-sided printing|双面印刷贵一点。|In hai mặt đắt hơn.
+矢量图|file vector|vector file|设计稿要矢量图。|Bản thiết kế phải là file vector.
+出血位|lề tràn|bleed|设计稿留出血位。|Bản thiết kế chừa lề tràn.
+打样确认|duyệt mẫu in|proof approval|打样确认后印刷。|Duyệt mẫu xong mới in.
+数码打样|in mẫu kỹ thuật số|digital proof|先做数码打样。|In mẫu kỹ thuật số trước.
+按个算|tính theo cái|price per piece|小袋子按个算。|Túi nhỏ tính theo cái.
+按公斤算|tính theo kg|price per kg|大袋子按公斤算。|Túi lớn tính theo kg.
+起订量一万个|tối thiểu 10.000 cái|MOQ 10,000 pcs|起订量一万个。|Tối thiểu 10.000 cái.
+数量越多越便宜|càng nhiều càng rẻ|the more, the cheaper|数量越多越便宜。|Số lượng càng nhiều càng rẻ.
+交货期十五天|giao hàng 15 ngày|15-day delivery|交货期十五天。|Giao hàng 15 ngày.
+食品级材料|vật liệu cấp thực phẩm|food-grade material|用食品级材料。|Dùng vật liệu cấp thực phẩm.
+迁移测试|thử thôi nhiễm|migration test|食品包装做迁移测试。|Bao bì thực phẩm thử thôi nhiễm.
+双酚A|BPA|bisphenol A|不含双酚A。|Không chứa BPA.
+邻苯二甲酸酯|phthalate|phthalates|玩具不能含邻苯二甲酸酯。|Đồ chơi không được chứa phthalate.
+回收标志|ký hiệu tái chế|recycling symbol|瓶底有回收标志。|Đáy chai có ký hiệu tái chế.
+一号塑料|nhựa số 1 (PET)|#1 plastic|一号塑料是PET。|Nhựa số 1 là PET.
+五号塑料|nhựa số 5 (PP)|#5 plastic|五号塑料可以微波。|Nhựa số 5 dùng lò vi sóng được.
+可回收|tái chế được|recyclable|这个包装可回收。|Bao bì này tái chế được.
+单一材质|đơn vật liệu|mono-material|单一材质更容易回收。|Đơn vật liệu dễ tái chế hơn.
+消费后回收|tái chế sau tiêu dùng (PCR)|post-consumer recycled|用消费后回收塑料。|Dùng nhựa tái chế sau tiêu dùng.
+工业后回收|tái chế sau công nghiệp (PIR)|post-industrial recycled|工业后回收料。|Nhựa tái chế sau công nghiệp.
+回收含量证明|chứng nhận hàm lượng tái chế|recycled content certificate|客户要回收含量证明。|Khách cần chứng nhận hàm lượng tái chế.
+海洋塑料|nhựa đại dương|ocean plastic|海洋塑料做的鞋。|Giày làm từ nhựa đại dương.
+塑料税|thuế nhựa|plastic tax|欧洲有塑料税。|Châu Âu có thuế nhựa.
+生产者责任延伸|trách nhiệm mở rộng của nhà sản xuất (EPR)|extended producer responsibility|越南实行生产者责任延伸。|VN áp dụng EPR.
+回收率|tỉ lệ tái chế|recycling rate|提高回收率。|Nâng tỉ lệ tái chế.
+废塑料|phế nhựa|plastic waste|废塑料进口被禁止。|Cấm nhập phế nhựa.
+分拣|phân loại|sort|废塑料要分拣。|Phế nhựa phải phân loại.
+清洗线|dây chuyền rửa|washing line|PET瓶片清洗线。|Dây chuyền rửa mảnh PET.
+瓶片|mảnh chai|bottle flakes|PET瓶片出口。|Xuất mảnh chai PET.
+再生颗粒|hạt tái sinh|recycled pellets|再生颗粒价格。|Giá hạt tái sinh.
+一次性餐具|đồ ăn dùng một lần|disposable tableware|一次性餐具出口欧美。|Đồ ăn dùng một lần xuất Âu Mỹ.
+塑料杯|cốc nhựa|plastic cup|奶茶塑料杯。|Cốc nhựa trà sữa.
+杯盖|nắp cốc|cup lid|杯盖要扣紧。|Nắp cốc phải đậy chặt.
+纸吸管|ống hút giấy|paper straw|改用纸吸管。|Chuyển sang ống hút giấy.
+刀叉勺|dao nĩa thìa|cutlery|一次性刀叉勺。|Dao nĩa thìa dùng một lần.
+餐盒|hộp đựng cơm|food container|外卖餐盒。|Hộp đựng cơm mang về.
+微波炉适用|dùng được lò vi sóng|microwave safe|餐盒微波炉适用。|Hộp dùng được lò vi sóng.
+可冷冻|đông lạnh được|freezer safe|可冷冻到零下二十度。|Đông lạnh được đến âm 20 độ.
+泡壳|vỉ nhựa (blister)|blister|电池用泡壳包装。|Pin đóng vỉ nhựa.
+吸塑盒|hộp vỉ định hình|thermoformed tray|饼干吸塑盒。|Khay định hình bánh quy.
+内托|khay lót|insert tray|礼盒里有内托。|Hộp quà có khay lót.
+透明盒|hộp trong suốt|clear box|PET透明盒。|Hộp trong PET.
+PVC盒|hộp PVC|PVC box|PVC盒不环保。|Hộp PVC không thân thiện.
+彩盒|hộp in màu|color box|产品装彩盒。|Sản phẩm đựng hộp màu.
+不干胶|decal tự dính|self-adhesive|不干胶标签。|Nhãn tự dính.
+热转印标签|nhãn chuyển nhiệt|heat transfer label|衣服用热转印标签。|Quần áo dùng nhãn chuyển nhiệt.
+防伪标签|tem chống giả|anti-counterfeit label|贴防伪标签。|Dán tem chống giả.
+二维码|mã QR|QR code|包装上印二维码。|In mã QR lên bao bì.
+扫码溯源|quét mã truy xuất|scan to trace|扫码溯源产品。|Quét mã truy xuất sản phẩm.
+包装机|máy đóng gói|packaging machine|自动包装机。|Máy đóng gói tự động.
+封口机|máy hàn miệng túi|sealing machine|手动封口机。|Máy hàn miệng túi thủ công.
+打包机|máy đai thùng|strapping machine|纸箱用打包机。|Thùng dùng máy đai.
+打包带|dây đai|strapping band|PP打包带。|Dây đai PP.
+胶带机|máy dán băng keo|tape dispenser|封箱胶带机。|Máy dán băng keo thùng.
+封箱胶带|băng keo dán thùng|packing tape|透明封箱胶带。|Băng keo dán thùng trong.
+石油|dầu mỏ|petroleum|塑料来自石油。|Nhựa có nguồn gốc dầu mỏ.
+石化|hoá dầu|petrochemical|石化公司生产塑料原料。|Công ty hoá dầu sản xuất nguyên liệu nhựa.
+热塑性|nhựa nhiệt dẻo|thermoplastic|热塑性塑料可以回收。|Nhựa nhiệt dẻo tái chế được.
+热固性|nhựa nhiệt rắn|thermoset|热固性塑料不能再熔。|Nhựa nhiệt rắn không nấu chảy lại được.
+工程塑料|nhựa kỹ thuật|engineering plastics|尼龙是工程塑料。|Nylon là nhựa kỹ thuật.
+通用塑料|nhựa thông dụng|commodity plastics|PE和PP是通用塑料。|PE và PP là nhựa thông dụng.
+改性塑料|nhựa biến tính|modified plastics|加玻纤的改性塑料。|Nhựa biến tính thêm sợi thuỷ tinh.
+玻纤|sợi thuỷ tinh|glass fiber|加百分之三十玻纤。|Thêm 30% sợi thuỷ tinh.
+阻燃级|cấp chống cháy|flame-retardant grade|电器用阻燃级材料。|Thiết bị điện dùng vật liệu chống cháy.
+透明级|cấp trong suốt|transparent grade|透明级PP。|PP cấp trong.
+注塑级|cấp ép phun|injection grade|注塑级原料。|Nguyên liệu cấp ép phun.
+吹膜级|cấp thổi màng|film grade|吹膜级PE。|PE cấp thổi màng.
+牌号|mã hạt (grade)|grade number|这个原料什么牌号？|Nguyên liệu này mã gì?
+物性表|bảng thông số vật liệu|datasheet|发原料物性表。|Gửi bảng thông số nguyên liệu.
+塑料行情|thị trường nhựa|plastics market|今天塑料行情。|Thị trường nhựa hôm nay.
+吨价|giá mỗi tấn|price per ton|PP吨价一千一百美元。|PP giá 1.100 USD/tấn.
+进口原料|nguyên liệu nhập|imported resin|进口原料从泰国来。|Nguyên liệu nhập từ Thái Lan.
+沙特|Ả Rập Xê Út|Saudi Arabia|沙特的原料便宜。|Nguyên liệu Ả Rập rẻ.
+啤机|máy ép (tiếng Quảng)|injection machine (Cantonese)|啤机师傅调参数。|Thợ máy ép chỉnh thông số.
+啤工|công nhân đứng máy ép|machine operator (molding)|啤工看机器。|Công nhân trông máy ép.
+上模|lên khuôn|mount the mold|换产品要上模。|Đổi sản phẩm phải lên khuôn.
+下模|tháo khuôn|unmount the mold|下模保养。|Tháo khuôn bảo dưỡng.
+换模|thay khuôn|mold change|换模要一个小时。|Thay khuôn mất một giờ.
+吊模|cẩu khuôn|lift the mold|用行车吊模。|Dùng cầu trục cẩu khuôn.
+行车|cầu trục|overhead crane|车间有五吨行车。|Xưởng có cầu trục 5 tấn.
+模具架|kệ khuôn|mold rack|模具放模具架。|Khuôn để trên kệ khuôn.
+模具编号|mã khuôn|mold number|模具编号刻在模具上。|Mã khuôn khắc trên khuôn.
+防锈|chống gỉ|rust prevention|模具喷防锈油。|Khuôn phun dầu chống gỉ.
+抛光|đánh bóng|polishing|模具抛光。|Đánh bóng khuôn.
+咬花|tạo vân khuôn|texture etching|模具咬花。|Tạo vân bề mặt khuôn.
+镜面|bề mặt gương|mirror finish|镜面效果。|Hiệu ứng gương.
+磨砂|nhám mờ|frosted|磨砂表面。|Bề mặt nhám.
+喷油|phun sơn|spray painting|塑料件喷油。|Chi tiết nhựa phun sơn.
+超声波焊接|hàn siêu âm|ultrasonic welding|两个件超声波焊接。|Hai chi tiết hàn siêu âm.
+热熔|hàn nhiệt|heat staking|热熔铆接。|Tán nhiệt.
+组装线|chuyền lắp ráp|assembly line|塑料件送组装线。|Chi tiết nhựa đưa sang chuyền lắp ráp.
+首件确认|duyệt sản phẩm đầu|first-article approval|开机后做首件确认。|Chạy máy xong duyệt sản phẩm đầu.
+尺寸检验|kiểm tra kích thước|dimensional inspection|用卡尺做尺寸检验。|Dùng thước kẹp kiểm kích thước.
+千分尺|panme|micrometer|用千分尺测厚度。|Dùng panme đo độ dày.
+测厚仪|máy đo độ dày|thickness gauge|测厚仪测薄膜。|Máy đo độ dày đo màng.
+投影仪测量|đo bằng máy chiếu biên dạng|profile projector|小件用投影仪测量。|Chi tiết nhỏ đo bằng máy chiếu.
+三坐标|máy đo 3 chiều (CMM)|CMM|精密件用三坐标测量。|Chi tiết chính xác đo bằng CMM.
+装配测试|thử lắp ráp|assembly test|做装配测试。|Thử lắp ráp.
+跌落|rơi|drop|跌落测试一米五。|Thử rơi 1,5 m.
+老化测试|thử lão hoá|aging test|做紫外线老化测试。|Thử lão hoá UV.
+脆化|giòn hoá|embrittlement|老化后脆化。|Lão hoá rồi giòn hoá.
+气味测试|thử mùi|odor test|汽车塑料件做气味测试。|Chi tiết nhựa ô tô thử mùi.
+VOC|VOC (hợp chất hữu cơ dễ bay hơi)|VOC|测车内VOC。|Đo VOC trong xe.
+食品接触测试|thử tiếp xúc thực phẩm|food contact test|做食品接触测试。|Làm thử tiếp xúc thực phẩm.
+FDA认证|chứng nhận FDA|FDA compliance|美国要FDA认证。|Mỹ yêu cầu FDA.
+欧盟食品级|cấp thực phẩm EU|EU food grade|符合欧盟食品级。|Đạt cấp thực phẩm EU.
+塑料加工|gia công nhựa|plastics processing|越南塑料加工业发展快。|Ngành gia công nhựa VN phát triển nhanh.
+塑料行业|ngành nhựa|plastics industry|塑料行业竞争激烈。|Ngành nhựa cạnh tranh gay gắt.
+包装行业|ngành bao bì|packaging industry|包装行业需求大。|Ngành bao bì nhu cầu lớn.
+软包装|bao bì mềm|flexible packaging|软包装用复合膜。|Bao bì mềm dùng màng ghép.
+硬包装|bao bì cứng|rigid packaging|瓶子是硬包装。|Chai là bao bì cứng.
+包装材料|vật liệu bao bì|packaging materials|包装材料要环保。|Vật liệu bao bì phải thân thiện.
+包装设计师|nhà thiết kế bao bì|packaging designer|包装设计师改稿。|Nhà thiết kế bao bì sửa bản vẽ.
+包装测试|thử nghiệm bao bì|packaging test|做运输包装测试。|Thử nghiệm bao bì vận chuyển.
+ISTA测试|thử ISTA|ISTA test|出口美国做ISTA测试。|Xuất Mỹ thử ISTA.
+运输包装|bao bì vận chuyển|transport packaging|运输包装要结实。|Bao bì vận chuyển phải chắc.
+销售包装|bao bì bán lẻ|retail packaging|销售包装要好看。|Bao bì bán lẻ phải đẹp.
+过度包装|đóng gói quá mức|over-packaging|避免过度包装。|Tránh đóng gói quá mức.
+减量化|giảm lượng|reduction|包装减量化。|Giảm lượng bao bì.
+轻量化|nhẹ hoá|lightweighting|瓶子轻量化。|Nhẹ hoá chai.
+替代塑料|thay thế nhựa|plastic alternatives|用纸替代塑料。|Dùng giấy thay nhựa.
+纸塑|bột giấy đúc|molded pulp|纸塑包装。|Bao bì bột giấy đúc.
+甘蔗渣|bã mía|bagasse|甘蔗渣餐盒。|Hộp đựng từ bã mía.
+竹纤维餐具|đồ ăn sợi tre|bamboo fiber tableware|竹纤维餐具。|Đồ ăn bằng sợi tre.
+螺杆|trục vít|screw|螺杆磨损了。|Trục vít bị mòn.
+机筒|xi lanh (nòng)|barrel|机筒加热。|Gia nhiệt nòng.
+料斗|phễu cấp liệu|hopper|料斗加料。|Đổ nguyên liệu vào phễu.
+喷嘴|đầu phun|nozzle|喷嘴堵了。|Đầu phun bị tắc.
+合模|đóng khuôn|mold closing|合模速度。|Tốc độ đóng khuôn.
+顶出|đẩy sản phẩm|ejection|顶出行程。|Hành trình đẩy.
+模头|đầu khuôn đùn|die head|吹膜模头。|Đầu khuôn thổi màng.
+风环|vòng gió|air ring|风环冷却膜泡。|Vòng gió làm nguội bóng màng.
+牵引|kéo|haul-off|牵引速度。|Tốc độ kéo.
+收卷|cuộn thu|winding|自动收卷。|Cuộn thu tự động.
+电晕处理|xử lý corona|corona treatment|印刷前电晕处理。|Xử lý corona trước khi in.
+达因值|chỉ số dyne|dyne level|达因值要三十八以上。|Dyne phải trên 38.
+加热圈|vòng gia nhiệt|heater band|加热圈坏了。|Vòng gia nhiệt hỏng.
+温控表|đồng hồ điều nhiệt|temperature controller|温控表显示温度。|Đồng hồ hiển thị nhiệt độ.
+液压油|dầu thuỷ lực|hydraulic oil|换液压油。|Thay dầu thuỷ lực.
+油温|nhiệt độ dầu|oil temperature|油温太高。|Nhiệt dầu quá cao.
+伺服|servo|servo|伺服注塑机省电。|Máy ép servo tiết kiệm điện.
+节能注塑机|máy ép tiết kiệm điện|energy-saving injection machine|换节能注塑机。|Đổi máy ép tiết kiệm điện.
+全电动|toàn điện|all-electric|全电动注塑机精度高。|Máy ép toàn điện độ chính xác cao.
+安全门|cửa an toàn|safety gate|安全门打开机器停。|Mở cửa an toàn máy dừng.
+双手按钮|nút bấm hai tay|two-hand control|冲床用双手按钮。|Máy dập dùng nút bấm hai tay.
+烫伤|bỏng|burn|小心烫伤。|Cẩn thận bỏng.
+夹手|kẹp tay|pinch hand|注意别夹手。|Chú ý kẻo kẹp tay.
+我们想定做一批袋子|chúng tôi muốn đặt một lô túi|we'd like to order some bags|我们想定做一批袋子，印公司logo。|Chúng tôi muốn đặt một lô túi in logo công ty.
+装什么东西|đựng gì|what will it hold?|袋子装什么东西？|Túi đựng gì?
+承重多少|chịu được bao nhiêu|how much weight?|这个袋子承重多少？|Túi này chịu được bao nhiêu?
+要多厚|cần dày bao nhiêu|how thick?|袋子要多厚？|Túi cần dày bao nhiêu?
+透明还是有色|trong hay có màu|clear or colored?|透明还是有色？|Trong hay có màu?
+印几个颜色|in mấy màu|how many print colors?|印几个颜色？|In mấy màu?
+有样品吗|có mẫu không|do you have samples?|有类似的样品吗？|Có mẫu tương tự không?
+做个样看看|làm mẫu xem thử|make a sample to see|先做个样看看。|Làm mẫu xem thử trước.
+颜色要准|màu phải chuẩn|color must be accurate|logo颜色要准。|Màu logo phải chuẩn.
+印刷清晰|in rõ nét|clear printing|印刷要清晰。|In phải rõ nét.
+掉墨|bong mực|ink rub-off|印刷掉墨。|In bị bong mực.
+胶带测试|thử băng keo|tape test|做胶带测试看掉不掉墨。|Thử băng keo xem có bong mực không.
+封口不牢|hàn miệng không chắc|weak seal|封口不牢会漏。|Hàn miệng không chắc sẽ rò.
+破袋|rách túi|bag breakage|装货时破袋。|Đóng hàng bị rách túi.
+有异味|có mùi lạ|has an odor|袋子有异味。|Túi có mùi lạ.
+粘连|dính nhau|blocking|薄膜粘连打不开。|Màng dính nhau mở không ra.
+静电吸灰|tĩnh điện hút bụi|static dust attraction|塑料静电吸灰。|Nhựa tĩnh điện hút bụi.
+塑料凳|ghế đẩu nhựa|plastic stool|路边摊的塑料凳。|Ghế đẩu nhựa quán vỉa hè.
+塑料水管|ống nước nhựa|plastic water hose|花园用塑料水管。|Vườn dùng ống nước nhựa.
+塑料花盆|chậu nhựa|plastic flower pot|塑料花盆便宜。|Chậu nhựa rẻ.
+收纳箱|thùng đựng đồ|storage box|塑料收纳箱。|Thùng đựng đồ nhựa.
+保鲜盒|hộp giữ tươi|food storage container|塑料保鲜盒。|Hộp giữ tươi nhựa.
+水杯|cốc nước|water cup|塑料水杯。|Cốc nước nhựa.
+水壶|bình nước|water bottle|运动水壶。|Bình nước thể thao.
+脸盆|chậu rửa mặt|wash basin|塑料脸盆。|Chậu nhựa.
+垃圾桶|thùng rác|trash can|分类垃圾桶。|Thùng rác phân loại.
+扫把|chổi|broom|塑料扫把。|Chổi nhựa.
+拖把|cây lau nhà|mop|拖把桶。|Xô lau nhà.
+雨衣|áo mưa|raincoat|越南摩托车雨衣。|Áo mưa xe máy VN.
+文件袋|túi đựng hồ sơ|document bag|塑料文件袋。|Túi hồ sơ nhựa.
+笔筒|ống cắm bút|pen holder|塑料笔筒。|Ống cắm bút nhựa.
+手机壳|ốp điện thoại|phone case|TPU手机壳。|Ốp TPU.
+插头|phích cắm|plug|插头外壳是塑料。|Vỏ phích cắm là nhựa.
+电线外皮|vỏ dây điện|cable sheath|电线外皮是PVC。|Vỏ dây điện là PVC.
+塑料厂老板|chủ xưởng nhựa|plastics factory owner|塑料厂老板来越南投资。|Chủ xưởng nhựa sang VN đầu tư.
+设备投资|đầu tư thiết bị|equipment investment|设备投资很大。|Đầu tư thiết bị rất lớn.
+二手注塑机|máy ép cũ|used injection machine|买二手注塑机省钱。|Mua máy ép cũ tiết kiệm.
+产能利用率|công suất sử dụng|capacity utilization|产能利用率八成。|Công suất sử dụng 80%.
+三班倒|ba ca luân phiên|three shifts|注塑车间三班倒。|Xưởng ép ba ca.
+连续生产|sản xuất liên tục|continuous production|吹膜要连续生产。|Thổi màng phải sản xuất liên tục.
+开机损耗|hao hụt khi khởi động|startup waste|开机损耗比较大。|Hao hụt khởi máy khá lớn.
+换色|đổi màu|color change|换色要清机。|Đổi màu phải rửa máy.
+清机料|nhựa rửa máy|purging compound|用清机料洗螺杆。|Dùng nhựa rửa máy làm sạch trục vít.
+杂色|lẫn màu|color contamination|换色没洗干净有杂色。|Đổi màu chưa sạch bị lẫn màu.
+色板|tấm mẫu màu|color plaque|做色板给客户确认。|Làm tấm màu cho khách duyệt.
+混料机|máy trộn nguyên liệu|mixer|原料和色母在混料机里混。|Trộn nguyên liệu và hạt màu trong máy trộn.
+称料|cân nguyên liệu|weigh materials|每批称料要记录。|Mỗi mẻ cân nguyên liệu phải ghi lại.
+物料编码|mã vật tư|material code|每种原料有物料编码。|Mỗi nguyên liệu có mã vật tư.
+批号管理|quản lý số lô|lot control|原料批号管理。|Quản lý số lô nguyên liệu.
+热塑性弹性体|TPE|thermoplastic elastomer|牙刷柄用热塑性弹性体。|Cán bàn chải dùng TPE.
+聚甲醛|POM|polyoxymethylene|齿轮用聚甲醛。|Bánh răng dùng POM.
+聚酰胺|polyamide|polyamide|聚酰胺就是尼龙。|Polyamide chính là nylon.
+聚四氟乙烯|PTFE (Teflon)|PTFE|不粘锅涂层是聚四氟乙烯。|Lớp chống dính chảo là PTFE.
+天然橡胶|cao su thiên nhiên|natural rubber|越南出口天然橡胶。|VN xuất khẩu cao su thiên nhiên.
+合成橡胶|cao su tổng hợp|synthetic rubber|轮胎用合成橡胶。|Lốp dùng cao su tổng hợp.
+邵氏硬度|độ cứng Shore|Shore hardness|邵氏硬度六十A。|Độ cứng Shore 60A.
+浮水|nổi trên nước|float|PP和PE浮水。|PP và PE nổi trên nước.
+燃烧鉴别|nhận biết bằng đốt|burn identification|用燃烧鉴别塑料。|Nhận biết nhựa bằng cách đốt.
+模具厂|xưởng khuôn|mold shop|找模具厂开模。|Tìm xưởng khuôn làm khuôn.
+模具设计|thiết kế khuôn|mold design|模具设计要两周。|Thiết kế khuôn mất hai tuần.
+产品图纸|bản vẽ sản phẩm|product drawing|客户提供产品图纸。|Khách cung cấp bản vẽ sản phẩm.
+三维图|bản vẽ 3D|3D drawing|发三维图给模具厂。|Gửi bản vẽ 3D cho xưởng khuôn.
+二维图|bản vẽ 2D|2D drawing|二维图标公差。|Bản vẽ 2D ghi dung sai.
+手板|mẫu thử (prototype)|prototype|先做手板确认结构。|Làm prototype xác nhận kết cấu trước.
+3D打印|in 3D|3D printing|手板用3D打印。|Prototype dùng in 3D.
+数控加工|gia công CNC|CNC machining|模具数控加工。|Khuôn gia công CNC.
+电火花|gia công tia lửa điện (EDM)|EDM|细小部位用电火花。|Chỗ nhỏ dùng EDM.
+线切割|cắt dây|wire cutting|线切割加工。|Gia công cắt dây.
+钳工|thợ nguội|fitter|钳工装配模具。|Thợ nguội lắp khuôn.
+模架|khung khuôn|mold base|标准模架。|Khung khuôn tiêu chuẩn.
+镶件|chi tiết chèn khuôn|insert|模具镶件。|Chi tiết chèn khuôn.
+滑块|con trượt|slider|侧孔用滑块。|Lỗ hông dùng con trượt.
+斜顶|lifter|lifter|倒扣用斜顶。|Undercut dùng lifter.
+倒扣|undercut|undercut|产品有倒扣。|Sản phẩm có undercut.
+拔模斜度|độ côn thoát khuôn|draft angle|拔模斜度一度。|Độ côn 1 độ.
+排气|thoát khí|venting|模具排气不好。|Khuôn thoát khí kém.
+冷却水路|đường nước làm mát|cooling channel|设计冷却水路。|Thiết kế đường nước làm mát.
+T1试模|thử khuôn lần 1 (T1)|T1 trial|T1试模样品。|Mẫu thử khuôn T1.
+模具验收|nghiệm thu khuôn|mold acceptance|模具验收合格。|Nghiệm thu khuôn đạt.
+模具归属|quyền sở hữu khuôn|mold ownership|模具归属客户。|Khuôn thuộc sở hữu khách.
+海天|Haitian (hãng máy ép)|Haitian|海天注塑机很常见。|Máy ép Haitian rất phổ biến.
+塑料协会|hiệp hội nhựa|plastics association|越南塑料协会。|Hiệp hội Nhựa Việt Nam.
+塑料展|triển lãm nhựa|plastics exhibition|胡志明市塑料展。|Triển lãm nhựa TP.HCM.
+橡塑展|triển lãm cao su nhựa|Chinaplas|中国国际橡塑展。|Triển lãm Chinaplas.
+设备供应商|nhà cung cấp thiết bị|equipment supplier|找设备供应商报价。|Tìm NCC thiết bị báo giá.
+售后工程师|kỹ sư hậu mãi|service engineer|售后工程师来调机。|Kỹ sư hậu mãi đến chỉnh máy.
+安装调试|lắp đặt chạy thử|installation and commissioning|新机器安装调试。|Lắp đặt chạy thử máy mới.
+保修期|thời hạn bảo hành|warranty period|保修期一年。|Bảo hành một năm.
+易损件|linh kiện hao mòn|wear parts|易损件要备库存。|Linh kiện hao mòn phải dự trữ.
+配件|phụ kiện; linh kiện|spare parts|配件从中国寄。|Linh kiện gửi từ TQ.
+停机损失|thiệt hại dừng máy|downtime loss|停机损失很大。|Thiệt hại dừng máy rất lớn.
+塑料制品厂|xưởng sản phẩm nhựa|plastic products factory|塑料制品厂招工。|Xưởng sản phẩm nhựa tuyển công nhân.
+吹膜工|thợ thổi màng|film blowing operator|吹膜工要会调膜泡。|Thợ thổi màng phải biết chỉnh bóng.
+印刷工|thợ in|printer operator|印刷工调色。|Thợ in chỉnh màu.
+制袋工|thợ làm túi|bag maker|制袋工看机器。|Thợ làm túi trông máy.
+质检员|nhân viên kiểm tra chất lượng|QC inspector|质检员抽检袋子。|Nhân viên QC kiểm túi.
+打包工|công nhân đóng gói|packer|打包工装箱。|Công nhân đóng gói đóng thùng.
+仓管员|thủ kho|warehouse clerk|仓管员发料。|Thủ kho xuất liệu.
+叉车工|tài xế xe nâng|forklift driver|叉车工搬原料。|Tài xế xe nâng chở nguyên liệu.
+工艺工程师|kỹ sư quy trình|process engineer|工艺工程师优化周期。|Kỹ sư quy trình tối ưu chu kỳ.
+模具工程师|kỹ sư khuôn|mold engineer|模具工程师改模。|Kỹ sư khuôn sửa khuôn.
+袋子太薄|túi mỏng quá|bag too thin|袋子太薄，容易破。|Túi mỏng quá, dễ rách.
+加厚|làm dày thêm|thicken|能不能加厚一点？|Làm dày thêm chút được không?
+减薄|làm mỏng đi|reduce thickness|减薄可以降成本。|Làm mỏng có thể giảm chi phí.
+省料|tiết kiệm nguyên liệu|save material|改设计可以省料。|Đổi thiết kế có thể tiết kiệm nguyên liệu.
+重量偏差|sai lệch trọng lượng|weight deviation|每个产品重量偏差。|Sai lệch trọng lượng mỗi sản phẩm.
+单重|trọng lượng đơn chiếc|unit weight|产品单重二十克。|Trọng lượng mỗi chiếc 20 g.
+一模几出|một khuôn ra mấy cái|cavities per mold|这个模具一模几出？|Khuôn này một lần ra mấy cái?
+日产能|năng lực ngày|daily capacity|一台机日产能一万个。|Một máy mỗi ngày 10.000 cái.
+报价公式|công thức báo giá|pricing formula|塑料件报价公式。|Công thức báo giá chi tiết nhựa.
+加工费每小时|phí gia công mỗi giờ|machine hour rate|注塑加工费每小时。|Phí ép mỗi giờ.
+利润加成|cộng lợi nhuận|profit markup|成本加百分之十五利润加成。|Giá vốn cộng 15% lợi nhuận.
+包装运费|phí đóng gói vận chuyển|packing and freight|另加包装运费。|Cộng thêm phí đóng gói vận chuyển.
+原料涨价调价|điều chỉnh giá theo nguyên liệu|price adjustment for resin|原料涨价调价机制。|Cơ chế điều chỉnh giá theo nguyên liệu.
+季度调价|điều chỉnh giá theo quý|quarterly price adjustment|每季度调价一次。|Mỗi quý điều chỉnh giá một lần.
+塑料垃圾|rác nhựa|plastic waste (litter)|海滩上有很多塑料垃圾。|Bãi biển có nhiều rác nhựa.
+海洋污染|ô nhiễm đại dương|ocean pollution|塑料造成海洋污染。|Nhựa gây ô nhiễm đại dương.
+焚烧|đốt rác|incineration|塑料焚烧会产生二噁英。|Đốt nhựa sinh ra dioxin.
+填埋|chôn lấp|landfill|塑料填埋几百年不降解。|Chôn lấp nhựa hàng trăm năm không phân huỷ.
+降解时间|thời gian phân huỷ|degradation time|塑料袋降解时间很长。|Túi nilon phân huỷ rất lâu.
+环保袋|túi thân thiện môi trường|eco bag|带环保袋购物。|Mang túi thân thiện đi mua sắm.
+帆布袋|túi vải canvas|canvas tote|帆布袋很流行。|Túi canvas rất thịnh.
+纸袋|túi giấy|paper bag|改用纸袋。|Đổi sang túi giấy.
+牛皮纸|giấy kraft|kraft paper|牛皮纸袋。|Túi giấy kraft.
+淋膜纸|giấy tráng màng|PE-coated paper|纸杯用淋膜纸。|Cốc giấy dùng giấy tráng màng.
+纸杯|cốc giấy|paper cup|一次性纸杯。|Cốc giấy dùng một lần.
+绿色包装|bao bì xanh|green packaging|推广绿色包装。|Thúc đẩy bao bì xanh.
+可持续包装|bao bì bền vững|sustainable packaging|品牌要求可持续包装。|Nhãn hàng yêu cầu bao bì bền vững.
+包装回收|thu hồi bao bì|packaging recovery|建立包装回收体系。|Xây dựng hệ thống thu hồi bao bì.
+押金制度|chế độ đặt cọc vỏ chai|deposit return scheme|瓶子押金制度。|Chế độ đặt cọc vỏ chai.
+塑料托架|giá đỡ nhựa|plastic bracket|电器里的塑料托架。|Giá đỡ nhựa trong thiết bị điện.
+卡扣|khớp gài|snap fit|塑料卡扣设计。|Thiết kế khớp gài nhựa.
+螺丝柱|trụ bắt vít|screw boss|螺丝柱开裂。|Trụ bắt vít bị nứt.
+加强筋|gân tăng cứng|rib (reinforcement)|加加强筋提高强度。|Thêm gân tăng cứng.
+壁厚均匀|thành dày đều|uniform wall thickness|设计要壁厚均匀。|Thiết kế phải dày đều.
+圆角|bo góc|fillet; rounded corner|锐角改成圆角。|Góc nhọn đổi thành bo góc.
+嵌件注塑|ép phun có chèn|insert molding|金属嵌件注塑。|Ép phun chèn kim loại.
+双色注塑|ép phun hai màu|two-shot molding|牙刷用双色注塑。|Bàn chải ép hai màu.
+包胶|bọc nhựa mềm|overmolding|手柄包胶。|Tay cầm bọc nhựa mềm.
+气辅注塑|ép phun hỗ trợ khí|gas-assisted molding|厚件用气辅注塑。|Chi tiết dày dùng ép hỗ trợ khí.
+微发泡|vi tạo bọt|microcellular foaming|微发泡减轻重量。|Vi tạo bọt giảm trọng lượng.
+模内贴标|dán nhãn trong khuôn (IML)|in-mold labeling|冰淇淋盒用模内贴标。|Hộp kem dùng dán nhãn trong khuôn.
+模内装饰|trang trí trong khuôn (IMD)|in-mold decoration|家电面板用模内装饰。|Mặt điện máy dùng IMD.
+产品外观|ngoại quan sản phẩm|product appearance|产品外观要求高。|Yêu cầu ngoại quan sản phẩm cao.
+划痕|vết xước|scratch mark|表面有划痕。|Bề mặt có vết xước.
+脏点|chấm bẩn|dirt spot|产品有脏点。|Sản phẩm có chấm bẩn.
+水纹|vân nước|water ripple|透明件有水纹。|Chi tiết trong có vân nước.
+变色|đổi màu|discoloration|高温变色。|Nhiệt cao đổi màu.
+飞边|bavia (ba via)|flash (burr)|修飞边。|Gọt bavia.
+去毛刺|gọt ba via|deburring|去毛刺工序。|Công đoạn gọt ba via.
+二次加工|gia công lần hai|secondary processing|注塑后二次加工。|Ép xong gia công lần hai.
+钻孔|khoan lỗ|drilling|塑料件钻孔。|Khoan lỗ chi tiết nhựa.
+攻牙|ta rô|tapping|螺丝孔攻牙。|Ta rô lỗ vít.
+包装方式要求|yêu cầu cách đóng gói|packing requirements|按客户包装方式要求。|Theo yêu cầu đóng gói của khách.
+隔板|tấm ngăn|divider|箱子里加隔板防刮。|Thùng thêm tấm ngăn chống xước.
+PE袋单独包装|đóng túi PE riêng từng cái|individually poly-bagged|每个产品PE袋单独包装。|Mỗi sản phẩm đóng túi PE riêng.
+农膜|màng nông nghiệp|agricultural film|大棚用农膜。|Nhà kính dùng màng nông nghiệp.
+地膜|màng phủ đất|mulch film|种菜铺地膜。|Trồng rau phủ màng.
+大棚|nhà kính|greenhouse|塑料大棚。|Nhà kính nhựa.
+医用塑料|nhựa y tế|medical plastics|输液管用医用塑料。|Ống truyền dịch dùng nhựa y tế.
+注射器|ống tiêm|syringe|一次性注射器。|Ống tiêm dùng một lần.
+输液袋|túi truyền dịch|IV bag|输液袋用PVC或PP。|Túi truyền dịch dùng PVC hoặc PP.
+无尘车间|xưởng phòng sạch|cleanroom workshop|医用产品在无尘车间生产。|SP y tế sản xuất trong phòng sạch.
+环氧乙烷灭菌|tiệt trùng EO|EO sterilization|医疗器械环氧乙烷灭菌。|Thiết bị y tế tiệt trùng EO.
+建筑塑料|nhựa xây dựng|construction plastics|塑钢门窗是建筑塑料。|Cửa nhựa lõi thép là nhựa xây dựng.
+保温材料|vật liệu cách nhiệt|insulation material|聚苯板保温材料。|Tấm EPS cách nhiệt.
+防水卷材|màng chống thấm|waterproof membrane|屋顶防水卷材。|Màng chống thấm mái.
+电缆料|hạt nhựa dây cáp|cable compound|电缆料要阻燃。|Hạt cáp phải chống cháy.
+光伏背板|tấm nền pin mặt trời|PV backsheet|光伏背板用氟膜。|Tấm nền pin dùng màng flo.
+塑料周转箱|thùng nhựa luân chuyển|plastic tote|工厂用塑料周转箱。|Nhà máy dùng thùng nhựa luân chuyển.
+物流箱|thùng logistics|logistics crate|可折叠物流箱。|Thùng logistics gấp được.
+折叠箱|thùng gấp|foldable crate|折叠箱节省空间。|Thùng gấp tiết kiệm chỗ.
+中空板|tấm nhựa rỗng (format)|corrugated plastic sheet|中空板做隔板。|Tấm format làm vách ngăn.
+防静电箱|thùng chống tĩnh điện|ESD bin|电子件用防静电箱。|Linh kiện điện tử dùng thùng chống tĩnh điện.
+吸塑托盘|khay hút định hình|thermoformed tray|电子件放吸塑托盘。|Linh kiện để khay định hình.
+防潮袋|túi chống ẩm|moisture barrier bag|电子产品用防潮袋。|Hàng điện tử dùng túi chống ẩm.
+屏蔽袋|túi chống tĩnh điện|static shielding bag|主板装屏蔽袋。|Bo mạch đựng túi chống tĩnh điện.
+气柱袋|túi khí cột|air column bag|手机用气柱袋保护。|Điện thoại bảo vệ bằng túi khí cột.
+快递袋|túi gói hàng chuyển phát|courier bag|电商用快递袋。|TMĐT dùng túi gói hàng.
+易撕口|vết xé dễ mở|easy-tear notch|袋子有易撕口。|Túi có vết xé dễ mở.
