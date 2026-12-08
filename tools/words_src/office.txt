@@ -1,0 +1,500 @@
+公司|công ty|company|我们公司在胡志明市。|Công ty chúng tôi ở TP.HCM.
+办公室|văn phòng|office|办公室在二楼。|Văn phòng ở tầng hai.
+同事|đồng nghiệp|colleague|这是我的同事小王。|Đây là đồng nghiệp tôi, Tiểu Vương.
+上司|cấp trên|superior; boss|我要问一下上司。|Tôi phải hỏi cấp trên.
+下属|cấp dưới|subordinate|他有十个下属。|Anh ấy có 10 cấp dưới.
+经理|quản lý; trưởng phòng|manager|经理今天出差了。|Hôm nay trưởng phòng đi công tác.
+助理|trợ lý|assistant|我是经理助理。|Tôi là trợ lý giám đốc.
+秘书|thư ký|secretary|秘书安排会议。|Thư ký sắp xếp cuộc họp.
+董事长|chủ tịch HĐQT|chairman|董事长下个月来越南。|Chủ tịch tháng sau sang Việt Nam.
+副总|phó tổng|vice president|副总负责生产。|Phó tổng phụ trách sản xuất.
+职位|chức vụ|position|你的职位是什么？|Chức vụ của bạn là gì?
+职员|nhân viên văn phòng|staff; clerk|公司有五十个职员。|Công ty có 50 nhân viên văn phòng.
+新同事|đồng nghiệp mới|new colleague|欢迎新同事。|Chào mừng đồng nghiệp mới.
+入职|vào làm|join a company|我上个月刚入职。|Tôi mới vào làm tháng trước.
+离职|nghỉ việc|leave a job|她下个月离职。|Tháng sau cô ấy nghỉ việc.
+面试|phỏng vấn|interview|明天上午面试。|Sáng mai phỏng vấn.
+简历|sơ yếu lý lịch (CV)|resume|请发简历到邮箱。|Gửi CV vào email.
+应聘|ứng tuyển|apply for a job|我来应聘翻译。|Tôi đến ứng tuyển phiên dịch.
+招聘|tuyển dụng|recruit|公司在招聘会计。|Công ty đang tuyển kế toán.
+工作经验|kinh nghiệm làm việc|work experience|你有几年工作经验？|Bạn có mấy năm kinh nghiệm?
+学历|trình độ học vấn|education background|学历要求大学本科。|Yêu cầu đại học.
+待遇|đãi ngộ|pay and benefits|待遇怎么样？|Đãi ngộ thế nào?
+薪水|lương|salary|薪水每月发一次。|Lương phát mỗi tháng một lần.
+升职|thăng chức|get promoted|他今年升职了。|Năm nay anh ấy được thăng chức.
+加薪|tăng lương|get a raise|表现好就加薪。|Làm tốt thì tăng lương.
+调动|điều chuyển công tác|transfer|他调动到河内分公司。|Anh ấy chuyển ra chi nhánh Hà Nội.
+分公司|chi nhánh|branch office|分公司在河内。|Chi nhánh ở Hà Nội.
+子公司|công ty con|subsidiary|这是我们的子公司。|Đây là công ty con của chúng tôi.
+母公司|công ty mẹ|parent company|母公司在中国。|Công ty mẹ ở Trung Quốc.
+集团|tập đoàn|group (corporation)|集团有十个工厂。|Tập đoàn có 10 nhà máy.
+上班|đi làm|go to work|我八点上班。|Tôi đi làm lúc 8 giờ.
+上班时间|giờ làm việc|working hours|上班时间不要聊天。|Giờ làm đừng tán gẫu.
+周末|cuối tuần|weekend|周末休息。|Cuối tuần nghỉ.
+病假|nghỉ ốm|sick leave|她请了三天病假。|Cô ấy xin nghỉ ốm ba ngày.
+事假|nghỉ việc riêng|personal leave|事假没有工资。|Nghỉ việc riêng không lương.
+产假|nghỉ thai sản|maternity leave|越南产假是六个月。|Nghỉ thai sản ở VN là 6 tháng.
+婚假|nghỉ cưới|marriage leave|下个月请婚假。|Tháng sau xin nghỉ cưới.
+请假条|đơn xin nghỉ|leave note|写个请假条给主管。|Viết đơn xin nghỉ cho chủ quản.
+会议室|phòng họp|meeting room|会议室已经订好了。|Phòng họp đã đặt rồi.
+预订|đặt trước|reserve|预订会议室。|Đặt phòng họp.
+议程|chương trình nghị sự|agenda|会议议程发给大家。|Gửi agenda cho mọi người.
+主持|chủ trì|chair; host|今天的会议由我主持。|Cuộc họp hôm nay do tôi chủ trì.
+发言|phát biểu|speak (at a meeting)|请大家轮流发言。|Mời mọi người lần lượt phát biểu.
+决议|nghị quyết; quyết định|resolution|会议做出决议。|Cuộc họp đưa ra quyết định.
+任务|nhiệm vụ|task|这个任务交给你。|Nhiệm vụ này giao cho bạn.
+分配任务|phân công nhiệm vụ|assign tasks|经理在分配任务。|Quản lý đang phân công.
+完成任务|hoàn thành nhiệm vụ|complete a task|按时完成任务。|Hoàn thành nhiệm vụ đúng hạn.
+项目|dự án|project|这个项目很重要。|Dự án này rất quan trọng.
+项目经理|quản lý dự án|project manager|项目经理每周汇报。|Quản lý dự án báo cáo hàng tuần.
+计划|kế hoạch|plan|先做个计划。|Lập kế hoạch trước.
+安排时间|sắp xếp thời gian|schedule time|我安排一下时间。|Tôi sắp xếp thời gian.
+日程|lịch làm việc|schedule|今天日程很满。|Lịch hôm nay kín.
+忙|bận|busy|我今天很忙。|Hôm nay tôi rất bận.
+有空|rảnh|free (time)|你下午有空吗？|Chiều bạn rảnh không?
+电脑|máy tính|computer|电脑坏了。|Máy tính hỏng rồi.
+打印机|máy in|printer|打印机没纸了。|Máy in hết giấy.
+复印机|máy photo|photocopier|复印机卡纸了。|Máy photo kẹt giấy.
+投影仪|máy chiếu|projector|会议室的投影仪坏了。|Máy chiếu phòng họp hỏng.
+网络|mạng|network; internet|网络很慢。|Mạng rất chậm.
+无线网|wifi|Wi-Fi|无线网密码是多少？|Mật khẩu wifi là gì?
+邮箱|hộp thư|mailbox|请查一下邮箱。|Kiểm tra hộp thư nhé.
+文件夹|thư mục; bìa hồ sơ|folder|文件放在共享文件夹。|Tài liệu để trong thư mục chung.
+共享|chia sẻ|share|把文件共享给我。|Chia sẻ tài liệu cho tôi.
+幻灯片|slide trình chiếu|slides|准备十页幻灯片。|Chuẩn bị 10 trang slide.
+文具|văn phòng phẩm|stationery|文具在柜子里。|Văn phòng phẩm trong tủ.
+订书机|máy bấm ghim|stapler|借一下订书机。|Cho mượn cái bấm ghim.
+文件柜|tủ hồ sơ|filing cabinet|合同放在文件柜。|Hợp đồng để trong tủ hồ sơ.
+白板|bảng trắng|whiteboard|写在白板上。|Viết lên bảng trắng.
+前台|lễ tân|reception|客人到了请在前台登记。|Khách đến xin đăng ký ở lễ tân.
+行政部|phòng hành chính|administration department|行政部负责订机票。|Phòng hành chính phụ trách đặt vé máy bay.
+销售部|phòng kinh doanh|sales department|销售部开会了。|Phòng kinh doanh đang họp.
+品管部|phòng quản lý chất lượng|QA department|品管部有二十人。|Phòng QC có 20 người.
+仓储部|phòng kho vận|warehouse department|仓储部要盘点。|Phòng kho phải kiểm kê.
+信息部|phòng IT|IT department|电脑问题找信息部。|Vấn đề máy tính tìm phòng IT.
+法务|pháp chế|legal affairs|合同要法务审核。|Hợp đồng phải pháp chế duyệt.
+会计|kế toán|accountant; accounting|会计在算工资。|Kế toán đang tính lương.
+出纳|thủ quỹ|cashier|报销找出纳拿钱。|Thanh toán tìm thủ quỹ lấy tiền.
+报销|thanh toán chi phí|reimburse|出差费用可以报销。|Chi phí công tác được thanh toán.
+报销单|phiếu thanh toán chi phí|expense claim form|报销单附发票。|Phiếu thanh toán kèm hoá đơn.
+借款|tạm ứng|cash advance|出差前可以借款。|Trước đi công tác có thể tạm ứng.
+差旅费|công tác phí|travel expenses|差旅费有标准。|Công tác phí có định mức.
+机票|vé máy bay|plane ticket|帮我订明天的机票。|Đặt giúp tôi vé máy bay ngày mai.
+签证|visa|visa|中国同事要办签证。|Đồng nghiệp TQ phải làm visa.
+工作许可|giấy phép lao động|work permit|外国人要有工作许可。|Người nước ngoài phải có giấy phép lao động.
+护照|hộ chiếu|passport|护照复印件给人事。|Bản sao hộ chiếu nộp nhân sự.
+翻译稿|bản dịch|translation draft|翻译稿明天交。|Mai nộp bản dịch.
+口译|phiên dịch nói|interpreting|会议需要口译。|Cuộc họp cần phiên dịch.
+笔译|biên dịch|written translation|笔译按字数算钱。|Biên dịch tính tiền theo số chữ.
+双语|song ngữ|bilingual|文件要做双语版。|Tài liệu phải làm song ngữ.
+沟通能力|khả năng giao tiếp|communication skills|这个职位要求沟通能力强。|Vị trí này cần giao tiếp tốt.
+团队合作|làm việc nhóm|teamwork|团队合作很重要。|Làm việc nhóm rất quan trọng.
+执行力|năng lực thực thi|execution|他的执行力很强。|Năng lực thực thi của anh ấy rất mạnh.
+工作态度|thái độ làm việc|work attitude|工作态度认真。|Thái độ làm việc nghiêm túc.
+主动|chủ động|proactive|工作要主动一点。|Làm việc phải chủ động hơn.
+准时上班|đi làm đúng giờ|be punctual|每天准时上班。|Ngày nào cũng đi làm đúng giờ.
+效率高|hiệu suất cao|efficient|她工作效率高。|Cô ấy làm việc hiệu quả.
+压力|áp lực|pressure; stress|最近工作压力很大。|Dạo này áp lực công việc lớn.
+加班到很晚|tăng ca đến khuya|work late|昨天加班到很晚。|Hôm qua tăng ca đến khuya.
+休息一下|nghỉ một chút|take a break|累了就休息一下。|Mệt thì nghỉ chút.
+茶水间|phòng pha trà|pantry|茶水间有咖啡。|Phòng pha trà có cà phê.
+下午茶|tiệc trà chiều|afternoon tea|周五有下午茶。|Thứ Sáu có tiệc trà chiều.
+聚餐|ăn liên hoan|team dinner|月底部门聚餐。|Cuối tháng phòng đi liên hoan.
+年会|tiệc tất niên|annual party|年会有抽奖。|Tiệc tất niên có bốc thăm.
+团建|team building|team building|周末去海边团建。|Cuối tuần đi biển team building.
+生日会|tiệc sinh nhật|birthday party|每月给员工办生日会。|Mỗi tháng tổ chức sinh nhật cho nhân viên.
+请吃饭|mời ăn cơm|treat to dinner|我请你吃饭。|Tôi mời bạn ăn cơm.
+寒暄|chào hỏi xã giao|small talk|开会前寒暄几句。|Trước họp chào hỏi vài câu.
+早上好|chào buổi sáng|good morning|早上好，今天辛苦了。|Chào buổi sáng, hôm nay vất vả rồi.
+再见|tạm biệt|goodbye|明天见，再见！|Mai gặp, tạm biệt!
+慢走|đi cẩn thận nhé|take care (on leaving)|您慢走。|Anh đi cẩn thận nhé.
+打扰了|làm phiền rồi|sorry to bother|打扰了，请问经理在吗？|Làm phiền, xin hỏi trưởng phòng có ở đây không?
+没关系|không sao|it's OK|没关系，下次注意。|Không sao, lần sau chú ý.
+不客气|không có gì|you're welcome|不客气，应该的。|Không có gì, việc nên làm.
+请稍等|xin chờ một lát|please wait a moment|请稍等，我查一下。|Xin chờ chút, tôi kiểm tra.
+麻烦了|phiền anh/chị rồi|thanks for the trouble|麻烦了，谢谢。|Phiền anh rồi, cảm ơn.
+请进|mời vào|come in|请进，请坐。|Mời vào, mời ngồi.
+请坐|mời ngồi|please sit|请坐，喝杯茶。|Mời ngồi, uống tách trà.
+喝茶|uống trà|drink tea|先喝茶再谈。|Uống trà rồi hãy bàn.
+公司制度|chế độ công ty|company policy|新员工要学习公司制度。|Nhân viên mới phải học chế độ công ty.
+规章制度|nội quy quy chế|rules and regulations|遵守规章制度。|Tuân thủ nội quy quy chế.
+流程图|lưu đồ|flowchart|画个流程图说明。|Vẽ lưu đồ giải thích.
+组织架构|cơ cấu tổ chức|organizational structure|看一下公司的组织架构。|Xem cơ cấu tổ chức công ty.
+汇报关系|quan hệ báo cáo|reporting line|你的汇报关系是谁？|Bạn báo cáo cho ai?
+职责|chức trách|duties|每个岗位都有职责说明。|Mỗi vị trí có mô tả chức trách.
+岗位|vị trí công việc|post; position|这个岗位还空着。|Vị trí này còn trống.
+授权书|giấy uỷ quyền|power of attorney|我有总经理的授权书。|Tôi có giấy uỷ quyền của TGĐ.
+签字权|quyền ký|signing authority|只有经理有签字权。|Chỉ quản lý có quyền ký.
+印章|con dấu|seal; stamp|印章由行政保管。|Con dấu do hành chính giữ.
+公文|công văn|official document|收到政府的公文。|Nhận công văn của chính quyền.
+公函|thư công|official letter|发一封公函给客户。|Gửi thư công cho khách.
+备忘录|bản ghi nhớ|memo|写个备忘录给各部门。|Viết bản ghi nhớ gửi các phòng.
+签呈|tờ trình|request memo|写签呈给老板批。|Viết tờ trình cho sếp duyệt.
+驳回|bác bỏ|reject|申请被驳回了。|Đơn bị bác.
+流程审批|duyệt theo quy trình|approval workflow|报销走流程审批。|Thanh toán đi duyệt quy trình.
+登录|đăng nhập|log in|用工号登录系统。|Đăng nhập hệ thống bằng mã số NV.
+退出|thoát|log out|下班要退出系统。|Tan làm phải thoát hệ thống.
+保存|lưu|save|记得保存文件。|Nhớ lưu file.
+删除|xoá|delete|不要删除这个文件。|Đừng xoá file này.
+收件人|người nhận|recipient|收件人写错了。|Ghi sai người nhận.
+主题|tiêu đề|subject|邮件主题要写清楚。|Tiêu đề email phải rõ ràng.
+正文|nội dung chính|body text|正文简单明了。|Nội dung ngắn gọn rõ ràng.
+签名|chữ ký|signature|邮件下面加签名。|Thêm chữ ký dưới email.
+群聊|chat nhóm|group chat|发到工作群聊里。|Gửi vào nhóm chat công việc.
+通知大家|thông báo mọi người|notify everyone|请通知大家明天放假。|Báo mọi người mai được nghỉ.
+在线会议|họp trực tuyến|online meeting|下午有在线会议。|Chiều có họp online.
+静音|tắt tiếng|mute|不说话请静音。|Không nói thì tắt mic.
+共享屏幕|chia sẻ màn hình|share screen|我共享一下屏幕。|Tôi chia sẻ màn hình.
+听得到吗|nghe được không|can you hear me?|喂，听得到吗？|Alô, nghe được không?
+信号不好|sóng yếu|bad signal|信号不好，我再打给你。|Sóng yếu, tôi gọi lại.
+打错了|gọi nhầm|wrong number|对不起，打错了。|Xin lỗi, gọi nhầm.
+留言|để lại lời nhắn|leave a message|他不在，可以留言吗？|Anh ấy không có, để lại lời nhắn được không?
+回电话|gọi lại|call back|请他回电话给我。|Nhờ anh ấy gọi lại cho tôi.
+分机|số máy lẻ|extension|我的分机是八零二。|Số máy lẻ tôi là 802.
+接电话|nghe máy|answer the phone|小张，接电话！|Tiểu Trương, nghe máy!
+占线|máy bận|line busy|电话一直占线。|Điện thoại cứ báo bận.
+传真|fax|fax|传真号码是多少？|Số fax là gì?
+快递员|người giao hàng|courier|快递员在门口。|Shipper đang ở cổng.
+寄文件|gửi tài liệu|send documents|帮我寄文件给客户。|Gửi tài liệu cho khách giúp tôi.
+信封|phong bì|envelope|把合同放进信封。|Bỏ hợp đồng vào phong bì.
+公司文化|văn hoá công ty|company culture|公司文化讲究团队精神。|Văn hoá công ty coi trọng tinh thần đồng đội.
+愿景|tầm nhìn|vision|公司愿景是成为行业第一。|Tầm nhìn là dẫn đầu ngành.
+使命|sứ mệnh|mission|我们的使命是做好每一双鞋。|Sứ mệnh của chúng tôi là làm tốt từng đôi giày.
+价值观|giá trị cốt lõi|values|诚信是我们的价值观。|Trung thực là giá trị cốt lõi của chúng tôi.
+战略|chiến lược|strategy|公司的战略是扩大越南产能。|Chiến lược công ty là mở rộng năng lực tại VN.
+目标管理|quản lý theo mục tiêu|management by objectives|公司推行目标管理。|Công ty áp dụng quản lý theo mục tiêu.
+年度计划|kế hoạch năm|annual plan|年度计划年初定好。|Kế hoạch năm chốt đầu năm.
+绩效考核|đánh giá hiệu quả|performance appraisal|绩效考核每季度一次。|Đánh giá hiệu quả mỗi quý một lần.
+述职|báo cáo công tác cá nhân|work report|年底每个主管要述职。|Cuối năm mỗi chủ quản phải báo cáo công tác.
+数据分析|phân tích dữ liệu|data analysis|她负责数据分析。|Cô ấy phụ trách phân tích dữ liệu.
+图表|biểu đồ|chart|用图表更清楚。|Dùng biểu đồ rõ hơn.
+建议书|bản kiến nghị|recommendation report|写一份建议书。|Viết một bản kiến nghị.
+报告书|bản báo cáo|report (document)|报告书明天交。|Mai nộp bản báo cáo.
+草稿|bản nháp|draft|这只是草稿。|Đây chỉ là bản nháp.
+定稿|bản chốt|final version|定稿发给客户。|Bản chốt gửi khách.
+校对|soát lỗi|proofread|发之前再校对一遍。|Trước khi gửi soát lại một lượt.
+格式|định dạng|format|格式要统一。|Định dạng phải thống nhất.
+模板|mẫu (template)|template|用公司的模板。|Dùng template công ty.
+字体|phông chữ|font|字体用宋体。|Phông chữ dùng Songti.
+页码|số trang|page number|记得加页码。|Nhớ thêm số trang.
+目录|mục lục|table of contents|报告要有目录。|Báo cáo phải có mục lục.
+压缩|nén|compress|文件太大，压缩一下。|File lớn quá, nén lại.
+病毒|virus|virus|电脑中病毒了。|Máy tính bị nhiễm virus.
+信息安全|an toàn thông tin|information security|注意信息安全。|Chú ý an toàn thông tin.
+机密|cơ mật|confidential|这是公司机密。|Đây là bí mật công ty.
+泄露|rò rỉ|leak|不能泄露客户资料。|Không được để lộ thông tin khách.
+U盘|USB|USB drive|禁止用U盘拷贝资料。|Cấm dùng USB chép dữ liệu.
+笔记本电脑|laptop|laptop|出差带笔记本电脑。|Đi công tác mang laptop.
+显示器|màn hình|monitor|申请一个新显示器。|Xin một màn hình mới.
+键盘|bàn phím|keyboard|键盘有几个键坏了。|Bàn phím hỏng vài phím.
+鼠标|chuột|mouse|鼠标没电了。|Chuột hết pin.
+充电器|sạc|charger|借一下充电器。|Cho mượn sạc.
+开灯|bật đèn|turn on the light|太暗了，开灯吧。|Tối quá, bật đèn đi.
+关门|đóng cửa|close the door|出去请关门。|Ra ngoài xin đóng cửa.
+停车场|bãi đỗ xe|parking lot|停车场在后面。|Bãi đỗ xe ở phía sau.
+摩托车|xe máy|motorbike|大部分员工骑摩托车上班。|Phần lớn NV đi làm bằng xe máy.
+堵车|tắc đường|traffic jam|早上堵车，迟到了。|Sáng kẹt xe nên trễ.
+财务报表|báo cáo tài chính|financial statements|财务报表每月出一次。|Báo cáo tài chính ra mỗi tháng.
+资产负债表|bảng cân đối kế toán|balance sheet|看一下资产负债表。|Xem bảng cân đối kế toán.
+利润表|báo cáo kết quả kinh doanh|income statement|利润表显示亏损。|Báo cáo kết quả kinh doanh cho thấy lỗ.
+现金流|dòng tiền|cash flow|现金流很紧张。|Dòng tiền rất căng.
+收入|thu nhập; doanh thu|income; revenue|收入增加了。|Thu nhập tăng.
+支出|chi tiêu|expenditure|控制支出。|Kiểm soát chi tiêu.
+资金|vốn; tiền vốn|funds|资金不够周转。|Không đủ vốn xoay vòng.
+贷款|khoản vay|loan|公司向银行贷款。|Công ty vay ngân hàng.
+利息|lãi suất; tiền lãi|interest|贷款利息很高。|Lãi vay rất cao.
+税务|thuế vụ|taxation|税务局来检查。|Cục thuế đến kiểm tra.
+报税|khai thuế|file taxes|每季度报税。|Mỗi quý khai thuế.
+个人所得税|thuế thu nhập cá nhân|personal income tax|工资要扣个人所得税。|Lương phải trừ thuế TNCN.
+审计|kiểm toán|audit (financial)|年底做财务审计。|Cuối năm kiểm toán tài chính.
+凭证|chứng từ|voucher|每笔支出要有凭证。|Mỗi khoản chi phải có chứng từ.
+账目|sổ sách|accounts|账目要清楚。|Sổ sách phải rõ ràng.
+记账|ghi sổ|bookkeeping|会计每天记账。|Kế toán ghi sổ hằng ngày.
+付款申请|đề nghị thanh toán|payment request|付款申请要经理签字。|Đề nghị thanh toán phải quản lý ký.
+转账|chuyển khoản|bank transfer|工资通过银行转账。|Lương trả qua chuyển khoản.
+工资条|phiếu lương|pay slip|工资条发到邮箱。|Phiếu lương gửi vào email.
+银行卡|thẻ ngân hàng|bank card|新员工要办银行卡。|NV mới phải làm thẻ ngân hàng.
+劳动合同|hợp đồng lao động|labor contract|签劳动合同。|Ký hợp đồng lao động.
+劳动法|luật lao động|labor law|按照越南劳动法。|Theo luật lao động VN.
+医疗保险|bảo hiểm y tế|health insurance|公司给员工买医疗保险。|Công ty mua BHYT cho NV.
+失业保险|bảo hiểm thất nghiệp|unemployment insurance|失业保险每月扣。|BH thất nghiệp trừ hàng tháng.
+公积金|quỹ nhà ở|housing fund|越南没有公积金。|VN không có quỹ nhà ở.
+入职手续|thủ tục nhận việc|onboarding procedures|办理入职手续。|Làm thủ tục nhận việc.
+离职手续|thủ tục nghỉ việc|resignation procedures|离职手续一周内办完。|Thủ tục nghỉ việc xong trong một tuần.
+交接工作|bàn giao công việc|hand over work|离职前交接工作。|Trước khi nghỉ bàn giao công việc.
+辞职信|đơn xin nghỉ việc|resignation letter|提前一个月交辞职信。|Nộp đơn nghỉ việc trước một tháng.
+推荐信|thư giới thiệu|reference letter|经理给我写推荐信。|Quản lý viết thư giới thiệu cho tôi.
+在职证明|giấy xác nhận đang làm việc|employment certificate|办签证要在职证明。|Làm visa cần giấy xác nhận đang làm việc.
+身份证|căn cước công dân|ID card|入职要带身份证。|Nhận việc phải mang CCCD.
+户口|hộ khẩu|household registration|户口本复印件。|Bản sao sổ hộ khẩu.
+填表|điền tờ khai|fill in a form|先填表。|Điền tờ khai trước.
+培训课程|khoá đào tạo|training course|下周有安全培训课程。|Tuần sau có khoá đào tạo an toàn.
+讲师|giảng viên|trainer|请外面的讲师来培训。|Mời giảng viên bên ngoài đào tạo.
+学员|học viên|trainee|学员要签到。|Học viên phải điểm danh.
+签到|điểm danh; ký tên có mặt|sign in|开会前签到。|Trước họp ký tên.
+考试|kiểm tra; thi|exam|培训后考试。|Đào tạo xong thi.
+证书课程|khoá học có chứng chỉ|certificate course|公司出钱上证书课程。|Công ty trả tiền học khoá có chứng chỉ.
+中文课|lớp tiếng Trung|Chinese class|公司每周两次中文课。|Công ty học tiếng Trung hai buổi/tuần.
+学中文|học tiếng Trung|learn Chinese|我在学中文。|Tôi đang học tiếng Trung.
+水平|trình độ|level|你的中文水平很高。|Trình độ tiếng Trung của bạn rất cao.
+进步|tiến bộ|progress|你进步很快。|Bạn tiến bộ rất nhanh.
+天气|thời tiết|weather|今天天气很热。|Hôm nay trời rất nóng.
+下雨|mưa|rain|下雨了，带伞吧。|Mưa rồi, mang ô nhé.
+雨伞|ô; dù|umbrella|我忘了带雨伞。|Tôi quên mang ô.
+台风|bão|typhoon|台风来了，公司放假一天。|Bão tới, công ty nghỉ một ngày.
+吃饭了吗|ăn cơm chưa|have you eaten?|你吃饭了吗？|Bạn ăn cơm chưa?
+最近怎么样|dạo này thế nào|how are things?|最近怎么样？忙吗？|Dạo này thế nào? Bận không?
+还好|cũng được|not bad|还好，不太忙。|Cũng được, không bận lắm.
+好久不见|lâu rồi không gặp|long time no see|好久不见，你好吗？|Lâu rồi không gặp, khoẻ không?
+恭喜|chúc mừng|congratulations|恭喜你升职！|Chúc mừng bạn thăng chức!
+生日快乐|sinh nhật vui vẻ|happy birthday|祝你生日快乐！|Chúc bạn sinh nhật vui vẻ!
+新年快乐|chúc mừng năm mới|happy new year|新年快乐，万事如意！|Chúc mừng năm mới, vạn sự như ý!
+周末愉快|cuối tuần vui vẻ|have a nice weekend|周末愉快！|Cuối tuần vui vẻ!
+辛苦你了|vất vả cho bạn rồi|thanks for your effort|这次辛苦你了。|Lần này vất vả cho bạn rồi.
+帮个忙|giúp một tay|do a favor|能帮个忙吗？|Giúp tôi một tay được không?
+有事|có việc|have something to do|我有事先走了。|Tôi có việc đi trước.
+先走了|về trước nhé|I'm leaving first|我先走了，明天见。|Tôi về trước, mai gặp.
+请假一天|xin nghỉ một ngày|take a day off|我明天想请假一天。|Mai tôi muốn xin nghỉ một ngày.
+身体不舒服|người không khoẻ|not feeling well|我身体不舒服。|Tôi thấy không khoẻ.
+看医生|đi khám bác sĩ|see a doctor|下午去看医生。|Chiều đi khám bác sĩ.
+感冒|cảm cúm|cold|我感冒了。|Tôi bị cảm.
+发烧|sốt|fever|有点发烧。|Hơi sốt.
+请病假|xin nghỉ ốm|call in sick|她今天请病假。|Hôm nay cô ấy nghỉ ốm.
+家里有事|nhà có việc|family matter|家里有事，要回老家。|Nhà có việc, phải về quê.
+回老家|về quê|go back to hometown|春节回老家。|Tết về quê.
+迟到了|đến trễ rồi|I'm late|对不起，我迟到了。|Xin lỗi, tôi đến trễ.
+早退|về sớm|leave early|今天有事要早退。|Hôm nay có việc phải về sớm.
+外出|ra ngoài (công việc)|go out (on business)|经理外出了。|Quản lý ra ngoài rồi.
+在吗|có đó không|are you there?|王经理在吗？|Quản lý Vương có đó không?
+不在|không có ở đây|not in|他现在不在。|Bây giờ anh ấy không có.
+马上回来|về ngay|back soon|他马上回来。|Anh ấy về ngay.
+找谁|tìm ai|who are you looking for?|请问您找谁？|Xin hỏi anh tìm ai?
+有约|có hẹn|have an appointment|我和李总有约。|Tôi có hẹn với giám đốc Lý.
+贵公司|quý công ty|your company (polite)|贵公司在哪里？|Quý công ty ở đâu?
+我方|phía chúng tôi|our side|我方同意这个方案。|Phía chúng tôi đồng ý phương án.
+贵方|quý phía|your side (formal)|请贵方确认。|Kính mong quý phía xác nhận.
+双方|hai bên|both parties|双方签字。|Hai bên ký tên.
+负责此事|phụ trách việc này|in charge of this matter|由我负责此事。|Tôi phụ trách việc này.
+尽快|càng sớm càng tốt|as soon as possible|请尽快处理。|Xin xử lý càng sớm càng tốt.
+按时|đúng hạn|on schedule|请按时交报告。|Nộp báo cáo đúng hạn.
+务必|nhất định phải|be sure to|务必今天完成。|Nhất định hôm nay phải xong.
+不得|không được|must not|不得迟到。|Không được đến trễ.
+即日起|kể từ hôm nay|effective today|即日起执行新规定。|Kể từ hôm nay áp dụng quy định mới.
+特此通知|nay thông báo|hereby notify|特此通知。|Nay thông báo.
+如下|như sau|as follows|安排如下。|Sắp xếp như sau.
+附上|gửi kèm|attach|附上报价单。|Gửi kèm bảng báo giá.
+参考|tham khảo|reference|仅供参考。|Chỉ để tham khảo.
+关于|về việc|regarding|关于加班的通知。|Thông báo về việc tăng ca.
+管理层|ban quản lý|management|管理层开会决定。|Ban quản lý họp quyết định.
+高层|cấp cao|top management|这件事要报高层。|Việc này phải báo cấp cao.
+中层|cấp trung|middle management|中层干部培训。|Đào tạo cán bộ cấp trung.
+干部|cán bộ|cadre; manager|中国干部和越南干部一起开会。|Cán bộ TQ và VN cùng họp.
+员工|nhân viên|employee|员工有三千人。|Có 3.000 nhân viên.
+外籍员工|nhân viên nước ngoài|foreign employee|外籍员工要办工作证。|NV nước ngoài phải làm giấy phép.
+本地员工|nhân viên bản địa|local employee|本地员工占九成以上。|NV bản địa chiếm trên 90%.
+领导|lãnh đạo|leader|领导明天来视察。|Lãnh đạo mai đến thị sát.
+视察|thị sát|inspect (visit)|总部领导来视察工作。|Lãnh đạo tổng bộ đến thị sát.
+指示|chỉ thị|instruction|按领导指示办。|Làm theo chỉ thị lãnh đạo.
+请示汇报|xin ý kiến và báo cáo|ask and report|重要事情要请示汇报。|Việc quan trọng phải xin ý kiến báo cáo.
+越级|vượt cấp|bypass the hierarchy|不要越级汇报。|Đừng báo cáo vượt cấp.
+授权给|uỷ quyền cho|delegate to|经理授权给我处理。|Quản lý uỷ quyền tôi xử lý.
+代理职务|quyền chức vụ|acting position|他代理经理职务。|Anh ấy quyền trưởng phòng.
+值班|trực|be on duty|今晚谁值班？|Tối nay ai trực?
+值班表|lịch trực|duty roster|值班表贴在门口。|Lịch trực dán ở cửa.
+轮流|luân phiên|take turns|大家轮流值班。|Mọi người luân phiên trực.
+出勤|đi làm; có mặt|attendance|出勤要准时。|Đi làm phải đúng giờ.
+打卡机|máy chấm công|time clock|打卡机坏了。|Máy chấm công hỏng.
+指纹|vân tay|fingerprint|用指纹打卡。|Chấm công bằng vân tay.
+人脸识别|nhận diện khuôn mặt|face recognition|门口有人脸识别。|Cổng có nhận diện khuôn mặt.
+门禁卡|thẻ ra vào|access card|门禁卡丢了要补办。|Mất thẻ ra vào phải làm lại.
+补办|làm lại (giấy tờ)|reissue|身份证补办要多久？|Làm lại CCCD mất bao lâu?
+办公用品|đồ dùng văn phòng|office supplies|每月申领办公用品。|Mỗi tháng lĩnh đồ văn phòng.
+申领|xin cấp|apply for (supplies)|申领一个新笔记本。|Xin cấp một quyển sổ mới.
+笔记本|sổ tay|notebook|用笔记本记下来。|Ghi vào sổ tay.
+圆珠笔|bút bi|ballpoint pen|借一支圆珠笔。|Cho mượn cây bút bi.
+回形针|kẹp giấy|paper clip|用回形针夹起来。|Dùng kẹp giấy kẹp lại.
+胶带|băng keo|tape|胶带用完了。|Hết băng keo rồi.
+计算器|máy tính bỏ túi|calculator|用计算器算一下。|Dùng máy tính tính thử.
+A4纸|giấy A4|A4 paper|订两箱A4纸。|Đặt hai thùng giấy A4.
+墨盒|hộp mực|ink cartridge|打印机要换墨盒。|Máy in phải thay hộp mực.
+碎纸机|máy huỷ giấy|paper shredder|机密文件用碎纸机。|Tài liệu mật dùng máy huỷ.
+饮水机|máy nước nóng lạnh|water dispenser|饮水机没水了。|Máy nước hết nước.
+咖啡|cà phê|coffee|越南咖啡很好喝。|Cà phê Việt Nam rất ngon.
+外卖|đồ ăn giao tận nơi|takeout delivery|中午叫外卖吧。|Trưa gọi đồ ăn nhé.
+工作餐|cơm công nghiệp|staff meal|公司提供工作餐。|Công ty có cơm cho NV.
+桌子|bàn|desk|我的桌子在窗边。|Bàn tôi cạnh cửa sổ.
+椅子|ghế|chair|椅子坏了。|Ghế hỏng rồi.
+座位|chỗ ngồi|seat|你的座位在这里。|Chỗ bạn ở đây.
+经营|kinh doanh; vận hành|operate (a business)|公司经营得很好。|Công ty kinh doanh rất tốt.
+运营|vận hành|operations|运营成本太高。|Chi phí vận hành quá cao.
+管理|quản lý|manage|他管理两个部门。|Anh ấy quản lý hai phòng.
+决策|ra quyết định|decision-making|老板决策很快。|Sếp ra quyết định rất nhanh.
+执行|thực hiện|execute|计划要执行到位。|Kế hoạch phải thực hiện đến nơi.
+落实|triển khai thực tế|implement|这项工作要落实到人。|Việc này phải giao đến từng người.
+推进|thúc đẩy|push forward|推进项目进度。|Thúc đẩy tiến độ dự án.
+配合工作|phối hợp công việc|cooperate in work|请各部门配合工作。|Đề nghị các phòng phối hợp.
+支持|ủng hộ; hỗ trợ|support|谢谢你的支持。|Cảm ơn sự hỗ trợ của bạn.
+帮助|giúp đỡ|help|需要帮助就说。|Cần giúp thì nói nhé.
+信息|thông tin|information|及时分享信息。|Chia sẻ thông tin kịp thời.
+消息|tin tức|news; message|有好消息！|Có tin vui!
+情况|tình hình|situation|说一下情况。|Nói tình hình đi.
+进展|tiến triển|progress; development|项目有什么进展？|Dự án có tiến triển gì?
+结果|kết quả|result|结果出来了吗？|Có kết quả chưa?
+影响|ảnh hưởng|influence; impact|影响很大。|Ảnh hưởng rất lớn.
+重点|trọng điểm|key point|说重点。|Nói trọng tâm thôi.
+范围|phạm vi|scope|项目范围要先确定。|Phải xác định phạm vi dự án trước.
+资源|nguồn lực|resources|资源不够。|Nguồn lực không đủ.
+人力资源|nhân sự (HR)|human resources|人力资源部在招人。|Phòng nhân sự đang tuyển người.
+机会|cơ hội|opportunity|这是个好机会。|Đây là cơ hội tốt.
+挑战|thách thức|challenge|今年挑战很大。|Năm nay thách thức lớn.
+困难|khó khăn|difficulty|有困难找我。|Có khó khăn tìm tôi.
+顺利|thuận lợi|smoothly|一切顺利。|Mọi việc thuận lợi.
+成功|thành công|success|项目成功了。|Dự án thành công.
+经验教训|bài học kinh nghiệm|lessons learned|总结经验教训。|Rút bài học kinh nghiệm.
+创新|đổi mới sáng tạo|innovation|鼓励创新。|Khuyến khích đổi mới.
+效益|hiệu quả kinh tế|benefit|提高经济效益。|Nâng cao hiệu quả kinh tế.
+发展|phát triển|develop|公司发展很快。|Công ty phát triển nhanh.
+规模|quy mô|scale|公司规模不大。|Quy mô công ty không lớn.
+成立|thành lập|establish|公司成立于二零一五年。|Công ty thành lập năm 2015.
+注册|đăng ký|register|公司在越南注册。|Công ty đăng ký ở Việt Nam.
+注册资本|vốn điều lệ|registered capital|注册资本五百万美元。|Vốn điều lệ 5 triệu USD.
+股东|cổ đông|shareholder|股东大会每年一次。|Đại hội cổ đông mỗi năm một lần.
+法人代表|người đại diện pháp luật|legal representative|法人代表要签字。|Người đại diện pháp luật phải ký.
+外资企业|doanh nghiệp vốn nước ngoài|foreign-invested enterprise|我们是外资企业。|Chúng tôi là doanh nghiệp FDI.
+合资|liên doanh|joint venture|这是中越合资公司。|Đây là công ty liên doanh Trung–Việt.
+独资|100% vốn|wholly-owned|台湾独资企业。|Doanh nghiệp 100% vốn Đài Loan.
+政策|chính sách|policy|新政策下个月实施。|Chính sách mới thực hiện tháng sau.
+手续|thủ tục|procedure|手续很麻烦。|Thủ tục rất phiền.
+年检|kiểm tra hằng năm|annual inspection|消防年检通过了。|Kiểm tra PCCC hằng năm đã đạt.
+盖章文件|văn bản đóng dấu|stamped document|盖章文件要扫描存档。|Văn bản đóng dấu phải scan lưu.
+查找|tra tìm|look up|帮我查找去年的合同。|Tìm giúp tôi hợp đồng năm ngoái.
+整理资料|sắp xếp tài liệu|organize documents|下午整理资料。|Chiều sắp xếp tài liệu.
+准备资料|chuẩn bị tài liệu|prepare documents|开会前准备资料。|Trước họp chuẩn bị tài liệu.
+打印出来|in ra|print out|把报告打印出来。|In báo cáo ra.
+签好字|ký xong|signed|签好字交给我。|Ký xong nộp cho tôi.
+交给|giao cho; nộp cho|hand to|报告交给经理。|Nộp báo cáo cho quản lý.
+发给|gửi cho|send to|发给我一份。|Gửi cho tôi một bản.
+抄一份|chép một bản|make a copy|这个文件抄一份给财务。|Tài liệu này sao một bản cho kế toán.
+看一下|xem một chút|take a look|你帮我看一下。|Bạn xem giúp tôi chút.
+改一下|sửa một chút|revise|这里改一下。|Chỗ này sửa chút.
+问一下|hỏi một chút|ask|我问一下经理。|Tôi hỏi quản lý chút.
+想一想|nghĩ thử|think about it|让我想一想。|Để tôi nghĩ đã.
+试一试|thử xem|give it a try|你试一试。|Bạn thử xem.
+说清楚|nói rõ|explain clearly|请说清楚一点。|Xin nói rõ hơn.
+听清楚|nghe rõ|hear clearly|我没听清楚。|Tôi nghe không rõ.
+记住|nhớ kỹ|remember|记住，明天八点。|Nhớ nhé, mai 8 giờ.
+忘了|quên mất|forgot|对不起，我忘了。|Xin lỗi, tôi quên mất.
+弄错|làm sai; nhầm|make a mistake|我弄错了日期。|Tôi nhầm ngày.
+来得及|còn kịp|there's still time|现在出发还来得及。|Đi bây giờ còn kịp.
+已经|đã|already|我已经发了。|Tôi đã gửi rồi.
+还没|chưa|not yet|还没收到。|Chưa nhận được.
+刚才|vừa nãy|just now|刚才谁打电话？|Vừa nãy ai gọi?
+一会儿|lát nữa|in a moment|一会儿再说。|Lát nữa nói.
+以后|sau này|later; in future|以后注意。|Sau này chú ý.
+以前|trước đây|before|以前不是这样的。|Trước đây không như vậy.
+经常|thường xuyên|often|他经常加班。|Anh ấy thường tăng ca.
+有时候|đôi khi|sometimes|有时候周六也上班。|Đôi khi thứ Bảy cũng đi làm.
+一般|thường; bình thường|usually|一般五点下班。|Thường 5 giờ tan làm.
+必须|bắt buộc|must|必须今天交。|Bắt buộc nộp hôm nay.
+可以|có thể; được|can; may|可以进来吗？|Vào được không?
+应该|nên|should|应该先问经理。|Nên hỏi quản lý trước.
+需要|cần|need|需要帮忙吗？|Cần giúp không?
+希望|hy vọng|hope|希望下次更好。|Hy vọng lần sau tốt hơn.
+觉得|cảm thấy|feel; think|你觉得怎么样？|Bạn thấy thế nào?
+认为|cho rằng|consider; believe|我认为这个方案可行。|Tôi cho rằng phương án khả thi.
+可行|khả thi|feasible|这个计划可行吗？|Kế hoạch này khả thi không?
+同意书|giấy đồng ý|consent form|请签同意书。|Xin ký giấy đồng ý.
+声明|tuyên bố; cam kết|statement; declaration|写一份声明。|Viết một bản cam kết.
+证明|chứng minh; giấy xác nhận|certificate; prove|开个证明给我。|Cấp tôi giấy xác nhận.
+介绍信|giấy giới thiệu|letter of introduction|去政府办事要带介绍信。|Đi làm việc với chính quyền phải mang giấy giới thiệu.
+邀请函|thư mời|invitation letter|客户发来邀请函。|Khách gửi thư mời.
+感谢信|thư cảm ơn|thank-you letter|写封感谢信给客户。|Viết thư cảm ơn khách.
+道歉信|thư xin lỗi|apology letter|发一封道歉信。|Gửi một thư xin lỗi.
+通讯录|danh bạ|contact list|公司通讯录更新了。|Danh bạ công ty đã cập nhật.
+电话号码|số điện thoại|phone number|你的电话号码是多少？|Số điện thoại bạn là bao nhiêu?
+电子邮件地址|địa chỉ email|email address|请留电子邮件地址。|Vui lòng để lại địa chỉ email.
+网址|địa chỉ web|URL|公司网址印在名片上。|Địa chỉ web in trên danh thiếp.
+公众号|tài khoản công chúng WeChat|official account|关注我们的公众号。|Theo dõi tài khoản WeChat của chúng tôi.
+朋友圈|Moments (WeChat)|WeChat Moments|别把公司照片发朋友圈。|Đừng đăng ảnh công ty lên Moments.
+企业微信|WeChat Work|WeChat Work|公司用企业微信沟通。|Công ty liên lạc bằng WeChat Work.
+钉钉|DingTalk|DingTalk|用钉钉打卡。|Chấm công bằng DingTalk.
+线上审批|duyệt online|online approval|请假在线上审批。|Xin nghỉ duyệt online.
+语音|tin nhắn thoại|voice message|发语音比较快。|Gửi tin thoại nhanh hơn.
+视频通话|gọi video|video call|跟总部视频通话。|Gọi video với tổng bộ.
+已读|đã đọc|read (status)|消息显示已读。|Tin nhắn báo đã đọc.
+未读|chưa đọc|unread|有十条未读邮件。|Có 10 email chưa đọc.
+回复全部|trả lời tất cả|reply all|请回复全部。|Vui lòng trả lời tất cả.
+垃圾邮件|thư rác|spam|邮件进了垃圾邮件。|Email vào thư rác.
+附件太大|file đính kèm quá lớn|attachment too large|附件太大发不出去。|File đính kèm quá lớn không gửi được.
+云盘|ổ đĩa đám mây|cloud drive|文件放云盘里。|File để trên cloud.
+权限不够|không đủ quyền|insufficient permission|我权限不够，打不开。|Tôi không đủ quyền, không mở được.
+重启|khởi động lại|restart|电脑重启一下。|Khởi động lại máy.
+死机|treo máy|crash; freeze|电脑死机了。|Máy tính bị treo.
+连不上|không kết nối được|can't connect|网络连不上。|Mạng không kết nối được.
+网速|tốc độ mạng|internet speed|网速太慢了。|Tốc độ mạng chậm quá.
+装软件|cài phần mềm|install software|帮我装个软件。|Cài giúp tôi phần mềm.
+升级|nâng cấp|upgrade|系统要升级。|Hệ thống phải nâng cấp.
+年终总结|tổng kết cuối năm|year-end summary|十二月写年终总结。|Tháng 12 viết tổng kết cuối năm.
+工作计划|kế hoạch công việc|work plan|下周的工作计划发给我。|Gửi tôi kế hoạch tuần sau.
+工作日志|nhật ký công việc|work log|每天写工作日志。|Mỗi ngày viết nhật ký công việc.
+待办事项|việc cần làm|to-do list|列个待办事项。|Liệt kê việc cần làm.
+优先处理|ưu tiên xử lý|handle first|这件事优先处理。|Việc này ưu tiên xử lý.
+拖延|trì hoãn|procrastinate|不要拖延。|Đừng trì hoãn.
+及时处理|xử lý kịp thời|handle promptly|问题要及时处理。|Vấn đề phải xử lý kịp thời.
+跟进一下|theo dõi giúp|follow up on it|你跟进一下这件事。|Bạn theo dõi việc này nhé.
+负责到底|phụ trách đến cùng|see it through|这个项目你负责到底。|Dự án này bạn phụ trách đến cùng.
+出问题|xảy ra vấn đề|go wrong|出问题马上报告。|Có vấn đề báo ngay.
+加油干|cố gắng làm|work hard|大家加油干！|Mọi người cố lên!
+表现|biểu hiện; thể hiện|performance|你这个月表现很好。|Tháng này bạn làm rất tốt.
+批评|phê bình|criticize|他被经理批评了。|Anh ấy bị quản lý phê bình.
+鼓励|động viên|encourage|多鼓励新人。|Động viên người mới nhiều vào.
+信心|niềm tin|confidence|我对这个项目有信心。|Tôi tự tin về dự án này.
+能力|năng lực|ability|她能力很强。|Cô ấy năng lực rất mạnh.
+专长|sở trường|specialty|你的专长是什么？|Sở trường của bạn là gì?
+兴趣|sở thích|interest|你有什么兴趣爱好？|Bạn có sở thích gì?
+职业规划|định hướng nghề nghiệp|career plan|聊聊你的职业规划。|Nói về định hướng nghề nghiệp của bạn.
+晋升|thăng tiến|promotion|公司有晋升机会。|Công ty có cơ hội thăng tiến.
+正式员工|nhân viên chính thức|regular employee|她是正式员工。|Cô ấy là nhân viên chính thức.
+实习生|thực tập sinh|intern|来了三个实习生。|Có ba thực tập sinh mới đến.
+兼职|bán thời gian|part-time|他做兼职翻译。|Anh ấy làm phiên dịch bán thời gian.
+全职|toàn thời gian|full-time|这是全职工作。|Đây là công việc toàn thời gian.
+远程办公|làm việc từ xa|remote work|疫情时远程办公。|Thời dịch làm việc từ xa.
+出国|ra nước ngoài|go abroad|派他出国培训。|Cử anh ấy ra nước ngoài đào tạo.
+外派|biệt phái|be posted overseas|他外派到越南三年了。|Anh ấy biệt phái sang VN ba năm rồi.
+适应|thích nghi|adapt|你适应越南的生活了吗？|Bạn quen cuộc sống VN chưa?
+文化差异|khác biệt văn hoá|cultural difference|中越有些文化差异。|Trung–Việt có vài khác biệt văn hoá.
+尊重|tôn trọng|respect|互相尊重。|Tôn trọng lẫn nhau.
+理解|thông cảm; hiểu|understand|谢谢你的理解。|Cảm ơn bạn đã thông cảm.
+误解|hiểu sai|misunderstand|别误解我的意思。|Đừng hiểu sai ý tôi.
+意思|ý; ý nghĩa|meaning|这是什么意思？|Cái này nghĩa là gì?
+怎么说|nói thế nào|how to say|这个用中文怎么说？|Cái này tiếng Trung nói thế nào?
+再说一遍|nói lại lần nữa|say it again|请再说一遍。|Xin nói lại lần nữa.
+写下来|viết ra|write it down|请写下来给我。|Viết ra cho tôi.
+拼音|pinyin|pinyin|这个字的拼音是什么？|Pinyin của chữ này là gì?
+汉字|chữ Hán|Chinese character|汉字很难写。|Chữ Hán rất khó viết.
+繁体字|chữ phồn thể|traditional characters|台湾用繁体字。|Đài Loan dùng chữ phồn thể.
+简体字|chữ giản thể|simplified characters|大陆用简体字。|Đại lục dùng chữ giản thể.
+普通话|tiếng phổ thông|Mandarin|他说普通话很标准。|Anh ấy nói tiếng phổ thông rất chuẩn.
+广东话|tiếng Quảng Đông|Cantonese|香港人说广东话。|Người Hồng Kông nói tiếng Quảng Đông.
+口音|giọng địa phương|accent|他有台湾口音。|Anh ấy có giọng Đài Loan.
+英文|tiếng Anh|English|邮件用英文写。|Email viết bằng tiếng Anh.
+工作语言|ngôn ngữ làm việc|working language|公司的工作语言是中文。|Ngôn ngữ làm việc của công ty là tiếng Trung.
+专业术语|thuật ngữ chuyên ngành|technical terms|专业术语要准确。|Thuật ngữ chuyên ngành phải chính xác.
+词汇|từ vựng|vocabulary|每天背二十个词汇。|Mỗi ngày học 20 từ.
+发音|phát âm|pronunciation|你的发音很好。|Phát âm của bạn rất tốt.
+声调|thanh điệu|tone|中文有四个声调。|Tiếng Trung có bốn thanh.
+语法|ngữ pháp|grammar|语法不太难。|Ngữ pháp không khó lắm.
+练口语|luyện nói|practice speaking|多跟同事练口语。|Luyện nói nhiều với đồng nghiệp.
+听力|nghe hiểu|listening|听力要多练。|Nghe phải luyện nhiều.
+考HSK|thi HSK|take the HSK|我明年考HSK四级。|Năm sau tôi thi HSK 4.
+办公楼|toà nhà văn phòng|office building|办公楼在厂区门口。|Toà văn phòng ở cổng nhà máy.
+楼层|tầng|floor (level)|财务在几楼？|Kế toán ở tầng mấy?
+总经理办公室|phòng tổng giám đốc|GM's office|总经理办公室在顶楼。|Phòng TGĐ ở tầng trên cùng.
+洗手间|nhà vệ sinh|restroom|请问洗手间在哪里？|Xin hỏi nhà vệ sinh ở đâu?
+休息室|phòng nghỉ|lounge|休息室可以午睡。|Phòng nghỉ có thể ngủ trưa.
+接待室|phòng tiếp khách|reception room|请客户到接待室坐。|Mời khách vào phòng tiếp khách ngồi.
+档案室|phòng lưu trữ|archive room|旧合同在档案室。|Hợp đồng cũ ở phòng lưu trữ.
+机房|phòng máy chủ|server room|机房不能随便进。|Không được tuỳ tiện vào phòng máy chủ.
+医务室|phòng y tế|clinic|不舒服可以去医务室。|Không khoẻ có thể lên phòng y tế.
+图书角|góc sách|book corner|图书角有中文书。|Góc sách có sách tiếng Trung.
+吸烟区|khu hút thuốc|smoking area|只能在吸烟区抽烟。|Chỉ được hút thuốc ở khu hút thuốc.
