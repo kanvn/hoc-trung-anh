@@ -1,0 +1,500 @@
+社会责任审核|đánh giá trách nhiệm xã hội|social compliance audit|今年有三次社会责任审核。|Năm nay có ba lần đánh giá trách nhiệm xã hội.
+人权审核|đánh giá nhân quyền|human rights audit|品牌做人权审核。|Nhãn hàng làm đánh giá nhân quyền.
+技术审核|đánh giá kỹ thuật|technical audit|FCCA是技术审核。|FCCA là đánh giá kỹ thuật.
+反恐审核|đánh giá an ninh chống khủng bố|security audit (C-TPAT)|美国客户要反恐审核。|Khách Mỹ yêu cầu đánh giá an ninh C-TPAT.
+环境审核|đánh giá môi trường|environmental audit|环境审核看废水处理。|Đánh giá môi trường xem xử lý nước thải.
+质量体系审核|đánh giá hệ thống chất lượng|quality system audit|客户来做质量体系审核。|Khách đến đánh giá hệ thống chất lượng.
+预审|đánh giá sơ bộ|pre-audit|正式审核前先预审。|Trước đánh giá chính thức làm sơ bộ.
+正式审核|đánh giá chính thức|official audit|下周正式审核。|Tuần sau đánh giá chính thức.
+复审|đánh giá lại|re-audit|不合格要复审。|Không đạt phải đánh giá lại.
+飞行检查|kiểm tra đột xuất (bay)|unannounced inspection|品牌会做飞行检查。|Nhãn hàng có thể kiểm tra đột xuất.
+通知审核|đánh giá có báo trước|announced audit|这次是通知审核。|Lần này là đánh giá báo trước.
+半通知审核|đánh giá báo trước một phần|semi-announced audit|半通知审核有一个时间窗口。|Đánh giá bán báo trước có một khung thời gian.
+不通知审核|đánh giá không báo trước|unannounced audit|不通知审核随时会来。|Đánh giá không báo trước có thể đến bất cứ lúc nào.
+审核公司|công ty đánh giá|audit firm|审核公司是SGS。|Công ty đánh giá là SGS.
+审核费|phí đánh giá|audit fee|审核费由工厂付。|Phí đánh giá do nhà máy trả.
+有效期一年|hiệu lực một năm|valid for one year|审核报告有效期一年。|Báo cáo đánh giá hiệu lực một năm.
+零容忍|không khoan nhượng|zero tolerance|童工是零容忍问题。|Lao động trẻ em là vấn đề không khoan nhượng.
+关键问题|vấn đề nghiêm trọng|critical issue|发现一个关键问题。|Phát hiện một vấn đề nghiêm trọng.
+主要问题|vấn đề lớn|major issue|主要问题要三十天整改。|Vấn đề lớn phải khắc phục trong 30 ngày.
+次要问题|vấn đề nhỏ|minor issue|次要问题六十天内整改。|Vấn đề nhỏ khắc phục trong 60 ngày.
+纠正行动计划|kế hoạch hành động khắc phục (CAP)|corrective action plan|提交纠正行动计划。|Nộp kế hoạch hành động khắc phục.
+整改报告|báo cáo khắc phục|rectification report|整改报告附照片。|Báo cáo khắc phục kèm ảnh.
+整改前后对比|so sánh trước và sau khắc phục|before-and-after comparison|附整改前后对比照片。|Kèm ảnh so sánh trước sau.
+文件审核|đánh giá hồ sơ|document review|上午文件审核。|Buổi sáng đánh giá hồ sơ.
+现场巡视|đi kiểm tra hiện trường|site tour|下午现场巡视。|Buổi chiều đi hiện trường.
+员工访谈|phỏng vấn người lao động|worker interview|随机抽员工访谈。|Chọn ngẫu nhiên công nhân phỏng vấn.
+管理层访谈|phỏng vấn ban quản lý|management interview|先做管理层访谈。|Phỏng vấn ban quản lý trước.
+单独访谈|phỏng vấn riêng|individual interview|员工单独访谈，主管不能在场。|Phỏng vấn riêng, chủ quản không được có mặt.
+集体访谈|phỏng vấn nhóm|group interview|五个人一组集体访谈。|Phỏng vấn nhóm 5 người.
+匿名|ẩn danh|anonymous|访谈是匿名的。|Phỏng vấn là ẩn danh.
+报复|trả đũa|retaliation|不能报复接受访谈的员工。|Không được trả đũa người được phỏng vấn.
+教导员工|mớm lời công nhân|coach workers (to lie)|教导员工说假话是严重问题。|Mớm lời công nhân nói dối là vấn đề nghiêm trọng.
+双重账本|hai bộ sổ sách|double books|发现双重账本。|Phát hiện hai bộ sổ.
+虚假记录|hồ sơ giả|falsified records|虚假记录会直接不通过。|Hồ sơ giả sẽ trượt ngay.
+诚信问题|vấn đề trung thực|integrity issue|诚信问题最严重。|Vấn đề trung thực nghiêm trọng nhất.
+拒绝审核|từ chối đánh giá|deny access|拒绝审核员进入车间。|Từ chối chuyên gia vào xưởng.
+考勤记录|hồ sơ chấm công|attendance records|审核员看十二个月的考勤记录。|Chuyên gia xem hồ sơ chấm công 12 tháng.
+工资记录|hồ sơ lương|payroll records|工资记录和考勤要对得上。|Hồ sơ lương phải khớp chấm công.
+人事档案|hồ sơ nhân sự|personnel files|抽查人事档案。|Kiểm tra ngẫu nhiên hồ sơ nhân sự.
+年龄核实|xác minh tuổi|age verification|招工时要年龄核实。|Tuyển dụng phải xác minh tuổi.
+身份证复印件|bản sao căn cước|copy of ID card|档案里有身份证复印件。|Hồ sơ có bản sao CCCD.
+未成年工|lao động chưa thành niên|juvenile worker|未成年工不能上夜班。|Lao động chưa thành niên không làm ca đêm.
+最低年龄|tuổi tối thiểu|minimum age|最低年龄十八岁。|Tuổi tối thiểu 18.
+押证|giữ giấy tờ tuỳ thân|withhold ID documents|工厂不能押员工身份证。|Nhà máy không được giữ CCCD công nhân.
+招聘费|phí tuyển dụng|recruitment fee|员工不应付招聘费。|Người lao động không phải trả phí tuyển dụng.
+债务劳役|lao động trả nợ|debt bondage|债务劳役属于强迫劳动。|Lao động trả nợ thuộc lao động cưỡng bức.
+自由离职|tự do nghỉ việc|freedom to resign|员工有自由离职的权利。|NLĐ có quyền tự do nghỉ việc.
+自愿加班|tăng ca tự nguyện|voluntary overtime|加班必须是自愿加班。|Tăng ca phải tự nguyện.
+加班申请单|phiếu đăng ký tăng ca|overtime request form|员工签加班申请单。|NLĐ ký phiếu đăng ký tăng ca.
+超时加班|tăng ca quá giờ|excessive overtime|超时加班是常见问题。|Tăng ca quá giờ là lỗi thường gặp.
+连续工作|làm việc liên tục|consecutive working days|不能连续工作超过六天。|Không làm liên tục quá 6 ngày.
+每周工时|giờ làm mỗi tuần|weekly working hours|每周工时不超过六十。|Giờ làm mỗi tuần không quá 60.
+每月加班上限|giới hạn tăng ca tháng|monthly overtime limit|越南每月加班上限四十小时。|VN giới hạn tăng ca 40 giờ/tháng.
+年度加班上限|giới hạn tăng ca năm|annual overtime cap|年度加班上限三百小时。|Giới hạn tăng ca năm 300 giờ.
+法定节假日|ngày lễ theo luật|public holidays|法定节假日加班三倍工资。|Làm ngày lễ được 300% lương.
+加班工资|lương tăng ca|overtime wages|加班工资按法律计算。|Lương tăng ca tính theo luật.
+平时加班|tăng ca ngày thường|weekday overtime|平时加班百分之一百五十。|Tăng ca ngày thường 150%.
+周末加班|tăng ca cuối tuần|weekend overtime|周末加班百分之二百。|Tăng ca cuối tuần 200%.
+夜班津贴|phụ cấp ca đêm|night shift allowance|夜班津贴百分之三十。|Phụ cấp ca đêm 30%.
+最低工资标准|mức lương tối thiểu vùng|minimum wage standard|工资不能低于最低工资标准。|Lương không thấp hơn lương tối thiểu vùng.
+扣工资|trừ lương|deduct wages|不能用扣工资做处罚。|Không được trừ lương để phạt.
+按时发工资|trả lương đúng hạn|pay wages on time|按时发工资。|Trả lương đúng hạn.
+工资明细|chi tiết lương|wage breakdown|工资单要有工资明细。|Phiếu lương phải có chi tiết.
+带薪年假|phép năm có lương|paid annual leave|员工有十二天带薪年假。|NLĐ có 12 ngày phép năm có lương.
+带薪病假|nghỉ ốm có lương|paid sick leave|带薪病假由社保支付。|Nghỉ ốm có lương do BHXH chi trả.
+孕妇|phụ nữ mang thai|pregnant women|孕妇不能做重活。|Phụ nữ mang thai không làm việc nặng.
+哺乳期|thời kỳ cho con bú|nursing period|哺乳期每天休息一小时。|Thời kỳ cho con bú mỗi ngày nghỉ một giờ.
+哺乳室|phòng vắt sữa|lactation room|工厂设哺乳室。|Nhà máy có phòng vắt sữa.
+女工保护|bảo vệ lao động nữ|female worker protection|遵守女工保护规定。|Tuân thủ quy định bảo vệ lao động nữ.
+怀孕测试|thử thai|pregnancy test|招聘时不能做怀孕测试。|Tuyển dụng không được thử thai.
+歧视|phân biệt đối xử|discrimination|招聘不能有歧视。|Tuyển dụng không phân biệt đối xử.
+性骚扰|quấy rối tình dục|sexual harassment|零容忍性骚扰。|Không khoan nhượng quấy rối tình dục.
+体罚|trừng phạt thân thể|corporal punishment|禁止体罚和辱骂。|Cấm trừng phạt thân thể và chửi mắng.
+辱骂|chửi mắng|verbal abuse|主管不能辱骂员工。|Chủ quản không được chửi mắng NLĐ.
+纪律处分|kỷ luật|disciplinary action|纪律处分要有程序。|Kỷ luật phải có quy trình.
+申诉机制|cơ chế khiếu nại|grievance mechanism|建立申诉机制。|Xây dựng cơ chế khiếu nại.
+员工代表|đại diện người lao động|worker representative|员工代表由选举产生。|Đại diện NLĐ do bầu chọn.
+员工大会|đại hội người lao động|workers' meeting|每年开员工大会。|Mỗi năm họp đại hội NLĐ.
+对话会议|hội nghị đối thoại|dialogue meeting|每季度一次对话会议。|Mỗi quý một lần đối thoại.
+集体协议|thoả ước lao động tập thể|collective agreement|签订集体协议。|Ký thoả ước lao động tập thể.
+消防安全|an toàn PCCC|fire safety|消防安全是审核重点。|An toàn PCCC là trọng điểm đánh giá.
+安全出口|lối ra an toàn|emergency exit|安全出口不能锁。|Lối ra an toàn không được khoá.
+出口标志|biển chỉ lối ra|exit sign|出口标志要亮。|Biển chỉ lối ra phải sáng.
+应急灯|đèn sự cố|emergency light|应急灯每月测试。|Đèn sự cố kiểm tra hằng tháng.
+疏散图|sơ đồ thoát hiểm|evacuation map|每层贴疏散图。|Mỗi tầng dán sơ đồ thoát hiểm.
+你在这里|bạn đang ở đây|you are here|疏散图上要标"你在这里"。|Sơ đồ phải ghi "bạn đang ở đây".
+消防水带|vòi chữa cháy|fire hose|检查消防水带。|Kiểm tra vòi chữa cháy.
+烟感|đầu báo khói|smoke detector|宿舍装烟感。|Ký túc xá lắp đầu báo khói.
+火灾报警系统|hệ thống báo cháy|fire alarm system|火灾报警系统要维护。|Hệ thống báo cháy phải bảo trì.
+喷淋系统|hệ thống sprinkler|sprinkler system|仓库有喷淋系统。|Kho có hệ thống sprinkler.
+消防培训|đào tạo PCCC|fire training|全员消防培训。|Toàn bộ NV được đào tạo PCCC.
+疏散时间|thời gian sơ tán|evacuation time|疏散时间三分钟。|Thời gian sơ tán 3 phút.
+通道宽度|chiều rộng lối đi|aisle width|通道宽度至少一米。|Lối đi rộng ít nhất 1 mét.
+堵塞|tắc nghẽn|blocked|通道被堵塞。|Lối đi bị chặn.
+建筑安全|an toàn công trình|building safety|建筑安全要有结构报告。|An toàn công trình cần báo cáo kết cấu.
+结构安全|an toàn kết cấu|structural safety|结构安全评估。|Đánh giá an toàn kết cấu.
+裂缝|vết nứt|crack|墙上有裂缝。|Tường có vết nứt.
+承重|chịu tải|load-bearing|楼板承重不够。|Sàn chịu tải không đủ.
+电气安全|an toàn điện|electrical safety|电气安全检查。|Kiểm tra an toàn điện.
+接地|tiếp đất|grounding|机器要接地。|Máy phải tiếp đất.
+漏电|rò điện|electric leakage|安装漏电保护器。|Lắp thiết bị chống rò điện.
+防护栏|lan can bảo vệ|guardrail|高处要有防护栏。|Chỗ cao phải có lan can.
+化学品存放|lưu trữ hoá chất|chemical storage|化学品存放要有二次容器。|Lưu hoá chất phải có khay chứa thứ cấp.
+化学品安全技术说明书|phiếu an toàn hoá chất (SDS)|SDS|现场要有越南语的化学品安全技术说明书。|Hiện trường phải có SDS tiếng Việt.
+紧急淋浴|vòi tắm khẩn cấp|emergency shower|紧急淋浴每周测试。|Vòi tắm khẩn cấp kiểm tra hằng tuần.
+标签不清|nhãn không rõ|unclear label|化学品标签不清。|Nhãn hoá chất không rõ.
+机器防护|che chắn máy|machine guarding|机器防护缺失。|Thiếu che chắn máy.
+皮带罩|nắp che dây curoa|belt guard|针车要有皮带罩。|Máy may phải có nắp che curoa.
+护眼罩|kính che mắt máy may|eye guard|针车要装护眼罩。|Máy may phải lắp kính che mắt.
+手指护罩|tấm che ngón tay|finger guard|针车要有手指护罩。|Máy may phải có tấm che ngón tay.
+宿舍检查|kiểm tra ký túc xá|dormitory inspection|审核员会去宿舍检查。|Chuyên gia sẽ kiểm tra ký túc xá.
+人均面积|diện tích bình quân|space per person|宿舍人均面积。|Diện tích bình quân KTX.
+男女分开|nam nữ tách riêng|separate by gender|宿舍要男女分开。|KTX phải tách nam nữ.
+厕所数量|số nhà vệ sinh|number of toilets|厕所数量要够。|Số nhà vệ sinh phải đủ.
+卫生条件|điều kiện vệ sinh|sanitary conditions|食堂卫生条件。|Điều kiện vệ sinh nhà ăn.
+饮水检测|kiểm nghiệm nước uống|drinking water test|每年饮水检测。|Kiểm nghiệm nước uống hằng năm.
+医疗设施|cơ sở y tế|medical facilities|工厂有医疗设施。|Nhà máy có cơ sở y tế.
+急救员|nhân viên sơ cứu|first aider|每班有急救员。|Mỗi ca có nhân viên sơ cứu.
+急救培训|đào tạo sơ cứu|first-aid training|急救员要有急救培训证书。|Nhân viên sơ cứu phải có chứng chỉ.
+噪音检测|đo tiếng ồn|noise measurement|每年做噪音检测。|Mỗi năm đo tiếng ồn.
+照度检测|đo độ sáng|lighting measurement|照度检测要达标。|Đo độ sáng phải đạt.
+工作环境检测|quan trắc môi trường lao động|workplace monitoring|每年工作环境检测。|Quan trắc môi trường lao động hằng năm.
+职业健康检查|khám sức khoẻ nghề nghiệp|occupational health check|接触粉尘的员工要做职业健康检查。|NLĐ tiếp xúc bụi phải khám sức khoẻ nghề nghiệp.
+上岗前体检|khám trước khi vào làm|pre-employment medical|上岗前体检。|Khám sức khoẻ trước khi vào làm.
+离岗体检|khám khi nghỉ việc|exit medical|离岗体检。|Khám sức khoẻ khi nghỉ việc.
+防护用品发放记录|sổ cấp phát PPE|PPE issuance record|保留防护用品发放记录。|Lưu sổ cấp phát PPE.
+佩戴|đeo; mang|wear (PPE)|员工没有佩戴口罩。|NLĐ không đeo khẩu trang.
+正确佩戴|đeo đúng cách|wear correctly|培训正确佩戴耳塞。|Đào tạo đeo nút tai đúng cách.
+安全标识|biển báo an toàn|safety signs|张贴安全标识。|Dán biển báo an toàn.
+警示标志|biển cảnh báo|warning sign|危险区域有警示标志。|Khu nguy hiểm có biển cảnh báo.
+特种设备|thiết bị đặc biệt (yêu cầu nghiêm ngặt)|special equipment|锅炉、电梯是特种设备。|Lò hơi, thang máy là thiết bị đặc biệt.
+特种作业|công việc đặc thù|special operations|电工是特种作业。|Thợ điện là công việc đặc thù.
+持证上岗|có chứng chỉ mới làm|certified operation|特种作业要持证上岗。|Công việc đặc thù phải có chứng chỉ.
+定期检验|kiểm định định kỳ|periodic inspection|压力容器定期检验。|Bình áp lực kiểm định định kỳ.
+检验合格证|tem kiểm định|inspection certificate|电梯有检验合格证。|Thang máy có tem kiểm định.
+压力容器|bình chịu áp lực|pressure vessel|空压机储气罐是压力容器。|Bình khí máy nén là bình chịu áp lực.
+供应链安全|an ninh chuỗi cung ứng|supply chain security|反恐审核看供应链安全。|Đánh giá C-TPAT xem an ninh chuỗi cung ứng.
+门禁管理|quản lý ra vào|access control management|工厂有门禁管理。|Nhà máy có quản lý ra vào.
+访客登记|đăng ký khách|visitor registration|访客登记要看证件。|Đăng ký khách phải xem giấy tờ.
+监控摄像头|camera giám sát|CCTV camera|装监控摄像头。|Lắp camera giám sát.
+监控录像|bản ghi camera|CCTV footage|监控录像保存九十天。|Bản ghi camera lưu 90 ngày.
+围墙|tường rào|perimeter fence|围墙要完整。|Tường rào phải nguyên vẹn.
+保安巡逻|bảo vệ tuần tra|security patrol|保安每两小时巡逻。|Bảo vệ tuần tra hai tiếng một lần.
+封条|niêm phong (seal)|seal|货柜要上封条。|Container phải niêm phong.
+高保封|seal an ninh cao|high-security seal|用高保封。|Dùng seal an ninh cao.
+七点检查|kiểm tra 7 điểm container|seven-point inspection|装柜前做七点检查。|Trước khi đóng container kiểm tra 7 điểm.
+装柜监督|giám sát đóng container|loading supervision|装柜要有人监督。|Đóng container phải có người giám sát.
+货物安全|an ninh hàng hoá|cargo security|保证货物安全。|Đảm bảo an ninh hàng hoá.
+钥匙管理|quản lý chìa khoá|key control|钥匙管理要登记。|Quản lý chìa khoá phải đăng ký.
+背景调查|thẩm tra lý lịch|background check|关键岗位做背景调查。|Vị trí quan trọng thẩm tra lý lịch.
+信息技术安全|an ninh CNTT|IT security|审核也看信息技术安全。|Đánh giá cũng xem an ninh CNTT.
+质量审核清单|danh mục đánh giá chất lượng|quality audit checklist|按客户的质量审核清单。|Theo checklist chất lượng của khách.
+工厂能力|năng lực nhà máy|factory capability|评估工厂能力。|Đánh giá năng lực nhà máy.
+工厂布局|bố trí nhà máy|factory layout|审核员看工厂布局图。|Chuyên gia xem sơ đồ bố trí nhà máy.
+设备清单|danh sách thiết bị|equipment list|提供设备清单。|Cung cấp danh sách thiết bị.
+生产流程图|lưu đồ sản xuất|production flowchart|提供生产流程图。|Cung cấp lưu đồ sản xuất.
+质量控制点|điểm kiểm soát chất lượng|quality control point|设置质量控制点。|Thiết lập điểm kiểm soát chất lượng.
+产前检验|kiểm tra trước sản xuất|pre-production inspection|产前检验看物料。|Kiểm tra trước sản xuất xem vật tư.
+解雇|sa thải|dismiss|解雇要按法律程序。|Sa thải phải theo trình tự luật.
+辞退|cho thôi việc|lay off|无故辞退员工。|Cho thôi việc vô cớ.
+遣散费|trợ cấp thôi việc|severance pay|支付遣散费。|Trả trợ cấp thôi việc.
+离职补偿|bồi thường nghỉ việc|termination compensation|离职补偿按工龄算。|Bồi thường nghỉ việc tính theo thâm niên.
+工龄|thâm niên|length of service|工龄五年。|Thâm niên 5 năm.
+合同期限|thời hạn hợp đồng|contract term|合同期限一年。|Thời hạn hợp đồng một năm.
+无固定期限合同|hợp đồng không xác định thời hạn|indefinite-term contract|签两次以后转无固定期限合同。|Ký hai lần thì chuyển hợp đồng không xác định thời hạn.
+劳务派遣|cho thuê lại lao động|labor dispatch|劳务派遣工也要审核。|Lao động thuê lại cũng phải đánh giá.
+临时工|lao động thời vụ|temporary worker|旺季请临时工。|Mùa cao điểm thuê thời vụ.
+学徒工|học việc|apprentice|学徒工要有协议。|Học việc phải có thoả thuận.
+实习协议|thoả thuận thực tập|internship agreement|学生实习要签实习协议。|Sinh viên thực tập phải ký thoả thuận.
+家庭作坊|xưởng hộ gia đình|home-based workshop|禁止外发给家庭作坊。|Cấm gia công ngoài cho xưởng hộ gia đình.
+分包商|nhà thầu phụ|subcontractor|分包商要报备给客户。|Nhà thầu phụ phải báo khách.
+未授权分包|gia công phụ không được phép|unauthorized subcontracting|未授权分包是严重问题。|Gia công phụ không phép là lỗi nghiêm trọng.
+报备|báo cáo đăng ký|report and register|新分包商要报备。|NCC phụ mới phải đăng ký.
+外籍工人|lao động nước ngoài|migrant worker|外籍工人的合同要用母语。|Hợp đồng lao động nước ngoài phải bằng tiếng mẹ đẻ.
+母语|tiếng mẹ đẻ|native language|培训用员工的母语。|Đào tạo bằng tiếng mẹ đẻ của NLĐ.
+劳动合同副本|bản sao hợp đồng lao động|copy of labor contract|员工要拿到劳动合同副本。|NLĐ phải được nhận bản sao hợp đồng.
+废水排放口|cửa xả nước thải|wastewater outlet|废水排放口要有标志。|Cửa xả nước thải phải có biển báo.
+雨污分流|tách nước mưa và nước thải|separate stormwater and sewage|厂区雨污分流。|Nhà máy tách nước mưa và nước thải.
+化粪池|bể tự hoại|septic tank|化粪池定期清理。|Bể tự hoại hút định kỳ.
+危废仓库|kho chất thải nguy hại|hazardous waste storage|危废仓库要防渗、防雨。|Kho CTNH phải chống thấm, chống mưa.
+防渗|chống thấm|anti-seepage|地面要防渗。|Sàn phải chống thấm.
+泄漏应急|ứng phó tràn đổ|spill response|准备泄漏应急物资。|Chuẩn bị vật tư ứng phó tràn đổ.
+废气排放口|ống xả khí thải|exhaust stack|废气排放口监测。|Quan trắc ống xả khí thải.
+在线监测|quan trắc tự động|online monitoring|废水在线监测。|Quan trắc nước thải tự động.
+污泥|bùn thải|sludge|污泥交给有资质的公司。|Bùn thải giao công ty có phép.
+回收商|đơn vị thu mua phế liệu|recycler|废纸卖给回收商。|Giấy vụn bán cho đơn vị thu mua.
+废弃物台账|sổ chất thải|waste log|记录废弃物台账。|Ghi sổ chất thải.
+地面整洁|sàn sạch sẽ|clean floor|车间地面整洁。|Sàn xưởng sạch sẽ.
+物品摆放|sắp xếp đồ đạc|item placement|物品摆放整齐。|Đồ đạc xếp gọn.
+标线|vạch kẻ|floor marking|地面标线清楚。|Vạch kẻ sàn rõ ràng.
+审核员到了|chuyên gia đến rồi|the auditor has arrived|审核员到了，请到会议室。|Chuyên gia đến rồi, mời vào phòng họp.
+请出示证件|xin xuất trình giấy tờ|please show your ID|审核员请出示证件。|Chuyên gia vui lòng xuất trình giấy tờ.
+工厂概况|tổng quan nhà máy|factory overview|先介绍工厂概况。|Giới thiệu tổng quan nhà máy trước.
+员工总数|tổng số NLĐ|total headcount|员工总数一千二百人。|Tổng số NLĐ 1.200 người.
+男女比例|tỉ lệ nam nữ|gender ratio|男女比例三比七。|Tỉ lệ nam nữ 3:7.
+厂房面积|diện tích nhà xưởng|factory floor area|厂房面积两万平方米。|Diện tích xưởng 20.000 m².
+楼层数|số tầng|number of floors|厂房有三层。|Nhà xưởng có ba tầng.
+抽样名单|danh sách lấy mẫu|sample list|审核员给了抽样名单。|Chuyên gia đưa danh sách lấy mẫu.
+准备好资料|chuẩn bị sẵn hồ sơ|have documents ready|请准备好资料。|Vui lòng chuẩn bị sẵn hồ sơ.
+原始记录|hồ sơ gốc|original records|要看原始记录。|Phải xem hồ sơ gốc.
+电子考勤|chấm công điện tử|electronic attendance|电子考勤导出数据。|Xuất dữ liệu chấm công điện tử.
+导出|xuất (dữ liệu)|export (data)|导出十二个月的数据。|Xuất dữ liệu 12 tháng.
+打卡记录|dữ liệu chấm công|punch records|打卡记录显示加班很多。|Dữ liệu chấm công cho thấy tăng ca nhiều.
+不一致|không khớp|inconsistent|考勤和工资不一致。|Chấm công và lương không khớp.
+解释原因|giải thích lý do|explain the reason|请解释原因。|Vui lòng giải thích lý do.
+补充资料|bổ sung hồ sơ|supplementary documents|审核后补充资料。|Sau đánh giá bổ sung hồ sơ.
+截图证据|ảnh chụp làm bằng chứng|screenshot evidence|拍照截图作为证据。|Chụp ảnh làm bằng chứng.
+禁止拍照|cấm chụp ảnh|no photography|样品间禁止拍照。|Phòng mẫu cấm chụp ảnh.
+保密要求|yêu cầu bảo mật|confidentiality requirement|客户有保密要求。|Khách có yêu cầu bảo mật.
+审核结论|kết luận đánh giá|audit conclusion|审核结论是通过。|Kết luận đánh giá là đạt.
+不通过|không đạt|fail|这次审核不通过。|Lần này đánh giá không đạt.
+有条件通过|đạt có điều kiện|conditional pass|有条件通过，要整改。|Đạt có điều kiện, phải khắc phục.
+下次审核|lần đánh giá sau|next audit|下次审核在六个月后。|Lần đánh giá sau sáu tháng nữa.
+审核周期|chu kỳ đánh giá|audit cycle|审核周期一年。|Chu kỳ đánh giá một năm.
+审核平台|nền tảng đánh giá|audit platform|报告上传到审核平台。|Báo cáo tải lên nền tảng đánh giá.
+共享审核|đánh giá dùng chung|shared audit|几个品牌接受共享审核。|Vài nhãn hàng chấp nhận đánh giá dùng chung.
+互认|công nhận lẫn nhau|mutual recognition|审核结果互认。|Công nhận lẫn nhau kết quả đánh giá.
+自评估|tự đánh giá|self-assessment|先做自评估问卷。|Làm bảng tự đánh giá trước.
+验证审核|đánh giá xác minh|verification audit|SLCP需要验证审核。|SLCP cần đánh giá xác minh.
+社会合规|tuân thủ xã hội|social compliance|社会合规部负责验厂。|Bộ phận tuân thủ xã hội phụ trách đánh giá.
+合规专员|chuyên viên tuân thủ|compliance officer|合规专员准备资料。|Chuyên viên tuân thủ chuẩn bị hồ sơ.
+验厂准备|chuẩn bị đánh giá nhà máy|audit preparation|验厂准备需要一个月。|Chuẩn bị đánh giá mất một tháng.
+验厂标准|tiêu chuẩn đánh giá nhà máy|audit standard|每个品牌验厂标准不同。|Mỗi nhãn hàng tiêu chuẩn khác nhau.
+品牌商|nhãn hàng|brand owner|品牌商派人来验厂。|Nhãn hàng cử người đến đánh giá.
+零售商|nhà bán lẻ|retailer|大型零售商要求验厂。|Nhà bán lẻ lớn yêu cầu đánh giá nhà máy.
+供应商行为准则|bộ quy tắc ứng xử NCC|supplier code of conduct|遵守供应商行为准则。|Tuân thủ bộ quy tắc NCC.
+当地法律|luật địa phương|local law|遵守当地法律。|Tuân thủ luật địa phương.
+较严格者为准|áp dụng mức nghiêm hơn|whichever is stricter|法律和标准以较严格者为准。|Luật và tiêu chuẩn áp dụng mức nghiêm hơn.
+政策程序|chính sách và thủ tục|policies and procedures|准备所有政策程序。|Chuẩn bị đủ chính sách thủ tục.
+招聘程序|thủ tục tuyển dụng|recruitment procedure|招聘程序要有年龄核实。|Thủ tục tuyển dụng phải xác minh tuổi.
+童工补救程序|thủ tục khắc phục lao động trẻ em|child labor remediation|制定童工补救程序。|Lập thủ tục khắc phục lao động trẻ em.
+补救|khắc phục|remediation|发现童工要补救。|Phát hiện lao động trẻ em phải khắc phục.
+送回学校|đưa về trường|return to school|补救措施包括送回学校。|Biện pháp gồm đưa trở lại trường học.
+工时管理|quản lý giờ làm|working hours management|改善工时管理。|Cải thiện quản lý giờ làm.
+工资核算|tính lương|payroll calculation|工资核算要准确。|Tính lương phải chính xác.
+福利待遇|chế độ phúc lợi|benefits|福利待遇写在合同里。|Chế độ phúc lợi ghi trong hợp đồng.
+社保缴纳|đóng BHXH|social insurance contribution|全员社保缴纳。|Đóng BHXH cho toàn bộ NLĐ.
+缴费证明|chứng từ đóng phí|contribution proof|提供社保缴费证明。|Cung cấp chứng từ đóng BHXH.
+健康安全委员会|ban an toàn sức khoẻ|health and safety committee|成立健康安全委员会。|Thành lập ban an toàn sức khoẻ.
+员工培训记录|hồ sơ đào tạo NLĐ|worker training records|员工培训记录要签名。|Hồ sơ đào tạo NLĐ phải có chữ ký.
+入职培训|đào tạo nhập môn|orientation training|新员工入职培训。|Đào tạo nhập môn cho NV mới.
+权利培训|đào tạo quyền NLĐ|rights training|员工权利培训。|Đào tạo quyền người lao động.
+证照|giấy phép các loại|licenses and permits|检查工厂证照是否齐全。|Kiểm tra giấy phép nhà máy có đủ không.
+建筑许可证|giấy phép xây dựng|building permit|提供建筑许可证。|Cung cấp giấy phép xây dựng.
+土地使用证|giấy chứng nhận quyền sử dụng đất|land use certificate|土地使用证复印件。|Bản sao sổ đất.
+消防验收意见书|biên bản nghiệm thu PCCC|fire acceptance approval|消防验收意见书。|Biên bản nghiệm thu PCCC.
+环评批复|quyết định phê duyệt ĐTM|EIA approval|环评批复文件。|Quyết định phê duyệt ĐTM.
+投资证书|giấy chứng nhận đầu tư|investment certificate|外资企业要有投资证书。|DN FDI phải có giấy chứng nhận đầu tư.
+宿舍许可|giấy phép ký túc xá|dormitory permit|宿舍许可。|Giấy phép ký túc xá.
+食堂许可|giấy phép bếp ăn|canteen license|食堂许可证有效吗？|Giấy phép bếp ăn còn hạn không?
+锅炉检验证|giấy kiểm định lò hơi|boiler inspection certificate|锅炉检验证过期了。|Giấy kiểm định lò hơi hết hạn.
+电梯检验证|giấy kiểm định thang máy|elevator certificate|电梯检验证贴在电梯里。|Giấy kiểm định dán trong thang máy.
+避雷检测|kiểm tra chống sét|lightning protection test|每年避雷检测。|Hằng năm kiểm tra chống sét.
+到期日|ngày hết hạn|expiry date|注意证照到期日。|Chú ý ngày hết hạn giấy phép.
+缺失|thiếu|missing|这份文件缺失。|Tài liệu này bị thiếu.
+不完整|không đầy đủ|incomplete|记录不完整。|Hồ sơ không đầy đủ.
+不准确|không chính xác|inaccurate|数据不准确。|Số liệu không chính xác.
+不清楚|không rõ|unclear|标签不清楚。|Nhãn không rõ.
+不足|chưa đủ|insufficient|照明不足。|Chiếu sáng chưa đủ.
+未执行|chưa thực hiện|not implemented|程序有，但未执行。|Có thủ tục nhưng chưa thực hiện.
+未建立|chưa thiết lập|not established|未建立申诉机制。|Chưa thiết lập cơ chế khiếu nại.
+未培训|chưa đào tạo|not trained|员工未培训。|NLĐ chưa được đào tạo.
+未佩戴|không đeo|not worn|员工未佩戴防护用品。|NLĐ không đeo bảo hộ.
+未张贴|chưa niêm yết|not posted|政策未张贴。|Chính sách chưa niêm yết.
+已整改|đã khắc phục|rectified|问题已整改。|Vấn đề đã khắc phục.
+整改中|đang khắc phục|in progress|还在整改中。|Vẫn đang khắc phục.
+立即整改|khắc phục ngay|rectify immediately|现场立即整改。|Khắc phục ngay tại chỗ.
+现场整改|khắc phục tại chỗ|on-site correction|审核时现场整改了。|Khi đánh giá đã khắc phục tại chỗ.
+长期改善|cải thiện dài hạn|long-term improvement|这个需要长期改善。|Việc này cần cải thiện dài hạn.
+负责部门|bộ phận phụ trách|responsible department|写明负责部门。|Ghi rõ bộ phận phụ trách.
+完成日期|ngày hoàn thành|completion date|计划完成日期。|Ngày hoàn thành dự kiến.
+验货标准|tiêu chuẩn kiểm hàng|inspection standard|按AQL验货标准。|Theo tiêu chuẩn kiểm AQL.
+抽样数量|số lượng mẫu|sample size|抽样数量是二百。|Số mẫu là 200.
+验货报告单|phiếu báo cáo kiểm hàng|inspection report form|验货报告单签字。|Ký phiếu báo cáo kiểm hàng.
+开箱|mở thùng|open cartons|随机开箱检查。|Mở thùng ngẫu nhiên kiểm tra.
+箱数|số thùng|carton count|核对箱数。|Đối chiếu số thùng.
+尺寸测量|đo kích thước|dimension measurement|做尺寸测量。|Đo kích thước.
+功能测试|thử chức năng|function test|拉链做功能测试。|Khoá kéo thử chức năng.
+外观检查|kiểm tra ngoại quan|visual check|外观检查没问题。|Kiểm tra ngoại quan không vấn đề.
+包装检查|kiểm tra đóng gói|packing check|包装检查唛头和条码。|Kiểm tra đóng gói xem mark và mã vạch.
+条码扫描|quét mã vạch|barcode scan|条码扫描能读。|Quét mã vạch đọc được.
+重验|kiểm lại|re-inspection|不合格要重验。|Không đạt phải kiểm lại.
+重验费|phí kiểm lại|re-inspection fee|重验费工厂出。|Phí kiểm lại nhà máy chịu.
+返工后重验|làm lại rồi kiểm lại|re-inspect after rework|返工后重验通过。|Làm lại rồi kiểm lại đạt.
+放行证书|giấy cho phép xuất|release certificate|验货通过发放行证书。|Kiểm đạt cấp giấy cho xuất.
+出货许可|cho phép xuất hàng|shipment approval|拿到出货许可。|Nhận được cho phép xuất hàng.
+社会管理体系|hệ thống quản lý xã hội|social management system|建立社会管理体系。|Xây dựng hệ thống quản lý xã hội.
+员工参与和保护|sự tham gia và bảo vệ NLĐ|worker involvement and protection|员工参与和保护是第二条原则。|Sự tham gia và bảo vệ NLĐ là nguyên tắc thứ hai.
+公平报酬|thù lao công bằng|fair remuneration|保证公平报酬。|Đảm bảo thù lao công bằng.
+体面工时|giờ làm hợp lý|decent working hours|体面工时。|Giờ làm hợp lý.
+职业健康与安全|an toàn và sức khoẻ nghề nghiệp|occupational health and safety|职业健康与安全条款。|Điều khoản an toàn sức khoẻ nghề nghiệp.
+特殊保护|bảo vệ đặc biệt|special protection|年轻工人要特殊保护。|Lao động trẻ phải được bảo vệ đặc biệt.
+年轻工人|lao động trẻ (15–18)|young workers|年轻工人不能做危险工作。|Lao động trẻ không làm việc nguy hiểm.
+弱势群体|nhóm yếu thế|vulnerable groups|保护弱势群体。|Bảo vệ nhóm yếu thế.
+不稳定就业|việc làm bấp bênh|precarious employment|避免不稳定就业。|Tránh việc làm bấp bênh.
+抵债劳动|lao động gán nợ|bonded labour|禁止抵债劳动。|Cấm lao động gán nợ.
+道德商业行为|hành vi kinh doanh có đạo đức|ethical business behaviour|遵守道德商业行为。|Tuân thủ kinh doanh có đạo đức.
+核实|xác minh|verify|审核员核实工资。|Chuyên gia xác minh lương.
+取证|thu thập bằng chứng|gather evidence|拍照取证。|Chụp ảnh thu bằng chứng.
+签字确认|ký xác nhận|sign to confirm|双方签字确认。|Hai bên ký xác nhận.
+三角验证|đối chiếu ba nguồn|triangulation|访谈、文件、现场三角验证。|Đối chiếu ba nguồn: phỏng vấn, hồ sơ, hiện trường.
+样本量|cỡ mẫu|sample size|员工访谈样本量。|Cỡ mẫu phỏng vấn NLĐ.
+随机抽取|chọn ngẫu nhiên|random selection|随机抽取员工。|Chọn ngẫu nhiên NLĐ.
+代表性|tính đại diện|representativeness|样本要有代表性。|Mẫu phải mang tính đại diện.
+各部门|các bộ phận|all departments|从各部门抽人。|Lấy người từ các bộ phận.
+各班次|các ca|all shifts|包括各班次。|Bao gồm các ca.
+新老员工|NLĐ mới và cũ|new and old workers|新老员工都要访谈。|Phỏng vấn cả NLĐ mới và cũ.
+访谈记录|biên bản phỏng vấn|interview notes|整理访谈记录。|Tổng hợp biên bản phỏng vấn.
+员工反映|NLĐ phản ánh|workers report|员工反映加班太多。|NLĐ phản ánh tăng ca nhiều.
+不满|bất mãn|dissatisfied|员工对食堂不满。|NLĐ bất mãn với nhà ăn.
+投诉箱|hộp khiếu nại|complaint box|投诉箱每周打开。|Hộp khiếu nại mở hằng tuần.
+钥匙由工会保管|chìa khoá do công đoàn giữ|key kept by the union|投诉箱钥匙由工会保管。|Chìa khoá hộp khiếu nại do công đoàn giữ.
+员工满意度|mức hài lòng NLĐ|employee satisfaction|做员工满意度调查。|Khảo sát hài lòng NLĐ.
+员工流失|NLĐ nghỉ việc|staff turnover|员工流失高说明有问题。|NLĐ nghỉ nhiều cho thấy có vấn đề.
+离职面谈|phỏng vấn khi nghỉ việc|exit interview|做离职面谈了解原因。|Phỏng vấn khi nghỉ việc để hiểu lý do.
+环境管理|quản lý môi trường|environmental management|审核看环境管理。|Đánh giá xem quản lý môi trường.
+排放标准|tiêu chuẩn xả thải|discharge standard|执行越南排放标准。|Áp dụng tiêu chuẩn xả thải VN.
+监测报告|báo cáo quan trắc|monitoring report|提供环境监测报告。|Cung cấp báo cáo quan trắc môi trường.
+化学需氧量|nhu cầu oxy hoá học (COD)|COD|废水化学需氧量超标。|COD nước thải vượt chuẩn.
+生化需氧量|nhu cầu oxy sinh hoá (BOD)|BOD|测生化需氧量。|Đo BOD.
+悬浮物|chất rắn lơ lửng|suspended solids|悬浮物浓度。|Nồng độ chất rắn lơ lửng.
+氨氮|amoni|ammonia nitrogen|氨氮达标。|Amoni đạt chuẩn.
+粉尘|bụi|dust|打磨车间粉尘大。|Xưởng mài nhiều bụi.
+居民投诉|dân khiếu nại|community complaint|没有居民投诉。|Không có dân khiếu nại.
+噪声扰民|ồn ảnh hưởng dân|noise nuisance|夜间噪声扰民。|Ban đêm ồn ảnh hưởng dân.
+环境事故|sự cố môi trường|environmental incident|没有发生环境事故。|Không xảy ra sự cố môi trường.
+土壤污染|ô nhiễm đất|soil contamination|防止土壤污染。|Phòng ô nhiễm đất.
+油罐|bồn dầu|oil tank|油罐要有围堰。|Bồn dầu phải có đê bao.
+燃料|nhiên liệu|fuel|锅炉燃料是生物质。|Nhiên liệu lò hơi là sinh khối.
+生物质|sinh khối|biomass|生物质锅炉。|Lò hơi sinh khối.
+燃煤|đốt than|coal-fired|客户不接受燃煤锅炉。|Khách không chấp nhận lò hơi đốt than.
+冷媒|môi chất lạnh|refrigerant|空调冷媒泄漏。|Rò môi chất lạnh điều hoà.
+臭氧层|tầng ozone|ozone layer|消耗臭氧层物质。|Chất làm suy giảm tầng ozone.
+宿舍楼|toà ký túc xá|dormitory building|宿舍楼和厂房分开。|Toà KTX tách nhà xưởng.
+床位|giường|bed space|每人一个床位。|Mỗi người một giường.
+上下铺|giường tầng|bunk bed|上下铺要有护栏。|Giường tầng phải có lan can.
+私人空间|không gian riêng|personal space|员工有私人空间。|NLĐ có không gian riêng.
+热水|nước nóng|hot water|宿舍有热水。|KTX có nước nóng.
+洗衣房|phòng giặt|laundry room|宿舍有洗衣房。|KTX có phòng giặt.
+门禁时间|giờ đóng cổng|curfew|宿舍不应有限制自由的门禁时间。|KTX không được giới hạn tự do đi lại.
+行动自由|tự do đi lại|freedom of movement|员工有行动自由。|NLĐ có quyền tự do đi lại.
+上厕所|đi vệ sinh|go to the toilet|上厕所不能限制。|Không được hạn chế đi vệ sinh.
+喝水自由|tự do uống nước|free access to water|员工可以自由喝水。|NLĐ được uống nước tự do.
+厕所卫生|vệ sinh nhà vệ sinh|toilet hygiene|厕所卫生要每天打扫。|Nhà vệ sinh phải dọn hằng ngày.
+肥皂|xà phòng|soap|洗手间要有肥皂。|Nhà vệ sinh phải có xà phòng.
+厕纸|giấy vệ sinh|toilet paper|厕纸要供应。|Phải cung cấp giấy vệ sinh.
+更衣柜|tủ thay đồ|changing locker|女工有更衣柜。|Lao động nữ có tủ thay đồ.
+休息区|khu nghỉ|rest area|设员工休息区。|Có khu nghỉ cho NLĐ.
+座椅|ghế ngồi|seating|站立工作要提供座椅休息。|Làm việc đứng phải có ghế nghỉ.
+扶手|tay vịn|handrail|楼梯两边有扶手。|Hai bên cầu thang có tay vịn.
+高温作业|làm việc nhiệt độ cao|work in high temperature|高温作业要防暑。|Làm việc nhiệt cao phải chống nóng.
+防暑降温|chống nóng hạ nhiệt|heat stress prevention|夏天防暑降温措施。|Biện pháp chống nóng mùa hè.
+中暑|say nắng|heatstroke|预防中暑。|Phòng say nắng.
+电解质饮料|nước điện giải|electrolyte drink|高温天提供电解质饮料。|Ngày nóng cấp nước điện giải.
+违反|vi phạm|violate|违反劳动法。|Vi phạm luật lao động.
+违规|sai quy định|violation of rules|这是违规操作。|Đây là thao tác sai quy định.
+合法|hợp pháp|legal|加班要合法。|Tăng ca phải hợp pháp.
+非法|bất hợp pháp|illegal|非法用工。|Sử dụng lao động bất hợp pháp.
+法定|theo luật định|statutory|法定假日。|Ngày nghỉ theo luật.
+隐瞒|che giấu|conceal|不要隐瞒问题。|Đừng che giấu vấn đề.
+撒谎|nói dối|lie|审核时撒谎很严重。|Nói dối khi đánh giá rất nghiêm trọng.
+承认|thừa nhận|admit|工厂承认问题。|Nhà máy thừa nhận vấn đề.
+贿赂审核员|hối lộ chuyên gia|bribe the auditor|贿赂审核员会被列入黑名单。|Hối lộ chuyên gia sẽ bị đưa vào danh sách đen.
+利诱|dụ dỗ bằng lợi ích|inducement|不能用礼物利诱。|Không được dùng quà dụ dỗ.
+独立性|tính độc lập|independence|审核员要保持独立性。|Chuyên gia phải giữ tính độc lập.
+客观|khách quan|objective|审核要客观。|Đánh giá phải khách quan.
+公平|công bằng|fair|对所有工厂公平。|Công bằng với mọi nhà máy.
+专业判断|phán đoán chuyên môn|professional judgment|审核员的专业判断。|Phán đoán chuyên môn của chuyên gia.
+争议处理|xử lý tranh chấp|dispute resolution|对结果有争议可以申请争议处理。|Tranh chấp kết quả có thể đề nghị xử lý.
+质量回访|kiểm tra lại chất lượng đánh giá|audit quality check|审核公司做质量回访。|Công ty đánh giá kiểm tra lại chất lượng.
+影子审核|đánh giá bóng|shadow audit|品牌派人做影子审核。|Nhãn hàng cử người đánh giá bóng.
+审核员行为|hành vi chuyên gia đánh giá|auditor conduct|举报审核员不当行为。|Tố giác hành vi sai của chuyên gia.
+审核员资质|năng lực chuyên gia|auditor qualification|审核员资质要认证。|Năng lực chuyên gia phải được chứng nhận.
+审核员证书|chứng chỉ chuyên gia đánh giá|auditor certificate|他有审核员证书。|Anh ấy có chứng chỉ chuyên gia.
+审核语言|ngôn ngữ đánh giá|audit language|审核语言是越南语。|Ngôn ngữ đánh giá là tiếng Việt.
+现场翻译|phiên dịch tại chỗ|on-site interpreter|需要现场翻译。|Cần phiên dịch tại chỗ.
+独立翻译|phiên dịch độc lập|independent interpreter|员工访谈用独立翻译。|Phỏng vấn NLĐ dùng phiên dịch độc lập.
+工作场所|nơi làm việc|workplace|工作场所要安全。|Nơi làm việc phải an toàn.
+危险作业|công việc nguy hiểm|hazardous work|危险作业要审批。|Công việc nguy hiểm phải được duyệt.
+动火作业|công việc phát lửa (hàn, cắt)|hot work|动火作业要许可证。|Hàn cắt phải có giấy phép.
+作业许可|giấy phép công việc|work permit|高处作业要作业许可。|Làm việc trên cao phải có giấy phép.
+高处作业|làm việc trên cao|working at height|高处作业系安全带。|Làm việc trên cao phải đeo dây an toàn.
+安全带|dây an toàn|safety harness|系好安全带。|Đeo dây an toàn cẩn thận.
+受限空间|không gian hạn chế|confined space|进入受限空间要检测气体。|Vào không gian hạn chế phải đo khí.
+气体检测|đo khí|gas detection|先做气体检测。|Đo khí trước.
+监护人|người giám sát|attendant|受限空间外要有监护人。|Ngoài không gian hạn chế phải có người giám sát.
+承包商管理|quản lý nhà thầu|contractor management|外来承包商要安全培训。|Nhà thầu bên ngoài phải đào tạo an toàn.
+安全交底|phổ biến an toàn|safety briefing|施工前安全交底。|Trước thi công phổ biến an toàn.
+施工|thi công|construction|厂区内施工。|Thi công trong nhà máy.
+脚手架|giàn giáo|scaffolding|脚手架要检查。|Giàn giáo phải kiểm tra.
+叉车证|bằng lái xe nâng|forklift license|叉车司机要有叉车证。|Tài xế xe nâng phải có bằng.
+限速|giới hạn tốc độ|speed limit|厂内限速五公里。|Trong nhà máy giới hạn 5 km/h.
+人车分流|tách người và xe|separate pedestrians and vehicles|仓库人车分流。|Kho tách lối người và xe.
+货架安全|an toàn kệ hàng|racking safety|货架要固定。|Kệ phải cố định.
+堆放高度|chiều cao chất hàng|stacking height|堆放高度不超过两米。|Chất hàng không quá 2 m.
+离墙|cách tường|away from walls|货物离墙五十厘米。|Hàng cách tường 50 cm.
+离灯|cách đèn|away from lights|货物离灯五十厘米。|Hàng cách đèn 50 cm.
+易燃物|vật dễ cháy|flammable materials|易燃物远离火源。|Vật dễ cháy để xa nguồn lửa.
+火源|nguồn lửa|ignition source|仓库禁止火源。|Kho cấm nguồn lửa.
+审核前一周|một tuần trước đánh giá|a week before the audit|审核前一周开准备会。|Một tuần trước đánh giá họp chuẩn bị.
+大扫除|tổng vệ sinh|big clean-up|验厂前大扫除。|Trước đánh giá tổng vệ sinh.
+资料夹|bìa hồ sơ|binder|按条款整理资料夹。|Sắp hồ sơ theo điều khoản.
+索引|mục lục tra cứu|index|资料加索引方便查找。|Hồ sơ thêm mục lục cho dễ tìm.
+责任分工|phân công trách nhiệm|division of responsibilities|迎审责任分工。|Phân công trách nhiệm đón đánh giá.
+陪同|đi cùng|accompany|主管陪同审核员。|Chủ quản đi cùng chuyên gia.
+带审核员参观|dẫn chuyên gia tham quan|tour the auditor|带审核员参观车间。|Dẫn chuyên gia tham quan xưởng.
+路线|lộ trình|route|审核员自己选路线。|Chuyên gia tự chọn lộ trình.
+任何地方|bất cứ nơi nào|anywhere|审核员可以去任何地方。|Chuyên gia có thể đi bất cứ đâu.
+不能阻拦|không được ngăn cản|must not obstruct|不能阻拦审核员。|Không được ngăn cản chuyên gia.
+午餐安排|sắp xếp bữa trưa|lunch arrangement|审核员的午餐安排。|Sắp xếp bữa trưa cho chuyên gia.
+审核结束|kết thúc đánh giá|end of audit|审核结束签字。|Kết thúc đánh giá ký tên.
+确认签字|ký xác nhận|confirmation signature|工厂代表确认签字。|Đại diện nhà máy ký xác nhận.
+报告发出|gửi báo cáo|report issued|报告七个工作日内发出。|Báo cáo gửi trong 7 ngày làm việc.
+工作日|ngày làm việc|working day|十个工作日内整改。|Khắc phục trong 10 ngày làm việc.
+跟进审核|đánh giá theo dõi|follow-up audit|三个月后跟进审核。|Ba tháng sau đánh giá theo dõi.
+书面跟进|theo dõi bằng văn bản|desktop follow-up|小问题可以书面跟进。|Lỗi nhỏ có thể theo dõi bằng văn bản.
+现场跟进|theo dõi tại hiện trường|on-site follow-up|大问题要现场跟进。|Lỗi lớn phải theo dõi tại hiện trường.
+历史记录|lịch sử đánh giá|audit history|看工厂的历史记录。|Xem lịch sử đánh giá nhà máy.
+改善趋势|xu hướng cải thiện|improvement trend|分数有改善趋势。|Điểm số có xu hướng cải thiện.
+满分|điểm tối đa|full marks|满分一百。|Điểm tối đa 100.
+负责任采购|mua hàng có trách nhiệm|responsible sourcing|品牌推动负责任采购。|Nhãn hàng thúc đẩy mua hàng có trách nhiệm.
+采购行为|hành vi mua hàng|purchasing practices|品牌的采购行为影响加班。|Cách mua hàng của nhãn ảnh hưởng tăng ca.
+订单压力|áp lực đơn hàng|order pressure|订单压力导致超时加班。|Áp lực đơn gây tăng ca quá giờ.
+能力建设|nâng cao năng lực|capacity building|品牌帮助工厂能力建设。|Nhãn hàng hỗ trợ nhà máy nâng cao năng lực.
+培训项目|dự án đào tạo|training program|参加品牌的培训项目。|Tham gia chương trình đào tạo của nhãn.
+合作伙伴关系|quan hệ đối tác|partnership|和工厂建立合作伙伴关系。|Xây dựng quan hệ đối tác với nhà máy.
+一级供应商|NCC cấp 1|tier 1 supplier|成衣厂是一级供应商。|Xưởng may là NCC cấp 1.
+二级供应商|NCC cấp 2|tier 2 supplier|面料厂是二级供应商。|Xưởng vải là NCC cấp 2.
+供应链地图|bản đồ chuỗi cung ứng|supply chain map|画供应链地图。|Vẽ bản đồ chuỗi cung ứng.
+工厂名单|danh sách nhà máy|factory list|品牌公开工厂名单。|Nhãn hàng công khai danh sách nhà máy.
+公开披露|công bố công khai|public disclosure|公开披露供应商信息。|Công bố công khai thông tin NCC.
+退出策略|chiến lược rút lui|exit strategy|负责任的退出策略。|Chiến lược rút lui có trách nhiệm.
+终止合作|chấm dứt hợp tác|terminate cooperation|严重问题会终止合作。|Lỗi nghiêm trọng sẽ chấm dứt hợp tác.
+观察期|thời gian theo dõi|probation period|工厂进入观察期。|Nhà máy vào thời gian theo dõi.
+警告信|thư cảnh cáo|warning letter|品牌发了警告信。|Nhãn hàng gửi thư cảnh cáo.
+暂停下单|tạm dừng đặt hàng|order suspension|暂停下单直到整改完成。|Tạm dừng đặt hàng đến khi khắc phục xong.
+你在这里工作多久了|bạn làm ở đây bao lâu rồi|how long have you worked here?|审核员问：你在这里工作多久了？|Chuyên gia hỏi: bạn làm ở đây bao lâu rồi?
+每天工作几个小时|mỗi ngày làm mấy tiếng|how many hours a day?|你每天工作几个小时？|Mỗi ngày bạn làm mấy tiếng?
+一个月休息几天|một tháng nghỉ mấy ngày|how many days off a month?|一个月休息几天？|Một tháng nghỉ mấy ngày?
+工资够不够|lương có đủ không|is the pay enough?|你觉得工资够不够？|Bạn thấy lương có đủ không?
+有没有被罚款|có bị phạt tiền không|have you been fined?|有没有被罚款？|Có bị phạt tiền không?
+可以拒绝加班吗|có thể từ chối tăng ca không|can you refuse overtime?|你可以拒绝加班吗？|Bạn có thể từ chối tăng ca không?
+主管态度|thái độ chủ quản|supervisor's attitude|主管态度好吗？|Thái độ chủ quản có tốt không?
+有什么意见|có ý kiến gì|any opinions?|你对公司有什么意见？|Bạn có ý kiến gì về công ty?
+放心说|cứ yên tâm nói|feel free to speak|这是保密的，放心说。|Đây là bảo mật, cứ yên tâm nói.
+不会告诉公司|sẽ không nói với công ty|won't tell the company|你说的我不会告诉公司。|Điều bạn nói tôi sẽ không nói với công ty.
+工资怎么算|lương tính thế nào|how is pay calculated?|你知道工资怎么算吗？|Bạn biết lương tính thế nào không?
+看得懂工资条吗|đọc hiểu phiếu lương không|can you read your payslip?|你看得懂工资条吗？|Bạn đọc hiểu phiếu lương không?
+培训过吗|đã được đào tạo chưa|have you been trained?|消防培训过吗？|Đã được đào tạo PCCC chưa?
+知道安全出口在哪里吗|biết lối thoát hiểm ở đâu không|do you know where the exit is?|你知道安全出口在哪里吗？|Bạn biết lối thoát hiểm ở đâu không?
+人权尽职调查|thẩm định nhân quyền|human rights due diligence|欧盟要求人权尽职调查。|EU yêu cầu thẩm định nhân quyền.
+强迫劳动风险|rủi ro lao động cưỡng bức|forced labor risk|评估强迫劳动风险。|Đánh giá rủi ro lao động cưỡng bức.
+维吾尔|Duy Ngô Nhĩ|Uyghur|维吾尔强迫劳动预防法。|Luật phòng ngừa lao động cưỡng bức người Duy Ngô Nhĩ.
+扣留货物|giữ hàng|detain shipment|美国海关扣留货物。|Hải quan Mỹ giữ hàng.
+举证|chứng minh (nghĩa vụ)|burden of proof|进口商要举证。|Nhà nhập khẩu phải chứng minh.
+原料来源证明|chứng minh nguồn nguyên liệu|proof of raw material origin|提供原料来源证明。|Cung cấp chứng minh nguồn nguyên liệu.
+采购发票|hoá đơn mua hàng|purchase invoice|提供棉花采购发票。|Cung cấp hoá đơn mua bông.
+运输单据|chứng từ vận chuyển|transport documents|运输单据证明来源。|Chứng từ vận chuyển chứng minh nguồn.
+生产记录|hồ sơ sản xuất|production records|生产记录对应订单。|Hồ sơ sản xuất khớp đơn hàng.
+可追溯文件|hồ sơ truy xuất|traceability documents|准备全套可追溯文件。|Chuẩn bị bộ hồ sơ truy xuất.
+工厂经理|giám đốc xưởng|factory manager|工厂经理参加首次会议。|Giám đốc xưởng dự họp khai mạc.
+人事经理|trưởng phòng nhân sự|HR manager|人事经理准备工资资料。|TP nhân sự chuẩn bị hồ sơ lương.
+人事专员|chuyên viên nhân sự|HR specialist|人事专员负责档案。|Chuyên viên nhân sự quản lý hồ sơ.
+工会主席|chủ tịch công đoàn|union chairman|工会主席参加访谈。|Chủ tịch công đoàn tham gia phỏng vấn.
+护士|y tá|nurse|医务室有护士。|Phòng y tế có y tá.
+厨工|nhân viên bếp|kitchen worker|厨工要有健康证。|Nhân viên bếp phải có giấy khám sức khoẻ.
+清洁工|nhân viên vệ sinh|cleaner|清洁工是外包的。|Nhân viên vệ sinh thuê ngoài.
+保安|bảo vệ|security guard|保安也要访谈。|Bảo vệ cũng phải phỏng vấn.
+外包服务|dịch vụ thuê ngoài|outsourced services|外包服务也在审核范围。|Dịch vụ thuê ngoài cũng trong phạm vi đánh giá.
+劳务公司|công ty cung ứng lao động|labor agency|劳务公司要有资质。|Công ty cung ứng lao động phải có giấy phép.
+中介|môi giới|broker; agent|通过中介招工。|Tuyển qua môi giới.
+中介费|phí môi giới|agency fee|员工不应付中介费。|NLĐ không phải trả phí môi giới.
+退还|hoàn trả|refund; reimburse|已收的费用要退还。|Phí đã thu phải hoàn trả.
+补发|trả bù|back pay|补发加班工资。|Trả bù lương tăng ca.
+补缴|đóng bù|pay arrears|补缴社保。|Đóng bù BHXH.
+差额|khoản chênh lệch|shortfall|补足工资差额。|Bù đủ chênh lệch lương.
+计算错误|tính sai|calculation error|加班费计算错误。|Tính sai tiền tăng ca.
+系统设置|cài đặt hệ thống|system settings|考勤系统设置有问题。|Cài đặt hệ thống chấm công có vấn đề.
+四舍五入问题|lỗi làm tròn|rounding issue|打卡时间四舍五入问题。|Lỗi làm tròn giờ chấm công.
+提前打卡|chấm công sớm|clock in early|员工提前打卡没算加班。|NLĐ chấm công sớm không tính tăng ca.
+下班后开会|họp sau giờ làm|meeting after work|下班后开会要算加班。|Họp sau giờ làm phải tính tăng ca.
+培训时间|thời gian đào tạo|training time|培训时间算工时。|Thời gian đào tạo tính giờ làm.
+停工待料|ngừng việc chờ liệu|idle waiting for materials|停工待料期间也要付工资。|Ngừng chờ liệu vẫn phải trả lương.
+停工工资|lương ngừng việc|idle pay|停工工资按法律支付。|Lương ngừng việc trả theo luật.
+放假通知|thông báo nghỉ|leave notice|提前发放假通知。|Gửi thông báo nghỉ trước.
+补班|làm bù|make-up workday|放假后要补班。|Nghỉ xong phải làm bù.
+倒班|đổi ca|shift rotation|两班倒。|Hai ca luân phiên.
+班表|bảng phân ca|shift schedule|提前公布班表。|Công bố bảng phân ca trước.
+排班|xếp ca|scheduling shifts|主管负责排班。|Chủ quản phụ trách xếp ca.
+工时记录系统|hệ thống ghi giờ làm|timekeeping system|工时记录系统要可靠。|Hệ thống ghi giờ phải tin cậy.
+手工考勤|chấm công thủ công|manual attendance|手工考勤容易造假。|Chấm công tay dễ làm giả.
+考勤异常|chấm công bất thường|attendance anomaly|查找考勤异常。|Tìm chấm công bất thường.
+忘记打卡|quên chấm công|forget to clock in|忘记打卡要补签。|Quên chấm công phải ký bổ sung.
+补签|ký bổ sung|sign retroactively|补签要主管批准。|Ký bổ sung phải chủ quản duyệt.
+同时打卡|chấm công cùng lúc|identical punch times|很多人同时打卡说明有问题。|Nhiều người chấm cùng giờ cho thấy có vấn đề.
+代打卡|chấm công hộ|buddy punching|禁止代打卡。|Cấm chấm công hộ.
+造假|làm giả|falsify|发现考勤造假。|Phát hiện làm giả chấm công.
+真实记录|hồ sơ thật|genuine records|请提供真实记录。|Vui lòng cung cấp hồ sơ thật.
+诚信审核|đánh giá trung thực|honest audit|品牌鼓励诚信审核。|Nhãn hàng khuyến khích đánh giá trung thực.
+主动披露|chủ động công bố|self-disclosure|主动披露问题可以减轻处理。|Chủ động công bố vấn đề được xử lý nhẹ hơn.

@@ -48,3 +48,12 @@
 一阶段审核|yī jiēduàn shěnhé
 范围一排放|fànwéi yī páifàng
 电子签名|diànzǐqiānmíng
+供应商行为准则|gōngyìngshāng xíngwéi zhǔnzé
+重验|chóngyàn
+重验费|chóngyànfèi
+返工后重验|fǎngōng hòu chóngyàn
+一级供应商|yī jí gōngyìngshāng
+二级供应商|èr jí gōngyìngshāng
+电子考勤|diànzǐkǎoqín
+较严格者为准|jiào yángé zhě wéi zhǔn
+不清楚|bùqīngchu
