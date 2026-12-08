@@ -44,3 +44,7 @@
 包涵|bāohan
 蘑菇|mógu
 葡萄|pútao
+探测度|tàncèdù
+一阶段审核|yī jiēduàn shěnhé
+范围一排放|fànwéi yī páifàng
+电子签名|diànzǐqiānmíng
