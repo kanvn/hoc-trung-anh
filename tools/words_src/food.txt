@@ -1,0 +1,500 @@
+餐厅|nhà hàng|restaurant|晚上去餐厅吃饭。|Tối đi nhà hàng ăn.
+菜单|thực đơn|menu|请给我菜单。|Cho tôi xem thực đơn.
+点菜|gọi món|order dishes|您来点菜吧。|Anh gọi món đi.
+服务员|phục vụ|waiter|服务员，加点水。|Phục vụ ơi, thêm nước.
+包间|phòng riêng|private room|订一个包间。|Đặt một phòng riêng.
+订位|đặt bàn|reserve a table|今晚订位十个人。|Tối nay đặt bàn 10 người.
+招牌菜|món đặc trưng|signature dish|这是本店的招牌菜。|Đây là món đặc trưng của quán.
+特色菜|món đặc sắc|specialty|尝尝越南特色菜。|Nếm thử món đặc sắc Việt Nam.
+越南菜|món Việt|Vietnamese food|您吃得惯越南菜吗？|Anh ăn quen món Việt không?
+中国菜|món Trung|Chinese food|这附近有中国菜吗？|Gần đây có món Trung không?
+米粉|bún; phở|rice noodles|早上吃一碗米粉。|Sáng ăn một bát phở.
+河粉|phở|pho|越南河粉很有名。|Phở Việt Nam rất nổi tiếng.
+春卷|chả giò; nem|spring roll|炸春卷很香。|Chả giò chiên rất thơm.
+法棍面包|bánh mì|banh mi; baguette|法棍面包夹肉很好吃。|Bánh mì kẹp thịt rất ngon.
+米饭|cơm|rice|再来一碗米饭。|Thêm một bát cơm.
+炒饭|cơm chiên|fried rice|一份炒饭。|Một phần cơm chiên.
+面条|mì|noodles|我想吃面条。|Tôi muốn ăn mì.
+饺子|sủi cảo|dumplings|过年吃饺子。|Tết ăn sủi cảo.
+包子|bánh bao|steamed bun|早餐吃包子。|Bữa sáng ăn bánh bao.
+火锅|lẩu|hotpot|晚上吃火锅吧。|Tối ăn lẩu đi.
+烧烤|đồ nướng|barbecue|周末去吃烧烤。|Cuối tuần đi ăn nướng.
+海鲜|hải sản|seafood|这里的海鲜很新鲜。|Hải sản ở đây rất tươi.
+虾|tôm|shrimp|来一斤虾。|Cho một cân tôm.
+螃蟹|cua|crab|螃蟹很肥。|Cua rất chắc.
+鱼|cá|fish|清蒸鱼。|Cá hấp.
+鸡肉|thịt gà|chicken|我不吃鸡肉。|Tôi không ăn thịt gà.
+猪肉|thịt heo|pork|猪肉涨价了。|Thịt heo tăng giá.
+牛肉|thịt bò|beef|牛肉粉很好吃。|Phở bò rất ngon.
+羊肉|thịt cừu|mutton|羊肉有点膻。|Thịt cừu hơi hôi.
+鸭|vịt|duck|北京烤鸭。|Vịt quay Bắc Kinh.
+蔬菜|rau|vegetables|多吃蔬菜。|Ăn nhiều rau.
+青菜|rau xanh|greens|炒一盘青菜。|Xào một đĩa rau.
+豆腐|đậu phụ|tofu|麻婆豆腐。|Đậu phụ Tứ Xuyên.
+鸡蛋|trứng gà|egg|两个鸡蛋。|Hai quả trứng.
+水果|trái cây|fruit|饭后吃水果。|Sau bữa ăn trái cây.
+芒果|xoài|mango|越南芒果很甜。|Xoài Việt Nam rất ngọt.
+榴莲|sầu riêng|durian|你敢吃榴莲吗？|Bạn dám ăn sầu riêng không?
+火龙果|thanh long|dragon fruit|火龙果是越南出口的。|Thanh long là hàng VN xuất khẩu.
+椰子|dừa|coconut|喝个椰子水。|Uống nước dừa.
+甜点|món tráng miệng|dessert|来份甜点吗？|Gọi món tráng miệng không?
+汤|canh; súp|soup|先上汤。|Mang canh ra trước.
+饮料|đồ uống|drinks|喝什么饮料？|Uống gì?
+啤酒|bia|beer|来两瓶啤酒。|Cho hai chai bia.
+白酒|rượu trắng|baijiu|中国客户喜欢喝白酒。|Khách TQ thích uống rượu trắng.
+红酒|rượu vang đỏ|red wine|这瓶红酒不错。|Chai vang này khá ngon.
+茶|trà|tea|喝杯绿茶。|Uống tách trà xanh.
+冰咖啡|cà phê đá|iced coffee|越南冰咖啡很浓。|Cà phê đá VN rất đậm.
+果汁|nước ép|juice|我要一杯橙汁。|Tôi muốn một ly nước cam.
+矿泉水|nước khoáng|mineral water|一瓶矿泉水。|Một chai nước khoáng.
+加冰|thêm đá|with ice|加冰还是不加冰？|Thêm đá hay không?
+辣|cay|spicy|你能吃辣吗？|Bạn ăn cay được không?
+不辣|không cay|not spicy|我要不辣的。|Tôi muốn không cay.
+甜|ngọt|sweet|太甜了。|Ngọt quá.
+咸|mặn|salty|这个菜有点咸。|Món này hơi mặn.
+苦|đắng|bitter|苦瓜很苦。|Mướp đắng rất đắng.
+香|thơm|fragrant|闻起来很香。|Ngửi rất thơm.
+好吃|ngon|delicious|这个菜很好吃。|Món này rất ngon.
+难吃|dở|tastes bad|说实话有点难吃。|Nói thật hơi dở.
+口味|khẩu vị|taste|口味清淡一点。|Khẩu vị nhạt hơn chút.
+清淡|thanh đạm|light (taste)|我喜欢清淡的。|Tôi thích món thanh đạm.
+油腻|ngấy; nhiều dầu|greasy|这个太油腻了。|Món này ngấy quá.
+新鲜|tươi|fresh|鱼很新鲜。|Cá rất tươi.
+筷子|đũa|chopsticks|会用筷子吗？|Biết dùng đũa không?
+勺子|thìa|spoon|给我一个勺子。|Cho tôi một cái thìa.
+叉子|nĩa|fork|有叉子吗？|Có nĩa không?
+碗|bát|bowl|再拿一个碗。|Lấy thêm một cái bát.
+盘子|đĩa|plate|盘子是空的。|Đĩa trống rồi.
+杯子|cốc; ly|cup|杯子很干净。|Cốc rất sạch.
+纸巾|khăn giấy|napkin|请给我纸巾。|Cho tôi khăn giấy.
+牙签|tăm|toothpick|桌上有牙签。|Trên bàn có tăm.
+买单|tính tiền|pay the bill|服务员，买单！|Phục vụ, tính tiền!
+结账|thanh toán|check out|在前台结账。|Thanh toán ở quầy.
+打包|gói mang về|take away|剩下的打包。|Phần còn lại gói mang về.
+AA制|chia đều tiền|split the bill|我们AA制吧。|Chúng ta chia đều nhé.
+我请|tôi mời|my treat|这顿我请。|Bữa này tôi mời.
+不用客气|đừng khách sáo|don't stand on ceremony|不用客气，多吃点。|Đừng khách sáo, ăn nhiều vào.
+随便|tuỳ ý|whatever|随便点，什么都行。|Gọi tuỳ ý, gì cũng được.
+吃饱了|no rồi|I'm full|我吃饱了，谢谢。|Tôi no rồi, cảm ơn.
+慢用|ăn ngon miệng|enjoy your meal|各位慢用。|Mời mọi người ăn ngon miệng.
+请慢用|xin mời dùng bữa|please enjoy|菜齐了，请慢用。|Đồ ăn đủ rồi, mời dùng.
+敬酒|mời rượu|propose a toast|我敬您一杯。|Tôi kính anh một ly.
+酒量|tửu lượng|alcohol tolerance|您酒量真好。|Tửu lượng anh tốt thật.
+喝醉|say|get drunk|别喝醉了。|Đừng say nhé.
+开车不喝酒|lái xe không uống rượu|don't drink and drive|我开车，不喝酒。|Tôi lái xe, không uống rượu.
+以茶代酒|lấy trà thay rượu|toast with tea|我以茶代酒敬大家。|Tôi lấy trà thay rượu kính mọi người.
+随意|tuỳ ý (uống)|drink as you like|我干了，您随意。|Tôi cạn, anh tuỳ ý.
+主人|chủ nhà|host|主人先动筷子。|Chủ nhà cầm đũa trước.
+客人|khách|guest|客人坐主位。|Khách ngồi ghế chính.
+主位|ghế chủ toạ|seat of honor|请您坐主位。|Mời anh ngồi ghế chính.
+入座|vào chỗ|take a seat|请大家入座。|Mời mọi người vào chỗ.
+上菜|dọn món|serve dishes|可以上菜了。|Có thể dọn món rồi.
+夹菜|gắp thức ăn|pick up food for someone|给客人夹菜。|Gắp thức ăn cho khách.
+尝尝|nếm thử|taste; try|您尝尝这个。|Anh nếm thử món này.
+吃得惯|ăn quen|be used to the food|越南菜吃得惯吗？|Ăn quen món Việt không?
+忌口|kiêng ăn|food restrictions|您有什么忌口吗？|Anh có kiêng gì không?
+素食|ăn chay|vegetarian food|他吃素食。|Anh ấy ăn chay.
+吃素|ăn chay|eat vegetarian|初一十五吃素。|Mùng một ngày rằm ăn chay.
+清真|halal|halal|有清真餐吗？|Có món halal không?
+早餐|bữa sáng|breakfast|酒店包早餐。|Khách sạn bao bữa sáng.
+午餐|bữa trưa|lunch|午餐在工厂吃。|Bữa trưa ăn ở nhà máy.
+晚餐|bữa tối|dinner|晚餐我们请客户。|Bữa tối chúng tôi mời khách.
+夜宵|ăn khuya|late-night snack|加班后吃夜宵。|Tăng ca xong ăn khuya.
+自助餐|buffet|buffet|酒店有自助餐。|Khách sạn có buffet.
+路边摊|quán vỉa hè|street stall|越南路边摊很有特色。|Quán vỉa hè VN rất đặc sắc.
+小吃|món ăn vặt|snacks|带您尝尝越南小吃。|Dẫn anh nếm món vặt VN.
+咖啡馆|quán cà phê|café|楼下有咖啡馆。|Dưới lầu có quán cà phê.
+茶馆|quán trà|teahouse|下午去茶馆谈。|Chiều đi quán trà bàn chuyện.
+酒吧|quán bar|bar|晚上去酒吧坐坐。|Tối ra bar ngồi.
+卡拉OK|karaoke|karaoke|吃完饭去唱卡拉OK。|Ăn xong đi hát karaoke.
+食品|thực phẩm|food (product)|食品工厂卫生要求很高。|Nhà máy thực phẩm yêu cầu vệ sinh rất cao.
+食品安全|an toàn thực phẩm|food safety|食品安全是第一位。|An toàn thực phẩm là hàng đầu.
+食品厂|nhà máy thực phẩm|food factory|这家食品厂做饼干。|Nhà máy này làm bánh quy.
+食品加工|chế biến thực phẩm|food processing|食品加工要防交叉污染。|Chế biến thực phẩm phải tránh nhiễm chéo.
+配料|thành phần|ingredients|配料表写在包装上。|Bảng thành phần in trên bao bì.
+配料表|bảng thành phần|ingredient list|配料表按含量排序。|Bảng thành phần xếp theo hàm lượng.
+添加剂|phụ gia|additive|不能超量使用添加剂。|Không được dùng phụ gia quá mức.
+色素|phẩm màu|food coloring|天然色素。|Phẩm màu tự nhiên.
+香精|hương liệu|flavoring|这个饮料加了香精。|Đồ uống này có thêm hương liệu.
+甜味剂|chất tạo ngọt|sweetener|无糖饮料用甜味剂。|Đồ uống không đường dùng chất tạo ngọt.
+营养成分|thành phần dinh dưỡng|nutrition facts|营养成分表。|Bảng thành phần dinh dưỡng.
+热量|năng lượng (calo)|calories|这个热量很高。|Món này nhiều calo.
+蛋白质|chất đạm|protein|牛奶含蛋白质。|Sữa có chất đạm.
+脂肪|chất béo|fat|低脂肪。|Ít chất béo.
+碳水化合物|carbohydrate|carbohydrate|碳水化合物含量。|Hàm lượng carbohydrate.
+钠|natri|sodium|钠含量太高。|Hàm lượng natri quá cao.
+糖|đường|sugar|少放糖。|Cho ít đường.
+盐|muối|salt|盐放多了。|Cho nhiều muối quá.
+鱼露|nước mắm|fish sauce|越南菜离不开鱼露。|Món Việt không thể thiếu nước mắm.
+酱油|xì dầu|soy sauce|蘸点酱油。|Chấm chút xì dầu.
+醋|giấm|vinegar|饺子蘸醋。|Sủi cảo chấm giấm.
+辣椒|ớt|chili|加点辣椒。|Thêm chút ớt.
+大蒜|tỏi|garlic|不要放大蒜。|Đừng cho tỏi.
+香菜|rau mùi|cilantro|不要香菜。|Không lấy rau mùi.
+柠檬|chanh|lemon|挤点柠檬。|Vắt chút chanh.
+调料|gia vị|seasoning|调料自己加。|Gia vị tự thêm.
+包装食品|thực phẩm đóng gói|packaged food|包装食品要有标签。|Thực phẩm đóng gói phải có nhãn.
+保存方法|cách bảo quản|storage method|保存方法：阴凉干燥处。|Bảo quản: nơi khô mát.
+冷藏|bảo quản lạnh|refrigerate|开封后冷藏。|Sau khi mở bảo quản lạnh.
+冷链|chuỗi lạnh|cold chain|冷链运输不能断。|Vận chuyển chuỗi lạnh không được đứt.
+解冻|rã đông|thaw|解冻后不能再冷冻。|Rã đông rồi không được cấp đông lại.
+常温|nhiệt độ thường|room temperature|常温保存。|Bảo quản nhiệt độ thường.
+微生物|vi sinh vật|microorganism|检测微生物。|Kiểm tra vi sinh.
+细菌|vi khuẩn|bacteria|细菌超标。|Vi khuẩn vượt chuẩn.
+大肠杆菌|E. coli|E. coli|检出大肠杆菌。|Phát hiện E. coli.
+沙门氏菌|Salmonella|Salmonella|沙门氏菌不得检出。|Không được phát hiện Salmonella.
+农药残留|dư lượng thuốc trừ sâu|pesticide residue|蔬菜要检测农药残留。|Rau phải kiểm dư lượng thuốc trừ sâu.
+HACCP|HACCP|HACCP|工厂通过了HACCP认证。|Nhà máy đạt chứng nhận HACCP.
+关键控制点|điểm kiểm soát tới hạn (CCP)|critical control point|杀菌是关键控制点。|Tiệt trùng là điểm kiểm soát tới hạn.
+杀菌|tiệt trùng|sterilize|高温杀菌。|Tiệt trùng nhiệt độ cao.
+消毒|khử trùng|disinfect|进车间前手要消毒。|Trước khi vào xưởng tay phải khử trùng.
+洗手消毒|rửa tay sát khuẩn|hand washing and sanitizing|洗手消毒后才能进去。|Rửa tay sát khuẩn rồi mới được vào.
+发网|lưới trùm tóc|hairnet|必须戴发网。|Bắt buộc đội lưới trùm tóc.
+健康证|giấy chứng nhận sức khoẻ|health certificate|食品工人要有健康证。|Công nhân thực phẩm phải có giấy khám sức khoẻ.
+交叉污染|nhiễm chéo|cross-contamination|生熟分开，防止交叉污染。|Sống chín tách riêng, tránh nhiễm chéo.
+生熟分开|để riêng đồ sống chín|separate raw and cooked|刀和砧板生熟分开。|Dao thớt sống chín để riêng.
+虫害控制|kiểm soát côn trùng|pest control|每月做虫害控制。|Mỗi tháng kiểm soát côn trùng.
+召回|thu hồi sản phẩm|recall|有问题的产品要召回。|Sản phẩm lỗi phải thu hồi.
+炒|xào|stir-fry|炒空心菜。|Rau muống xào.
+煮|luộc; nấu|boil|煮鸡蛋。|Luộc trứng.
+蒸|hấp|steam|蒸鱼。|Cá hấp.
+炸|chiên|deep-fry|炸鸡。|Gà rán.
+烤|nướng|roast; grill|烤肉。|Thịt nướng.
+炖|hầm|stew|炖牛肉。|Bò hầm.
+红烧|kho; om tàu xì|braise in soy sauce|红烧肉。|Thịt kho.
+凉拌|trộn gỏi|cold dressed|凉拌黄瓜。|Dưa leo trộn.
+生吃|ăn sống|eat raw|这个可以生吃。|Cái này ăn sống được.
+熟|chín|cooked|牛肉要全熟。|Bò phải chín kỹ.
+生|sống|raw|生鱼片。|Cá sống (sashimi).
+嫩|mềm non|tender|牛排很嫩。|Bò bít tết rất mềm.
+脆|giòn|crispy|皮很脆。|Da rất giòn.
+凉|nguội; mát|cool|菜凉了。|Đồ ăn nguội rồi.
+热一下|hâm nóng|heat up|帮我热一下。|Hâm nóng giúp tôi.
+厨房|nhà bếp|kitchen|厨房很干净。|Bếp rất sạch.
+厨师|đầu bếp|chef|厨师是广东人。|Đầu bếp là người Quảng Đông.
+菜刀|dao làm bếp|kitchen knife|菜刀很锋利。|Dao bếp rất sắc.
+砧板|thớt|chopping board|砧板要每天消毒。|Thớt phải khử trùng hằng ngày.
+锅|nồi; chảo|pot; wok|一口大锅。|Một cái chảo lớn.
+炒锅|chảo xào|wok|炒锅要热油。|Chảo xào phải nóng dầu.
+电饭锅|nồi cơm điện|rice cooker|电饭锅煮饭。|Nấu cơm bằng nồi cơm điện.
+微波炉|lò vi sóng|microwave|用微波炉热饭。|Hâm cơm bằng lò vi sóng.
+食用油|dầu ăn|cooking oil|食用油涨价了。|Dầu ăn tăng giá.
+面粉|bột mì|flour|面粉做面包。|Bột mì làm bánh mì.
+大米|gạo|rice (uncooked)|越南大米出口很多。|Gạo Việt xuất khẩu nhiều.
+糯米|gạo nếp|glutinous rice|糯米做粽子。|Gạo nếp làm bánh chưng.
+粽子|bánh chưng; bánh ú|zongzi|过年吃粽子。|Tết ăn bánh chưng.
+月饼|bánh trung thu|mooncake|中秋节送月饼。|Trung thu tặng bánh trung thu.
+年糕|bánh tổ|rice cake|春节吃年糕。|Tết ăn bánh tổ.
+饼干|bánh quy|biscuit|饼干很脆。|Bánh quy rất giòn.
+糖果|kẹo|candy|小孩喜欢糖果。|Trẻ con thích kẹo.
+巧克力|sô-cô-la|chocolate|黑巧克力。|Sô-cô-la đen.
+零食|đồ ăn vặt|snack food|办公室有零食。|Văn phòng có đồ ăn vặt.
+方便面|mì gói|instant noodles|加班吃方便面。|Tăng ca ăn mì gói.
+罐头|đồ hộp|canned food|鱼罐头。|Cá hộp.
+牛奶|sữa|milk|一杯热牛奶。|Một cốc sữa nóng.
+酸奶|sữa chua|yogurt|酸奶要冷藏。|Sữa chua phải để lạnh.
+奶粉|sữa bột|milk powder|婴儿奶粉。|Sữa bột trẻ em.
+奶茶|trà sữa|milk tea|年轻人爱喝奶茶。|Giới trẻ thích trà sữa.
+豆浆|sữa đậu nành|soy milk|早上喝豆浆。|Sáng uống sữa đậu.
+冰淇淋|kem|ice cream|来个冰淇淋。|Cho một cây kem.
+蛋糕|bánh kem|cake|生日蛋糕。|Bánh sinh nhật.
+面包|bánh mì|bread|面包刚出炉。|Bánh mì vừa ra lò.
+腰果|hạt điều|cashew|越南腰果很有名。|Hạt điều VN rất nổi tiếng.
+胡椒|tiêu|pepper|越南胡椒出口世界第一。|Tiêu VN xuất khẩu đứng đầu thế giới.
+咖啡豆|hạt cà phê|coffee beans|中部高原的咖啡豆。|Hạt cà phê Tây Nguyên.
+茶叶|lá trà|tea leaves|这是台湾的茶叶。|Đây là trà Đài Loan.
+虾仁|tôm nõn|shelled shrimp|冷冻虾仁出口。|Tôm nõn đông lạnh xuất khẩu.
+巴沙鱼|cá basa|pangasius|巴沙鱼出口美国。|Cá basa xuất khẩu sang Mỹ.
+鱿鱼|mực|squid|烤鱿鱼。|Mực nướng.
+蛤蜊|nghêu|clam|蛤蜊汤。|Canh nghêu.
+蚝|hàu|oyster|烤蚝。|Hàu nướng.
+龙虾|tôm hùm|lobster|龙虾很贵。|Tôm hùm rất đắt.
+接风|tiệc đón (khách mới đến)|welcome dinner|今晚给您接风。|Tối nay đón gió anh.
+洗尘|tẩy trần|welcome banquet|为客人接风洗尘。|Đón gió tẩy trần cho khách.
+饯行|tiễn chân|farewell dinner|明天给您饯行。|Mai tiễn chân anh.
+宴会|yến tiệc|banquet|宴会七点开始。|Tiệc bắt đầu 7 giờ.
+宴会厅|sảnh tiệc|banquet hall|宴会厅在三楼。|Sảnh tiệc ở tầng ba.
+桌|bàn (lượng từ)|table|订三桌。|Đặt ba bàn.
+圆桌|bàn tròn|round table|中国人喜欢圆桌吃饭。|Người TQ thích ăn bàn tròn.
+转盘|mâm xoay|lazy Susan|转盘转过来。|Xoay mâm lại đây.
+凉菜|món nguội|cold dishes|先上凉菜。|Dọn món nguội trước.
+热菜|món nóng|hot dishes|热菜马上来。|Món nóng tới ngay.
+主食|món chính (tinh bột)|staple food|主食要米饭还是面？|Món chính cơm hay mì?
+一份|một phần|one portion|来一份炒饭。|Cho một phần cơm chiên.
+一盘|một đĩa|one plate|一盘青菜。|Một đĩa rau.
+一碗|một bát|one bowl|一碗汤。|Một bát canh.
+一瓶|một chai|one bottle|一瓶啤酒。|Một chai bia.
+一杯|một ly|one glass|一杯咖啡。|Một ly cà phê.
+大份|phần lớn|large portion|要大份的。|Lấy phần lớn.
+小份|phần nhỏ|small portion|小份就够了。|Phần nhỏ là đủ.
+够吃|đủ ăn|enough to eat|五个菜够吃吗？|Năm món đủ ăn không?
+不够吃|không đủ ăn|not enough|不够吃再点。|Không đủ thì gọi thêm.
+再来一个|thêm một cái nữa|one more|再来一个汤。|Thêm một bát canh.
+换一个|đổi cái khác|change it|这个太辣，换一个。|Món này cay quá, đổi món khác.
+推荐一下|giới thiệu giúp|recommend something|有什么推荐一下？|Có gì giới thiệu không?
+多久|bao lâu|how long|菜要等多久？|Đợi món bao lâu?
+催菜|giục món|hurry the dishes|帮我们催一下菜。|Giục món giúp chúng tôi.
+上错菜|dọn nhầm món|wrong dish served|服务员上错菜了。|Phục vụ mang nhầm món.
+没点这个|không gọi món này|didn't order this|我们没点这个。|Chúng tôi không gọi món này.
+发票抬头|tên trên hoá đơn|invoice title|发票抬头写公司名。|Tên hoá đơn ghi tên công ty.
+小费|tiền boa|tip|越南不一定给小费。|Ở VN không nhất thiết boa.
+服务费|phí phục vụ|service charge|含百分之五服务费。|Gồm 5% phí phục vụ.
+人均|bình quân đầu người|per person|人均三十万越南盾。|Bình quân 300.000 đồng/người.
+招待|tiếp đãi|entertain (guests)|招待客户吃饭。|Tiếp đãi khách ăn cơm.
+招待费|chi phí tiếp khách|entertainment expense|招待费可以报销。|Chi phí tiếp khách được thanh toán.
+商务宴请|tiệc tiếp khách kinh doanh|business dinner|商务宴请要提前订。|Tiệc tiếp khách phải đặt trước.
+座次|thứ tự chỗ ngồi|seating order|座次很有讲究。|Thứ tự chỗ ngồi rất cầu kỳ.
+礼仪|lễ nghi|etiquette|中国餐桌礼仪。|Lễ nghi bàn ăn Trung Quốc.
+干了|cạn rồi|bottoms up|来，干了！|Nào, cạn!
+一口闷|uống một hơi|down in one|这杯一口闷。|Ly này uống một hơi.
+满上|rót đầy|fill up (glass)|给您满上。|Rót đầy cho anh.
+倒酒|rót rượu|pour wine|我来倒酒。|Để tôi rót rượu.
+祝酒词|lời chúc rượu|toast speech|总经理说祝酒词。|TGĐ phát biểu chúc rượu.
+身体健康|sức khoẻ dồi dào|good health|祝您身体健康！|Chúc anh sức khoẻ dồi dào!
+万事如意|vạn sự như ý|all the best|祝大家万事如意。|Chúc mọi người vạn sự như ý.
+合作愉快|hợp tác vui vẻ|happy cooperation|祝我们合作愉快！|Chúc chúng ta hợp tác vui vẻ!
+一路平安|thượng lộ bình an|have a safe trip|祝您一路平安。|Chúc anh thượng lộ bình an.
+欢迎再来|hoan nghênh lần sau ghé|welcome back|欢迎再来越南。|Hoan nghênh lần sau lại sang VN.
+酒店|khách sạn|hotel|酒店离工厂二十分钟。|Khách sạn cách nhà máy 20 phút.
+入住|nhận phòng|check in|下午两点入住。|2 giờ chiều nhận phòng.
+退房|trả phòng|check out|十二点前退房。|Trả phòng trước 12 giờ.
+单人间|phòng đơn|single room|订一个单人间。|Đặt một phòng đơn.
+双人间|phòng đôi|double room|双人间多少钱一晚？|Phòng đôi bao nhiêu một đêm?
+房卡|thẻ phòng|room card|房卡丢了。|Mất thẻ phòng.
+叫醒服务|dịch vụ đánh thức|wake-up call|明早六点叫醒服务。|Sáng mai 6 giờ gọi đánh thức.
+旅游|du lịch|travel|周末带客户去旅游。|Cuối tuần đưa khách đi du lịch.
+景点|điểm tham quan|tourist attraction|下龙湾是有名的景点。|Vịnh Hạ Long là điểm nổi tiếng.
+导游|hướng dẫn viên|tour guide|请个中文导游。|Thuê HDV tiếng Trung.
+拍照|chụp ảnh|take photos|这里可以拍照吗？|Chụp ảnh ở đây được không?
+纪念品|quà lưu niệm|souvenir|买点纪念品。|Mua ít quà lưu niệm.
+特产|đặc sản|local specialty|带点越南特产回去。|Mang chút đặc sản VN về.
+打车|gọi xe|take a taxi|我们打车去吧。|Mình gọi xe đi.
+司机|tài xế|driver|司机在门口等。|Tài xế đợi ở cổng.
+机场|sân bay|airport|送客户去机场。|Đưa khách ra sân bay.
+航班|chuyến bay|flight|航班延误了。|Chuyến bay bị hoãn.
+登机|lên máy bay|board|十点登机。|10 giờ lên máy bay.
+行李|hành lý|luggage|帮您拿行李。|Để tôi xách hành lý.
+时间安排|sắp xếp thời gian|schedule|这几天的时间安排如下。|Lịch mấy ngày này như sau.
+自由活动|tự do hoạt động|free time|下午自由活动。|Chiều tự do.
+逛街|đi dạo phố|go shopping|晚上去逛街。|Tối đi dạo phố.
+夜市|chợ đêm|night market|带您去逛夜市。|Đưa anh đi chợ đêm.
+按摩|massage|massage|累了去按摩。|Mệt thì đi massage.
+不习惯|không quen|not used to|天气太热不习惯。|Trời nóng quá không quen.
+水土不服|không hợp thuỷ thổ|acclimatization problems|刚来有点水土不服。|Mới đến hơi không hợp thuỷ thổ.
+拉肚子|tiêu chảy|diarrhea|吃坏了，拉肚子。|Ăn phải đồ hỏng, bị tiêu chảy.
+药店|hiệu thuốc|pharmacy|附近有药店吗？|Gần đây có hiệu thuốc không?
+去皮|bóc vỏ; gọt vỏ|peel|芒果去皮切块。|Xoài gọt vỏ cắt miếng.
+切片|thái lát|slice|牛肉切片。|Bò thái lát.
+切丁|thái hạt lựu|dice|胡萝卜切丁。|Cà rốt thái hạt lựu.
+发酵|lên men|ferment|面团发酵一小时。|Bột lên men một giờ.
+烘焙|nướng bánh|bake|烘焙车间温度高。|Xưởng nướng bánh nhiệt độ cao.
+油炸|chiên ngập dầu|deep frying|油炸温度一百七十度。|Chiên ở 170 độ.
+腌制|ướp; muối|marinate; pickle|腌制二十四小时。|Ướp 24 giờ.
+熏制|xông khói|smoke (food)|熏制香肠。|Xúc xích xông khói.
+灌装|chiết rót|filling (bottling)|饮料灌装线。|Dây chuyền chiết rót đồ uống.
+封口|hàn miệng|seal|封口要严密。|Hàn miệng phải kín.
+真空包装|đóng gói chân không|vacuum packing|肉类真空包装。|Thịt đóng gói chân không.
+充氮|bơm nitơ|nitrogen flushing|薯片包装充氮。|Bao khoai tây chiên bơm nitơ.
+巴氏杀菌|thanh trùng Pasteur|pasteurization|牛奶巴氏杀菌。|Sữa thanh trùng Pasteur.
+高温灭菌|tiệt trùng nhiệt cao|UHT sterilization|罐头高温灭菌。|Đồ hộp tiệt trùng nhiệt cao.
+金属探测|dò kim loại|metal detection|包装后过金属探测。|Sau đóng gói qua máy dò kim loại.
+X光检测|kiểm tra X-quang|X-ray inspection|X光检测异物。|Chụp X-quang tìm dị vật.
+称重|cân|weigh|每包称重。|Mỗi gói đều cân.
+净含量|khối lượng tịnh|net content|净含量五百克。|Khối lượng tịnh 500 g.
+喷码|in phun date|inkjet coding|喷码要清楚。|In date phải rõ.
+标签审核|duyệt nhãn|label review|出口前做标签审核。|Trước xuất khẩu duyệt nhãn.
+过敏原|chất gây dị ứng|allergen|标签要标明过敏原。|Nhãn phải ghi chất gây dị ứng.
+花生|đậu phộng|peanut|含花生。|Có chứa đậu phộng.
+麸质|gluten|gluten|无麸质食品。|Thực phẩm không gluten.
+有机|hữu cơ|organic|有机蔬菜。|Rau hữu cơ.
+非转基因|không biến đổi gen|non-GMO|非转基因大豆。|Đậu nành không biến đổi gen.
+绿色食品|thực phẩm xanh|green food|绿色食品认证。|Chứng nhận thực phẩm xanh.
+卫生许可证|giấy phép vệ sinh|hygiene permit|食品店要有卫生许可证。|Cửa hàng thực phẩm phải có giấy phép vệ sinh.
+食品检验|kiểm nghiệm thực phẩm|food inspection|送去食品检验。|Gửi đi kiểm nghiệm thực phẩm.
+检疫|kiểm dịch|quarantine inspection|进口水果要检疫。|Trái cây nhập khẩu phải kiểm dịch.
+卫生证书|giấy chứng nhận vệ sinh|health certificate (export)|出口海鲜要卫生证书。|Xuất khẩu hải sản cần chứng nhận vệ sinh.
+注册号|số đăng ký|registration number|出口中国要有注册号。|Xuất sang TQ phải có số đăng ký.
+清洁区|khu sạch|clean zone|清洁区和一般区分开。|Khu sạch tách khu thường.
+更衣室|phòng thay đồ|changing room|进车间先到更衣室换衣服。|Vào xưởng phải qua phòng thay đồ.
+风淋室|buồng thổi khí|air shower|经过风淋室才能进车间。|Qua buồng thổi khí mới vào xưởng.
+消毒池|bể nhúng ủng|foot bath|进门踩消毒池。|Vào cửa giẫm bể sát trùng.
+工作帽|mũ làm việc|work cap|头发要全部放进工作帽。|Tóc phải nhét hết vào mũ.
+不许戴首饰|không đeo trang sức|no jewelry|车间里不许戴首饰。|Trong xưởng không đeo trang sức.
+指甲|móng tay|fingernail|指甲要剪短。|Móng tay phải cắt ngắn.
+卫生检查|kiểm tra vệ sinh|hygiene inspection|每天开工前卫生检查。|Trước giờ làm kiểm tra vệ sinh.
+清洁消毒记录|nhật ký vệ sinh khử trùng|cleaning and sanitation log|填清洁消毒记录。|Điền nhật ký vệ sinh khử trùng.
+中心温度|nhiệt độ tâm|core temperature|中心温度要达到七十五度。|Nhiệt độ tâm phải đạt 75 độ.
+冷库|kho lạnh|cold storage|冷库温度零下二十度。|Kho lạnh âm 20 độ.
+保鲜|giữ tươi|keep fresh|蔬菜保鲜三天。|Rau giữ tươi ba ngày.
+保质|giữ chất lượng|maintain quality|低温保质。|Nhiệt độ thấp giữ chất lượng.
+货架期|thời hạn bày bán|shelf life|延长货架期。|Kéo dài thời hạn bày bán.
+菜市场|chợ (thực phẩm)|wet market|早上去菜市场买菜。|Sáng đi chợ mua đồ ăn.
+超市|siêu thị|supermarket|超市里什么都有。|Siêu thị có đủ thứ.
+便利店|cửa hàng tiện lợi|convenience store|楼下有便利店。|Dưới nhà có cửa hàng tiện lợi.
+买菜|đi chợ mua rau|buy groceries|周末去买菜。|Cuối tuần đi chợ.
+斤|cân (0,5 kg)|jin (500 g)|一斤多少钱？|Một cân bao nhiêu tiền?
+公斤装|loại đóng kg|kilogram pack|五公斤装的大米。|Gạo bao 5 kg.
+称一下|cân thử|weigh it|帮我称一下。|Cân giúp tôi.
+挑|chọn|pick|挑新鲜的。|Chọn đồ tươi.
+熟透|chín kỹ (trái cây)|fully ripe|芒果熟透了。|Xoài chín kỹ rồi.
+没熟|chưa chín|unripe|香蕉还没熟。|Chuối chưa chín.
+香蕉|chuối|banana|一串香蕉。|Một nải chuối.
+菠萝|dứa|pineapple|菠萝很甜。|Dứa rất ngọt.
+西瓜|dưa hấu|watermelon|夏天吃西瓜。|Mùa hè ăn dưa hấu.
+荔枝|vải|lychee|北江荔枝很有名。|Vải Bắc Giang rất nổi tiếng.
+龙眼|nhãn|longan|龙眼干。|Long nhãn.
+红毛丹|chôm chôm|rambutan|红毛丹是南部水果。|Chôm chôm là trái miền Nam.
+山竹|măng cụt|mangosteen|山竹是水果皇后。|Măng cụt là nữ hoàng trái cây.
+番石榴|ổi|guava|番石榴蘸盐。|Ổi chấm muối.
+百香果|chanh dây|passion fruit|百香果汁。|Nước chanh dây.
+牛油果|bơ|avocado|牛油果奶昔。|Sinh tố bơ.
+橙子|cam|orange|榨橙汁。|Vắt nước cam.
+苹果|táo|apple|苹果是进口的。|Táo là hàng nhập.
+葡萄|nho|grape|一串葡萄。|Một chùm nho.
+西红柿|cà chua|tomato|西红柿炒蛋。|Trứng xào cà chua.
+黄瓜|dưa leo|cucumber|拍黄瓜。|Dưa leo đập.
+土豆|khoai tây|potato|土豆丝。|Khoai tây sợi.
+胡萝卜|cà rốt|carrot|胡萝卜切丝。|Cà rốt thái sợi.
+洋葱|hành tây|onion|炒洋葱。|Hành tây xào.
+空心菜|rau muống|water spinach|蒜蓉空心菜。|Rau muống xào tỏi.
+白菜|cải thảo|Chinese cabbage|白菜做泡菜。|Cải thảo làm kim chi.
+蘑菇|nấm|mushroom|蘑菇汤。|Súp nấm.
+姜|gừng|ginger|姜可以去腥。|Gừng khử mùi tanh.
+葱|hành lá|scallion|撒点葱花。|Rắc chút hành lá.
+柠檬草|sả|lemongrass|柠檬草炒鸡。|Gà xào sả.
+薄荷|bạc hà|mint|越南菜常配薄荷。|Món Việt hay ăn kèm bạc hà.
+罗勒|húng quế|basil|河粉配罗勒。|Phở ăn kèm húng quế.
+豆芽|giá đỗ|bean sprouts|加点豆芽。|Thêm chút giá.
+米纸|bánh tráng|rice paper|用米纸卷春卷。|Cuốn gỏi bằng bánh tráng.
+生春卷|gỏi cuốn|fresh spring roll|生春卷蘸花生酱。|Gỏi cuốn chấm tương đậu.
+越南煎饼|bánh xèo|banh xeo|越南煎饼很脆。|Bánh xèo rất giòn.
+烤肉米粉|bún chả|bun cha|河内烤肉米粉。|Bún chả Hà Nội.
+牛肉粉|phở bò|beef pho|一碗牛肉粉。|Một bát phở bò.
+碎米饭|cơm tấm|broken rice|西贡碎米饭。|Cơm tấm Sài Gòn.
+滴漏咖啡|cà phê phin|drip coffee|越南滴漏咖啡。|Cà phê phin Việt Nam.
+炼乳|sữa đặc|condensed milk|咖啡加炼乳。|Cà phê thêm sữa đặc.
+甘蔗汁|nước mía|sugarcane juice|一杯甘蔗汁。|Một ly nước mía.
+糖水|chè|sweet soup|越南糖水很多种。|Chè Việt có rất nhiều loại.
+宫保鸡丁|gà xào kung pao|kung pao chicken|来一份宫保鸡丁。|Cho một phần gà kung pao.
+麻婆豆腐|đậu phụ Ma Bà|mapo tofu|麻婆豆腐很下饭。|Đậu phụ Ma Bà rất đưa cơm.
+糖醋排骨|sườn xào chua ngọt|sweet and sour ribs|孩子爱吃糖醋排骨。|Trẻ con thích sườn chua ngọt.
+回锅肉|thịt xào lại Tứ Xuyên|twice-cooked pork|四川回锅肉。|Thịt hồi oa Tứ Xuyên.
+小笼包|bánh bao xiaolongbao|soup dumplings|上海小笼包。|Tiểu long bao Thượng Hải.
+点心|dim sum|dim sum|广东早茶吃点心。|Uống trà sáng Quảng Đông ăn dim sum.
+早茶|trà sáng|morning tea (dim sum)|周末去饮早茶。|Cuối tuần đi uống trà sáng.
+叉烧|xá xíu|char siu|叉烧饭。|Cơm xá xíu.
+烧鹅|ngỗng quay|roast goose|香港烧鹅。|Ngỗng quay Hồng Kông.
+云吞面|mì hoành thánh|wonton noodles|一碗云吞面。|Một bát mì hoành thánh.
+牛肉面|mì bò|beef noodles|台湾牛肉面。|Mì bò Đài Loan.
+珍珠奶茶|trà sữa trân châu|bubble tea|珍珠奶茶来自台湾。|Trà sữa trân châu xuất xứ Đài Loan.
+卤肉饭|cơm thịt kho Đài|braised pork rice|台湾卤肉饭。|Cơm thịt kho Đài Loan.
+臭豆腐|đậu phụ thối|stinky tofu|敢吃臭豆腐吗？|Dám ăn đậu phụ thối không?
+蛋挞|bánh tart trứng|egg tart|葡式蛋挞。|Bánh tart trứng Bồ.
+菠萝包|bánh dứa|pineapple bun|香港菠萝包。|Bánh dứa Hồng Kông.
+炒面|mì xào|fried noodles|海鲜炒面。|Mì xào hải sản.
+馄饨|hoành thánh|wonton|一碗馄饨。|Một bát hoành thánh.
+粥|cháo|porridge|早上喝粥。|Sáng ăn cháo.
+鸡汤|canh gà|chicken soup|喝碗鸡汤。|Uống bát canh gà.
+排骨|sườn|spare ribs|排骨汤。|Canh sườn.
+香肠|lạp xưởng; xúc xích|sausage|广式香肠。|Lạp xưởng Quảng.
+腊肉|thịt hun khói|cured meat|湖南腊肉。|Thịt hun khói Hồ Nam.
+咸鸭蛋|trứng vịt muối|salted duck egg|咸鸭蛋配粥。|Trứng muối ăn với cháo.
+皮蛋|trứng bắc thảo|century egg|皮蛋瘦肉粥。|Cháo trứng bắc thảo thịt nạc.
+酱|tương|sauce; paste|辣椒酱。|Tương ớt.
+蘸料|nước chấm|dipping sauce|蘸料自己调。|Nước chấm tự pha.
+芝麻|vừng|sesame|撒芝麻。|Rắc vừng.
+花椒|hoa tiêu|Sichuan pepper|花椒很麻。|Hoa tiêu rất tê.
+麻辣|cay tê|numbing and spicy|麻辣火锅。|Lẩu cay tê.
+食堂菜单|thực đơn nhà ăn|canteen menu|食堂菜单每周换。|Thực đơn nhà ăn đổi hằng tuần.
+餐标|định mức suất ăn|meal standard|员工餐标每人三万越南盾。|Định mức suất ăn 30.000 đồng/người.
+供餐|cung cấp suất ăn|catering|外包公司供餐。|Công ty thuê ngoài cung cấp suất ăn.
+团膳|suất ăn công nghiệp|institutional catering|这家公司做团膳。|Công ty này làm suất ăn công nghiệp.
+饭盒|hộp cơm|lunch box|自己带饭盒。|Tự mang hộp cơm.
+食物中毒|ngộ độc thực phẩm|food poisoning|防止食物中毒。|Phòng ngộ độc thực phẩm.
+剩菜|đồ ăn thừa|leftovers|剩菜不要再吃。|Đồ thừa đừng ăn lại.
+浪费粮食|lãng phí lương thực|waste food|不要浪费粮食。|Đừng lãng phí lương thực.
+光盘行动|ăn sạch đĩa|clean plate campaign|食堂推行光盘行动。|Nhà ăn vận động ăn sạch đĩa.
+营养均衡|dinh dưỡng cân bằng|balanced nutrition|员工餐要营养均衡。|Bữa ăn công nhân phải cân bằng dinh dưỡng.
+饮食习惯|thói quen ăn uống|eating habits|中越饮食习惯不同。|Thói quen ăn Trung–Việt khác nhau.
+减肥|giảm cân|lose weight|她在减肥。|Cô ấy đang giảm cân.
+健康饮食|ăn uống lành mạnh|healthy diet|提倡健康饮食。|Khuyến khích ăn uống lành mạnh.
+口渴|khát nước|thirsty|好口渴，喝点水。|Khát quá, uống chút nước.
+饿|đói|hungry|我饿了。|Tôi đói rồi.
+饱|no|full|太饱了。|No quá.
+胃口|khẩu vị ăn; sự thèm ăn|appetite|天热没胃口。|Trời nóng không muốn ăn.
+合口味|hợp khẩu vị|suit one's taste|合您的口味吗？|Có hợp khẩu vị anh không?
+地道|chính gốc|authentic|这家的越南菜很地道。|Món Việt quán này rất chuẩn vị.
+老字号|tiệm lâu đời|time-honored brand|这是一家老字号。|Đây là tiệm lâu đời.
+排队等位|xếp hàng chờ bàn|queue for a table|这家店要排队等位。|Quán này phải xếp hàng chờ bàn.
+人多|đông người|crowded|中午人多。|Buổi trưa đông.
+安静|yên tĩnh|quiet|找个安静的地方谈。|Tìm chỗ yên tĩnh bàn chuyện.
+环境|môi trường; không gian|environment; ambience|餐厅环境很好。|Không gian nhà hàng rất đẹp.
+停车方便|dễ đỗ xe|easy parking|这家停车方便。|Quán này dễ đỗ xe.
+饮料厂|nhà máy nước giải khát|beverage plant|饮料厂夏天最忙。|Nhà máy nước ngọt mùa hè bận nhất.
+瓶装水|nước đóng chai|bottled water|瓶装水生产线。|Dây chuyền nước đóng chai.
+碳酸饮料|nước có ga|carbonated drink|少喝碳酸饮料。|Uống ít nước có ga.
+易拉罐|lon|can|易拉罐可以回收。|Lon có thể tái chế.
+玻璃瓶|chai thuỷ tinh|glass bottle|啤酒用玻璃瓶。|Bia dùng chai thuỷ tinh.
+瓶盖|nắp chai|bottle cap|瓶盖没拧紧。|Nắp chai chưa vặn chặt.
+吸管|ống hút|straw|纸吸管。|Ống hút giấy.
+糖度|độ ngọt (Brix)|Brix|测果汁的糖度。|Đo độ ngọt nước ép.
+酸度|độ chua|acidity|酸度太高。|Độ chua quá cao.
+水分|độ ẩm (hàm lượng nước)|moisture content|饼干水分要低。|Độ ẩm bánh quy phải thấp.
+水活度|hoạt độ nước|water activity|水活度影响保质期。|Hoạt độ nước ảnh hưởng hạn dùng.
+感官检验|kiểm tra cảm quan|sensory evaluation|每批做感官检验。|Mỗi lô kiểm tra cảm quan.
+色泽|màu sắc|color and luster|色泽金黄。|Màu vàng óng.
+口感|cảm giác khi ăn|mouthfeel|口感很好。|Ăn rất ngon miệng.
+试吃|ăn thử|tasting|新口味先试吃。|Vị mới ăn thử trước.
+研发|nghiên cứu phát triển|R&D|研发新口味。|Nghiên cứu vị mới.
+口味测试|thử nghiệm vị|taste test|做口味测试。|Làm thử nghiệm vị.
+本土化|bản địa hoá|localization|口味要本土化。|Khẩu vị phải bản địa hoá.
+出口食品|thực phẩm xuất khẩu|export food|出口食品要求严格。|Thực phẩm xuất khẩu yêu cầu nghiêm ngặt.
+进口食品|thực phẩm nhập khẩu|imported food|进口食品要中文标签。|Thực phẩm nhập vào TQ phải có nhãn tiếng Trung.
+海关备案|đăng ký hải quan|customs filing|出口企业要海关备案。|DN xuất khẩu phải đăng ký hải quan.
+官方证书|chứng thư chính thức|official certificate|附官方证书。|Kèm chứng thư chính thức.
+抽样检测|lấy mẫu kiểm nghiệm|sampling test|海关抽样检测。|Hải quan lấy mẫu kiểm.
+不合格通报|thông báo không đạt|non-compliance notice|收到不合格通报。|Nhận thông báo không đạt.
+退运|trả về (hàng xuất)|return shipment|不合格要退运。|Không đạt phải trả về.
+销毁|tiêu huỷ|destroy|过期产品销毁。|Sản phẩm quá hạn tiêu huỷ.
+食品级|cấp thực phẩm|food grade|包装材料要食品级。|Bao bì phải đạt cấp thực phẩm.
+接触食品|tiếp xúc thực phẩm|food contact|接触食品的材料要检测迁移。|Vật liệu tiếp xúc thực phẩm phải kiểm tra thôi nhiễm.
+中秋节|Tết Trung thu|Mid-Autumn Festival|中秋节吃月饼。|Trung thu ăn bánh trung thu.
+端午节|Tết Đoan Ngọ|Dragon Boat Festival|端午节吃粽子。|Tết Đoan Ngọ ăn bánh ú.
+年夜饭|bữa cơm tất niên|New Year's Eve dinner|全家一起吃年夜饭。|Cả nhà ăn cơm tất niên.
+红包|lì xì|red envelope|春节给员工发红包。|Tết lì xì cho nhân viên.
+拜年|chúc Tết|pay New Year visits|初一去客户家拜年。|Mùng một đi chúc Tết khách.
+春节礼盒|hộp quà Tết|New Year gift box|给客户送春节礼盒。|Tặng khách hộp quà Tết.
+水果篮|giỏ trái cây|fruit basket|送一个水果篮。|Tặng một giỏ trái cây.
+茶具|bộ ấm chén|tea set|送客户一套茶具。|Tặng khách bộ ấm chén.
+泡茶|pha trà|brew tea|我来泡茶。|Để tôi pha trà.
+功夫茶|trà công phu|gongfu tea|潮汕人喝功夫茶。|Người Triều Sán uống trà công phu.
+乌龙茶|trà ô long|oolong tea|台湾乌龙茶。|Trà ô long Đài Loan.
+普洱茶|trà Phổ Nhĩ|Pu'er tea|普洱茶越陈越香。|Trà Phổ Nhĩ càng lâu càng thơm.
+茉莉花茶|trà nhài|jasmine tea|来一壶茉莉花茶。|Cho một ấm trà nhài.
+莲花茶|trà sen|lotus tea|越南莲花茶很香。|Trà sen VN rất thơm.
+续水|châm thêm nước|top up water|服务员，续水。|Phục vụ, châm thêm nước.
+叩指礼|gõ tay cảm ơn (khi rót trà)|finger tapping thanks|别人倒茶时敲桌子表示感谢，叫叩指礼。|Gõ ngón tay lên bàn khi được rót trà để cảm ơn.
+敬茶|mời trà|serve tea respectfully|先给长辈敬茶。|Mời trà người lớn trước.
+长辈|bậc trên|elders|长辈先吃。|Người lớn ăn trước.
+晚辈|bậc dưới|juniors|晚辈敬酒。|Người dưới mời rượu.
+筷子不能插在饭上|không cắm đũa vào bát cơm|don't stick chopsticks in rice|吃饭时筷子不能插在饭上。|Khi ăn không được cắm đũa vào bát cơm.
+鱼不翻身|không lật cá|don't flip the fish|广东人吃鱼不翻身。|Người Quảng ăn cá không lật.
+年年有余|năm nào cũng dư dả|surplus every year|过年吃鱼，年年有余。|Tết ăn cá, năm nào cũng dư.
+好兆头|điềm lành|good omen|这是个好兆头。|Đây là điềm lành.
+吉利|may mắn|auspicious|八是吉利的数字。|Số 8 là số may mắn.
+忌讳|kiêng kỵ|taboo|四在中国是忌讳的数字。|Số 4 ở TQ là số kiêng.
+送钟|tặng đồng hồ (kiêng)|give a clock (taboo)|不要给中国人送钟。|Đừng tặng đồng hồ cho người TQ.
+回礼|đáp lễ|return a gift|收了礼要回礼。|Nhận quà phải đáp lễ.
+客气|khách sáo|polite; courteous|您太客气了。|Anh khách sáo quá.
+热情好客|hiếu khách|hospitable|越南人热情好客。|Người Việt hiếu khách.
+宾至如归|khách đến như về nhà|make guests feel at home|让客户宾至如归。|Để khách thấy như ở nhà.
+招待不周|tiếp đãi không chu đáo|apologies for poor hospitality|招待不周，请多包涵。|Tiếp đãi chưa chu đáo, xin bỏ qua.
+包涵|bỏ qua; thông cảm|forgive; bear with|有不周到的地方请包涵。|Có chỗ chưa chu đáo xin bỏ qua.
+不醉不归|không say không về|won't leave until drunk|今晚不醉不归！|Tối nay không say không về!
+少喝点|uống ít thôi|drink less|明天开会，少喝点。|Mai họp, uống ít thôi.
+酒后|sau khi uống rượu|after drinking|酒后不开车。|Uống rượu không lái xe.
+代驾|lái xe hộ|designated driver service|喝了酒叫代驾。|Uống rượu thì gọi lái hộ.
+醒酒|giải rượu|sober up|喝杯茶醒醒酒。|Uống tách trà cho tỉnh rượu.
+解酒|chống say|hangover cure|吃点水果解酒。|Ăn chút trái cây chống say.
+酒杯|ly rượu|wine glass|酒杯要满。|Ly rượu phải đầy.
+开瓶器|đồ mở chai|bottle opener|有开瓶器吗？|Có đồ mở chai không?
