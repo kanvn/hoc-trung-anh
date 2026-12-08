@@ -1,0 +1,500 @@
+布料市场|chợ vải|fabric market|中大布料市场很大。|Chợ vải Trung Đại rất lớn.
+面料供应商|nhà cung cấp vải|fabric supplier|我们是面料供应商。|Chúng tôi là nhà cung cấp vải.
+布样|mẫu vải|fabric swatch|先寄布样给您看。|Gửi mẫu vải cho anh xem trước.
+剪样|cắt mẫu|cut a sample|可以剪一米样吗？|Cắt mẫu một mét được không?
+样卡|thẻ mẫu|swatch card|这是我们的样卡。|Đây là thẻ mẫu của chúng tôi.
+色号|mã màu|color number|请告诉我色号。|Cho tôi mã màu.
+现货布|vải có sẵn|stock fabric|现货布马上可以发。|Vải có sẵn gửi ngay được.
+订织|dệt theo đơn|weave to order|这个要订织，三十天。|Loại này phải dệt theo đơn, 30 ngày.
+订染|nhuộm theo đơn|dye to order|颜色可以订染。|Màu có thể nhuộm theo đơn.
+码价|giá theo yard|price per yard|美国客户要码价。|Khách Mỹ cần giá theo yard.
+一卷多少米|một cuộn bao nhiêu mét|how many meters per roll|一卷多少米？|Một cuộn bao nhiêu mét?
+整卷|nguyên cuộn|full roll|只卖整卷。|Chỉ bán nguyên cuộn.
+散剪|cắt lẻ|cut by length|小量可以散剪。|Số lượng ít có thể cắt lẻ.
+每色起订|tối thiểu mỗi màu|minimum per color|每色起订五百米。|Mỗi màu tối thiểu 500 m.
+混色|gộp màu|mixed colors|可以混色起订吗？|Có thể gộp màu để đủ tối thiểu không?
+加价|tăng giá (phụ thu)|surcharge|不够起订要加价。|Không đủ tối thiểu phải phụ thu.
+有效门幅|khổ hữu dụng|usable width|有效门幅一百四十五。|Khổ hữu dụng 145 cm.
+全幅|khổ toàn phần|full width|全幅一百五十。|Khổ toàn phần 150 cm.
+克重是多少|định lượng bao nhiêu|what's the weight (gsm)?|这块布克重是多少？|Vải này định lượng bao nhiêu?
+成分是什么|thành phần là gì|what's the composition?|成分是什么？|Thành phần là gì?
+手感怎么样|cảm giác tay thế nào|how does it feel?|您摸摸手感怎么样。|Anh sờ thử xem cảm giác thế nào.
+用在什么产品|dùng cho sản phẩm gì|what's it used for?|这块布用在什么产品？|Vải này dùng cho sản phẩm gì?
+适合做|thích hợp để may|suitable for making|适合做衬衫。|Thích hợp may sơ mi.
+做裤子|may quần|make trousers|这款适合做裤子。|Loại này hợp may quần.
+做外套|may áo khoác|make jackets|厚一点的做外套。|Dày hơn thì may áo khoác.
+做鞋面|làm mũ giày|make shoe uppers|网布做鞋面。|Vải lưới làm mũ giày.
+做箱包|làm túi xách|make bags|牛津布做箱包。|Vải Oxford làm túi.
+做家纺|làm đồ gia dụng dệt|make home textiles|这款做家纺。|Loại này làm đồ dệt gia dụng.
+床品|đồ giường|bedding|全棉做床品。|Cotton 100% làm đồ giường.
+窗帘布|vải rèm|curtain fabric|遮光窗帘布。|Vải rèm chắn sáng.
+沙发布|vải sofa|sofa fabric|耐磨沙发布。|Vải sofa chịu mài mòn.
+校服面料|vải đồng phục học sinh|school uniform fabric|校服面料要耐洗。|Vải đồng phục phải bền giặt.
+工装面料|vải đồ bảo hộ|workwear fabric|工装面料要结实。|Vải bảo hộ phải chắc.
+运动面料|vải thể thao|sportswear fabric|运动面料要速干。|Vải thể thao phải nhanh khô.
+时装面料|vải thời trang|fashion fabric|时装面料变化快。|Vải thời trang thay đổi nhanh.
+女装面料|vải đồ nữ|womenswear fabric|女装面料要有垂感。|Vải đồ nữ cần độ rủ.
+男装面料|vải đồ nam|menswear fabric|男装面料偏挺括。|Vải đồ nam thiên về đứng form.
+童装面料|vải đồ trẻ em|childrenswear fabric|童装面料要安全。|Vải đồ trẻ em phải an toàn.
+内衣面料|vải đồ lót|lingerie fabric|内衣面料要舒服。|Vải đồ lót phải dễ chịu.
+泳装面料|vải đồ bơi|swimwear fabric|泳装面料要抗氯。|Vải đồ bơi phải chịu clo.
+户外面料|vải dã ngoại|outdoor fabric|户外面料要防水。|Vải dã ngoại phải chống nước.
+衬衫布|vải sơ mi|shirting|纯棉衬衫布。|Vải sơ mi cotton.
+西装面料|vải vest|suiting fabric|羊毛西装面料。|Vải vest len.
+裙子面料|vải váy|skirt fabric|雪纺做裙子面料。|Voan làm vải váy.
+T恤面料|vải áo thun|T-shirt fabric|T恤面料用单面汗布。|Vải áo thun dùng single jersey.
+卫衣面料|vải nỉ hoodie|hoodie fabric|卫衣面料是毛圈布。|Vải hoodie là vải da cá.
+抓绒|nỉ lông cừu (fleece)|polar fleece|冬天用抓绒。|Mùa đông dùng nỉ fleece.
+法兰绒|vải flannel|flannel|格子法兰绒衬衫。|Sơ mi flannel kẻ ô.
+丝绒|nhung lụa|velvet|丝绒晚礼服。|Đầm dạ hội nhung.
+仿皮|giả da|faux leather|仿皮面料便宜。|Vải giả da rẻ.
+提花布|vải jacquard|jacquard fabric|提花布图案立体。|Vải jacquard hoa văn nổi.
+印花布|vải in hoa|printed fabric|数码印花布。|Vải in kỹ thuật số.
+色织布|vải dệt sợi màu|yarn-dyed fabric|格子是色织布。|Vải kẻ ô là dệt sợi màu.
+条纹布|vải sọc|striped fabric|蓝白条纹布。|Vải sọc xanh trắng.
+格子布|vải kẻ ô|plaid fabric|格子布做衬衫。|Vải ô may sơ mi.
+印花图案|hoa văn in|print design|印花图案可以定制。|Hoa văn in có thể đặt riêng.
+活性印花|in hoạt tính|reactive printing|全棉用活性印花。|Cotton dùng in hoạt tính.
+涂料印花|in pigment|pigment printing|涂料印花便宜。|In pigment rẻ.
+分散印花|in phân tán|disperse printing|涤纶用分散印花。|Polyester dùng in phân tán.
+花回|lặp hoa văn (repeat)|pattern repeat|花回是六十四厘米。|Khoảng lặp hoa văn 64 cm.
+对花|canh hoa văn|pattern matching|格子布裁剪要对花。|Vải ô cắt phải canh hoa văn.
+您要什么布|anh cần vải gì|what fabric do you need?|老板，您要什么布？|Anh ơi, anh cần vải gì?
+有没有这种布|có loại vải này không|do you have this fabric?|有没有这种布？|Có loại vải này không?
+有现货吗|có hàng sẵn không|is it in stock?|这个颜色有现货吗？|Màu này có hàng sẵn không?
+还有多少米|còn bao nhiêu mét|how many meters left?|这个还有多少米？|Loại này còn bao nhiêu mét?
+要多少|cần bao nhiêu|how much do you need?|您要多少米？|Anh cần bao nhiêu mét?
+什么时候要|khi nào cần|when do you need it?|您什么时候要货？|Khi nào anh cần hàng?
+能做吗|làm được không|can you make it?|这个颜色能做吗？|Màu này làm được không?
+多久能交|bao lâu giao được|how soon can you deliver?|一万米多久能交？|10.000 m bao lâu giao được?
+看样|xem mẫu|look at samples|先来看样吧。|Đến xem mẫu trước nhé.
+摸一摸|sờ thử|touch it|您摸一摸，很软。|Anh sờ thử, rất mềm.
+对着光看|soi ra ánh sáng|look against the light|对着光看有没有疵点。|Soi ra ánh sáng xem có lỗi không.
+拉一拉|kéo thử|stretch it|拉一拉看弹性。|Kéo thử xem độ co giãn.
+揉一揉|vò thử|crumple it|揉一揉看会不会皱。|Vò thử xem có nhăn không.
+烧一下|đốt thử|burn a piece|烧一下看是不是真丝。|Đốt thử xem có phải lụa thật.
+洗一下|giặt thử|wash it|买回去先洗一下。|Mua về giặt thử trước.
+会不会缩|có co không|will it shrink?|这个布会不会缩？|Vải này có co không?
+会不会掉色|có phai màu không|will it fade?|深色会不会掉色？|Màu đậm có phai không?
+会不会起球|có xù lông không|will it pill?|穿久了会不会起球？|Mặc lâu có xù không?
+透不透|có bị xuyên thấu không|is it see-through?|白色透不透？|Màu trắng có xuyên thấu không?
+厚不厚|có dày không|is it thick?|冬天穿厚不厚？|Mặc mùa đông có đủ dày không?
+薄一点的|loại mỏng hơn|thinner one|有没有薄一点的？|Có loại mỏng hơn không?
+厚一点的|loại dày hơn|thicker one|要厚一点的。|Lấy loại dày hơn.
+软一点|mềm hơn|softer|能不能做得软一点？|Làm mềm hơn được không?
+挺一点|cứng form hơn|stiffer|领子要挺一点。|Cổ áo cần cứng hơn chút.
+颜色深一点|màu đậm hơn|darker color|颜色再深一点。|Màu đậm thêm chút.
+颜色浅一点|màu nhạt hơn|lighter color|颜色浅一点比较好。|Màu nhạt hơn thì đẹp hơn.
+偏红|ngả đỏ|reddish|这个蓝偏红了。|Màu xanh này ngả đỏ.
+偏黄|ngả vàng|yellowish|白色有点偏黄。|Màu trắng hơi ngả vàng.
+偏绿|ngả xanh lá|greenish|灰色偏绿。|Màu xám ngả xanh lá.
+跟样一样|giống mẫu|same as sample|颜色要跟样一样。|Màu phải giống mẫu.
+A样B样|mẫu A mẫu B|option A and B|打了A样B样给您选。|Làm mẫu A, B cho anh chọn.
+确认色|màu đã duyệt|approved color|按确认色生产。|Sản xuất theo màu đã duyệt.
+缸号|số mẻ nhuộm|dye lot number|每卷布有缸号。|Mỗi cuộn có số mẻ nhuộm.
+每百码|mỗi 100 yard|per 100 yards|每百码不超过二十分。|Mỗi 100 yard không quá 20 điểm.
+皱痕|vết nhăn|crease mark|布有皱痕。|Vải có vết nhăn.
+放码数|cho thêm số yard|extra yardage|有疵点的地方放码数。|Chỗ lỗi cho thêm yard bù.
+扣码|trừ yard|deduct yardage|有疵点要扣码。|Có lỗi phải trừ yard.
+细码单|bảng chi tiết cuộn|detailed packing list|细码单写每卷米数。|Bảng chi tiết ghi số mét từng cuộn.
+编织袋|bao dệt|woven bag|外面包编织袋。|Bên ngoài bọc bao dệt.
+唛头标签|nhãn mark cuộn vải|roll label|每卷贴唛头标签。|Mỗi cuộn dán nhãn.
+吊卡|thẻ treo mẫu|hanger card|做吊卡给客户。|Làm thẻ treo cho khách.
+样板册|cuốn mẫu|sample book|寄样板册。|Gửi cuốn mẫu.
+开发新面料|phát triển vải mới|develop new fabrics|每季开发新面料。|Mỗi mùa phát triển vải mới.
+新品推荐|giới thiệu hàng mới|new arrivals|给您推荐新品。|Giới thiệu hàng mới cho anh.
+流行色|màu thịnh hành|trend color|今年的流行色。|Màu thịnh hành năm nay.
+潘通色号|mã màu Pantone|Pantone number|给我潘通色号。|Cho tôi mã Pantone.
+色差仪|máy đo màu|spectrophotometer|用色差仪测色差。|Dùng máy đo màu đo lệch màu.
+D65光源|nguồn sáng D65|D65 light source|在D65光源下对色。|So màu dưới nguồn sáng D65.
+跳灯|nhảy màu theo đèn|color change under different lights|这个颜色跳灯。|Màu này nhảy theo đèn.
+红色|màu đỏ|red|红色卖得最好。|Màu đỏ bán chạy nhất.
+蓝色|màu xanh dương|blue|蓝色有很多深浅。|Màu xanh có nhiều độ đậm nhạt.
+藏青|xanh than|navy|藏青色校服。|Đồng phục màu xanh than.
+米白|trắng ngà|off-white|米白色很高级。|Màu trắng ngà trông sang.
+酒红|đỏ rượu vang|burgundy|酒红色适合秋冬。|Đỏ rượu hợp thu đông.
+墨绿|xanh rêu đậm|dark green|墨绿色外套。|Áo khoác xanh rêu đậm.
+军绿|xanh lính|army green|军绿色工装。|Đồ bảo hộ xanh lính.
+浅灰|xám nhạt|light gray|浅灰色卫衣。|Hoodie xám nhạt.
+深灰|xám đậm|dark gray|深灰色西装。|Vest xám đậm.
+麻灰|xám tiêu (melange)|heather gray|麻灰色T恤。|Áo thun xám tiêu.
+粉色|màu hồng|pink|粉色女装。|Đồ nữ màu hồng.
+玫红|hồng cánh sen|rose red|玫红色很亮。|Hồng sen rất nổi.
+天蓝|xanh da trời|sky blue|天蓝色衬衫。|Sơ mi xanh da trời.
+宝蓝|xanh hoàng gia|royal blue|宝蓝色运动服。|Đồ thể thao xanh hoàng gia.
+湖蓝|xanh hồ|lake blue|湖蓝色泳衣。|Đồ bơi xanh hồ.
+咖啡色|màu nâu cà phê|coffee brown|咖啡色大衣。|Áo măng tô nâu.
+驼色|màu lạc đà|camel|驼色羊毛大衣。|Áo len màu lạc đà.
+杏色|màu mơ|apricot|杏色连衣裙。|Đầm màu mơ.
+荧光黄|vàng huỳnh quang|neon yellow|荧光黄反光背心。|Áo phản quang vàng huỳnh quang.
+橙色|màu cam|orange|橙色工作服。|Đồ bảo hộ màu cam.
+紫色|màu tím|purple|紫色有点难卖。|Màu tím hơi khó bán.
+香槟色|màu sâm panh|champagne|香槟色礼服。|Đầm màu sâm panh.
+银色|màu bạc|silver|银色涂层布。|Vải tráng màu bạc.
+金色|màu vàng kim|gold|金色烫金。|Ép kim màu vàng.
+大地色|tông đất|earth tones|今年流行大地色。|Năm nay chuộng tông đất.
+莫兰迪色|tông Morandi|Morandi colors|莫兰迪色很温柔。|Tông Morandi rất dịu.
+同色系|cùng tông màu|same color family|同色系搭配。|Phối cùng tông.
+糯|mềm dẻo (tay)|soft and supple|手感很糯。|Cảm giác tay mềm dẻo.
+轻薄|mỏng nhẹ|light and thin|轻薄适合夏天。|Mỏng nhẹ hợp mùa hè.
+厚实|dày dặn|thick and solid|厚实的帆布。|Vải canvas dày dặn.
+有光泽|có độ bóng|lustrous|真丝有光泽。|Lụa có độ bóng.
+哑光|mờ (không bóng)|matte|哑光面料更高级。|Vải mờ trông sang hơn.
+亮光|bóng|glossy|亮光面料。|Vải bóng.
+珠光|ánh ngọc trai|pearlescent|珠光涂层。|Tráng ánh ngọc trai.
+垂坠感|độ rủ|drape|垂坠感好。|Độ rủ tốt.
+不起皱|không nhăn|wrinkle-free|这块布不起皱。|Vải này không nhăn.
+易洗快干|dễ giặt nhanh khô|easy wash, quick dry|涤纶易洗快干。|Polyester dễ giặt nhanh khô.
+坯布库存|tồn vải mộc|greige stock|有坯布库存，染色只要十天。|Có sẵn vải mộc, nhuộm chỉ mất 10 ngày.
+定织定染|dệt và nhuộm theo đơn|weave and dye to order|定织定染要四十天。|Dệt nhuộm theo đơn mất 40 ngày.
+后整理费|phí hoàn tất|finishing fee|防水后整理费另算。|Phí hoàn tất chống nước tính riêng.
+印花费|phí in|printing fee|印花费按色数算。|Phí in tính theo số màu.
+套色|số màu in|number of colors (print)|这个花型六套色。|Hoa văn này in 6 màu.
+网版费|phí khung lưới|screen fee|网版费一次性收。|Phí khung lưới thu một lần.
+大货周期|thời gian sản xuất đại trà|bulk lead time|大货周期三十五天。|Thời gian đại trà 35 ngày.
+打样周期|thời gian làm mẫu|sampling lead time|打样周期七天。|Làm mẫu 7 ngày.
+损耗率|tỉ lệ hao hụt|wastage rate|预留百分之三损耗率。|Dự phòng hao hụt 3%.
+多做|làm dư|overproduce|多做百分之五备用。|Làm dư 5% dự phòng.
+溢短装|dung sai số lượng (+/-)|more or less clause|允许百分之三溢短装。|Cho phép dung sai ±3%.
+码数|số yard|yardage|按码数结算。|Thanh toán theo số yard.
+换算|quy đổi|convert|米和码怎么换算？|Mét và yard quy đổi thế nào?
+一码等于|một yard bằng|one yard equals|一码等于零点九一四四米。|Một yard bằng 0,9144 m.
+平方米克重|g/m²|grams per square meter|平方米克重两百。|200 g/m².
+盎司|ounce|ounce|牛仔布十二盎司。|Vải jean 12 oz.
+姆米|momme (lụa)|momme|真丝十九姆米。|Lụa 19 momme.
+规格表|bảng thông số|spec sheet|发面料规格表。|Gửi bảng thông số vải.
+测试数据|số liệu thử nghiệm|test data|附测试数据。|Kèm số liệu thử nghiệm.
+质检报告|báo cáo kiểm tra|QC report|每批附质检报告。|Mỗi lô kèm báo cáo QC.
+设计师|nhà thiết kế|designer|设计师来选面料。|Nhà thiết kế đến chọn vải.
+网店|shop online|online shop|网店老板买小量。|Chủ shop online mua số ít.
+批发商|người bán sỉ|wholesaler|批发商要整卷。|Người bán sỉ lấy nguyên cuộn.
+零售客户|khách lẻ|retail customer|零售客户可以散剪。|Khách lẻ có thể cắt lẻ.
+外贸客户|khách xuất khẩu|export customer|外贸客户要测试报告。|Khách xuất khẩu cần báo cáo thử.
+跑市场|đi chào hàng|visit the market|业务员天天跑市场。|NV kinh doanh ngày nào cũng đi chào hàng.
+扫街|đi chào hàng từng cửa|door-to-door canvassing|新业务员去扫街。|NV mới đi chào từng cửa.
+送样上门|mang mẫu tận nơi|deliver samples in person|送样上门给客户。|Mang mẫu đến tận khách.
+新平市场|chợ Tân Bình (khu vải)|Tan Binh market|胡志明市新平市场卖布的很多。|Chợ Tân Bình TP.HCM có nhiều sạp vải.
+宁协布市|chợ vải Ninh Hiệp|Ninh Hiep market|河内附近有宁协布市。|Gần Hà Nội có chợ vải Ninh Hiệp.
+档口|sạp hàng|stall|我们在市场有个档口。|Chúng tôi có một sạp ở chợ.
+仓库发货|gửi từ kho|ship from warehouse|货从仓库发货。|Hàng gửi từ kho.
+进口面料|vải nhập khẩu|imported fabric|进口面料要交关税。|Vải nhập phải đóng thuế.
+国产面料|vải trong nước|domestic fabric|越南国产面料越来越多。|Vải VN sản xuất ngày càng nhiều.
+中国面料|vải Trung Quốc|Chinese fabric|中国面料品种多。|Vải TQ nhiều chủng loại.
+韩国面料|vải Hàn Quốc|Korean fabric|韩国面料做工好。|Vải Hàn làm kỹ.
+台湾面料|vải Đài Loan|Taiwanese fabric|台湾功能性面料很强。|Vải chức năng Đài Loan rất mạnh.
+日本面料|vải Nhật|Japanese fabric|日本面料贵但是品质好。|Vải Nhật đắt nhưng chất lượng tốt.
+绍兴柯桥|Thiệu Hưng – Kha Kiều|Keqiao, Shaoxing|柯桥是中国最大的布市。|Kha Kiều là chợ vải lớn nhất TQ.
+广州中大|chợ vải Trung Đại Quảng Châu|Zhongda, Guangzhou|去广州中大找面料。|Đi Trung Đại Quảng Châu tìm vải.
+海运到越南|vận chuyển đường biển sang VN|ship by sea to Vietnam|从广州海运到越南一周。|Từ Quảng Châu đi biển sang VN một tuần.
+陆运到越南|vận chuyển đường bộ sang VN|truck to Vietnam|陆运到河内三天。|Đường bộ đến Hà Nội ba ngày.
+清关费|phí thông quan|clearance fee|清关费另算。|Phí thông quan tính riêng.
+包税|bao thuế|tax-inclusive delivery|包税到门。|Bao thuế giao tận nơi.
+送货到厂|giao đến nhà máy|deliver to factory|免费送货到厂。|Giao miễn phí đến nhà máy.
+预付全款|trả trước toàn bộ|full prepayment|新客户预付全款。|Khách mới trả trước toàn bộ.
+付三成定金|đặt cọc 30%|30% deposit|付三成定金开始生产。|Cọc 30% là bắt đầu sản xuất.
+款到发货|thanh toán xong giao hàng|payment before shipment|款到发货。|Trả tiền rồi giao hàng.
+赊账|bán chịu|buy on credit|不能赊账。|Không bán chịu.
+老客户可以月结|khách cũ thanh toán theo tháng|regulars can pay monthly|老客户可以月结。|Khách quen được thanh toán theo tháng.
+价格浮动大|giá dao động mạnh|prices fluctuate a lot|棉价浮动大。|Giá bông dao động mạnh.
+棉价|giá bông|cotton price|棉价涨了。|Giá bông tăng.
+油价|giá dầu|oil price|油价影响涤纶价格。|Giá dầu ảnh hưởng giá polyester.
+原料涨价|nguyên liệu tăng giá|raw material price rise|原料涨价，布也要涨。|Nguyên liệu tăng, vải cũng phải tăng.
+报价单有效七天|báo giá hiệu lực 7 ngày|quote valid for 7 days|布价变化快，报价单有效七天。|Giá vải đổi nhanh, báo giá hiệu lực 7 ngày.
+衣服料子|chất liệu quần áo|clothing material|这件衣服料子很好。|Chất liệu áo này rất tốt.
+面料|chất liệu vải|fabric (material)|面料决定价格。|Chất liệu quyết định giá.
+里料|vải lót|lining|里料用涤纶。|Vải lót dùng polyester.
+面里料|vải chính và lót|shell and lining|面里料一起配。|Phối cả vải chính và lót.
+撞料|phối vải khác|contrast fabric|袖子用撞料。|Tay áo dùng vải phối.
+一手货源|nguồn hàng gốc|first-hand supply|我们是一手货源。|Chúng tôi là nguồn hàng gốc.
+厂家直供|nhà máy cung cấp trực tiếp|direct from factory|厂家直供，价格低。|Nhà máy bán trực tiếp, giá thấp.
+库存布|vải tồn kho|stock lot fabric|库存布便宜处理。|Vải tồn thanh lý rẻ.
+尾单布|vải dư đơn|leftover fabric|尾单布按公斤卖。|Vải dư đơn bán theo kg.
+处理价|giá thanh lý|clearance price|这批按处理价。|Lô này giá thanh lý.
+次品布|vải loại 2|second-grade fabric|次品布便宜一半。|Vải loại 2 rẻ một nửa.
+一等品|hàng loại 1|first-grade|全部一等品。|Toàn bộ hàng loại 1.
+正品率|tỉ lệ hàng loại 1|first-quality rate|正品率百分之九十八。|Tỉ lệ loại 1 là 98%.
+青年布|vải chambray|chambray|青年布像牛仔布但更薄。|Chambray giống jean nhưng mỏng hơn.
+泡泡纱|vải seersucker|seersucker|夏天穿泡泡纱。|Mùa hè mặc seersucker.
+巴厘纱|vải voile|voile|巴厘纱很透。|Voile rất mỏng thấu.
+乔其纱|vải georgette|georgette|乔其纱做连衣裙。|Georgette may đầm.
+欧根纱|vải organza|organza|婚纱用欧根纱。|Váy cưới dùng organza.
+网纱|vải lưới tulle|tulle|网纱做蓬蓬裙。|Tulle may váy xoè.
+缎面|mặt satin|satin face|缎面很亮。|Mặt satin rất bóng.
+色丁|vải satin|satin|色丁做睡衣。|Satin may đồ ngủ.
+塔夫绸|vải taffeta|taffeta|塔夫绸做里布。|Taffeta làm vải lót.
+春亚纺|vải pongee|pongee|春亚纺做羽绒服面料。|Pongee làm vỏ áo phao.
+尼丝纺|vải nylon taffeta|nylon taffeta|尼丝纺很轻。|Nylon taffeta rất nhẹ.
+记忆布|vải nhớ hình|memory fabric|记忆布揉了会留褶。|Vải nhớ vò sẽ giữ nếp.
+桃皮绒|vải da đào|peach skin|桃皮绒做沙滩裤。|Da đào may quần biển.
+麂皮|da lộn|suede|麂皮绒面料。|Vải da lộn.
+华夫格|vải tổ ong|waffle fabric|华夫格做家居服。|Vải tổ ong may đồ mặc nhà.
+汗布|vải thun cotton (single jersey)|single jersey|纯棉汗布。|Thun cotton.
+莱卡布|vải Lycra|Lycra fabric|莱卡布弹性大。|Vải Lycra co giãn mạnh.
+冰丝|vải lụa băng|ice silk|冰丝夏天很凉。|Lụa băng mùa hè rất mát.
+天鹅绒布|vải nhung thiên nga|velour|天鹅绒布做礼服。|Nhung thiên nga may lễ phục.
+棉麻|vải cotton linen|cotton-linen|棉麻风格很文艺。|Phong cách cotton linen rất nghệ.
+跟客户介绍|giới thiệu với khách|introduce to customers|跟客户介绍面料特点。|Giới thiệu đặc điểm vải với khách.
+这款很受欢迎|mẫu này rất được ưa chuộng|this one is very popular|这款很受欢迎，卖了很多。|Mẫu này rất được ưa chuộng, bán nhiều lắm.
+回头客|khách quay lại|repeat customer|我们很多回头客。|Chúng tôi có nhiều khách quay lại.
+口碑好|tiếng tốt|good reputation|我们的布口碑好。|Vải của chúng tôi có tiếng tốt.
+品质稳定|chất lượng ổn định|stable quality|每批品质稳定。|Mỗi lô chất lượng ổn định.
+颜色准|màu chuẩn|accurate color|我们对色很准。|Chúng tôi so màu rất chuẩn.
+交期快|giao hàng nhanh|fast delivery|现货交期快。|Hàng có sẵn giao nhanh.
+价格实在|giá thật|fair price|价格实在，不乱报。|Giá thật, không báo bừa.
+质量没话说|chất lượng khỏi bàn|excellent quality|这个质量没话说。|Chất lượng này khỏi bàn.
+您放心|anh cứ yên tâm|don't worry|质量您放心。|Chất lượng anh cứ yên tâm.
+包退包换|bao đổi trả|returns guaranteed|有问题包退包换。|Có lỗi bao đổi trả.
+先试一下|dùng thử trước|try it first|先买一卷试一下。|Mua một cuộn dùng thử trước.
+小批量|lô nhỏ|small batch|小批量也可以做。|Lô nhỏ cũng làm được.
+大批量|lô lớn|large batch|大批量价格更好。|Lô lớn giá tốt hơn.
+长期合作价|giá hợp tác lâu dài|long-term partner price|给您长期合作价。|Cho anh giá hợp tác lâu dài.
+订金|tiền đặt|deposit|先付订金。|Trả tiền đặt trước.
+留货|giữ hàng|reserve goods|帮我留货三天。|Giữ hàng giúp tôi ba ngày.
+压货|ôm hàng|hold stock|不敢压货太多。|Không dám ôm hàng nhiều.
+走货|ra hàng; bán được|sell through|这个颜色走货快。|Màu này ra hàng nhanh.
+跑量|bán số lượng lớn|sell in volume|这款是跑量款。|Mẫu này là mẫu chạy số lượng.
+爆款|mẫu hot|hit product|今年的爆款面料。|Vải hot năm nay.
+冷门|ít người chuộng|unpopular|这个颜色比较冷门。|Màu này ít người chuộng.
+断货|đứt hàng|out of stock|爆款经常断货。|Mẫu hot hay bị đứt hàng.
+停产|ngừng sản xuất|discontinued|这个型号停产了。|Mã này ngừng sản xuất rồi.
+替代款|mẫu thay thế|alternative|给您推荐替代款。|Giới thiệu anh mẫu thay thế.
+连衣裙|đầm liền|dress|这块布做连衣裙很好看。|Vải này may đầm rất đẹp.
+夹克|áo jacket|jacket|夹克面料。|Vải áo jacket.
+大衣|áo măng tô|overcoat|羊毛大衣。|Áo măng tô len.
+风衣|áo trench coat|trench coat|风衣用斜纹布。|Trench coat dùng vải chéo.
+牛仔裤|quần jean|jeans|牛仔裤用弹力牛仔布。|Quần jean dùng denim co giãn.
+半身裙|chân váy|skirt|半身裙面料。|Vải chân váy.
+睡衣|đồ ngủ|pajamas|睡衣用全棉。|Đồ ngủ dùng cotton.
+奥黛|áo dài|ao dai|做奥黛用真丝或者雪纺。|May áo dài dùng lụa hoặc voan.
+旗袍|sườn xám|qipao|旗袍用织锦缎。|Sườn xám dùng gấm.
+季节|mùa|season|按季节选面料。|Chọn vải theo mùa.
+阴干|phơi trong bóng râm|dry in shade|深色阴干防褪色。|Màu đậm phơi bóng râm tránh phai.
+碎花|hoa nhí|small floral|碎花很受欢迎。|Hoa nhí rất được chuộng.
+豹纹|vân da báo|leopard print|豹纹印花。|In vân da báo.
+千鸟格|họa tiết houndstooth|houndstooth|千鸟格外套。|Áo khoác houndstooth.
+人字纹|vân xương cá|herringbone|人字纹西装。|Vest vân xương cá.
+几何图案|họa tiết hình học|geometric pattern|几何图案印花。|In họa tiết hình học.
+蜡染|nhuộm sáp (batik)|batik|蜡染布。|Vải batik.
+刺绣布|vải thêu|embroidered fabric|刺绣布很精致。|Vải thêu rất tinh xảo.
+这块布多少钱一米|vải này bao nhiêu một mét|how much per meter?|老板，这块布多少钱一米？|Chủ ơi, vải này bao nhiêu một mét?
+便宜点卖给我|bán rẻ cho tôi chút|sell it cheaper|买得多，便宜点卖给我。|Mua nhiều, bán rẻ cho tôi chút.
+最低多少|thấp nhất bao nhiêu|what's the lowest?|最低多少钱？|Thấp nhất bao nhiêu tiền?
+能不能包邮|có miễn phí ship không|free shipping?|买十卷能不能包邮？|Mua 10 cuộn có miễn phí ship không?
+帮我剪三米|cắt giúp tôi 3 mét|cut 3 meters for me|帮我剪三米。|Cắt giúp tôi 3 mét.
+量布|đo vải|measure fabric|先量布再剪。|Đo vải rồi mới cắt.
+量布机|máy đo vải|fabric measuring machine|量布机自动计米。|Máy đo vải tự đếm mét.
+折布|gấp vải|fold fabric|把布折好。|Gấp vải gọn.
+撕布|xé vải|tear fabric|顺着纱撕布。|Xé vải theo canh sợi.
+称布|cân vải|weigh fabric|针织布要称布。|Vải dệt kim phải cân.
+开单|viết hoá đơn|write a sales slip|我给您开单。|Tôi viết hoá đơn cho anh.
+记账本|sổ ghi nợ|account book|老客户记在记账本上。|Khách quen ghi vào sổ.
+浴巾|khăn tắm|bath towel|酒店浴巾。|Khăn tắm khách sạn.
+被套|vỏ chăn|duvet cover|被套用全棉。|Vỏ chăn dùng cotton.
+枕套|vỏ gối|pillowcase|一对枕套。|Một đôi vỏ gối.
+桌布|khăn trải bàn|tablecloth|餐厅桌布。|Khăn bàn nhà hàng.
+地毯|thảm|carpet|地毯面料。|Vải thảm.
+抱枕|gối ôm|cushion|沙发抱枕。|Gối sofa.
+蚊帐|màn chống muỗi|mosquito net|蚊帐用网纱。|Màn dùng vải lưới.
+过滤布|vải lọc|filter cloth|工业过滤布。|Vải lọc công nghiệp.
+土工布|vải địa kỹ thuật|geotextile|修路用土工布。|Làm đường dùng vải địa kỹ thuật.
+篷布|vải bạt|tarpaulin|货车篷布。|Bạt xe tải.
+遮阳网|lưới che nắng|shade net|农业用遮阳网。|Lưới che nắng nông nghiệp.
+汽车内饰布|vải nội thất ô tô|automotive upholstery|汽车内饰布要阻燃。|Vải nội thất ô tô phải chống cháy.
+口罩布|vải khẩu trang|mask fabric|三层口罩布。|Vải khẩu trang ba lớp.
+医用面料|vải y tế|medical fabric|手术服用医用面料。|Áo mổ dùng vải y tế.
+用料计算|tính định mức vải|fabric consumption calculation|帮客户做用料计算。|Giúp khách tính định mức vải.
+一件用多少|một chiếc dùng bao nhiêu|how much per garment|一件衬衫用多少布？|Một chiếc sơ mi dùng bao nhiêu vải?
+单耗表|bảng định mức|consumption sheet|发单耗表给我。|Gửi tôi bảng định mức.
+幅宽不同|khổ khác nhau|different widths|幅宽不同用量不同。|Khổ khác thì định mức khác.
+缩水后|sau khi co|after shrinkage|缩水后尺寸会变。|Sau khi co kích thước sẽ đổi.
+洗后效果|hiệu ứng sau giặt|after-wash effect|看一下洗后效果。|Xem hiệu ứng sau giặt.
+水洗样|mẫu đã giặt|washed sample|寄水洗样。|Gửi mẫu đã giặt.
+成衣样|mẫu thành phẩm|garment sample|做一件成衣样看效果。|May một chiếc mẫu xem hiệu quả.
+上身效果|hiệu quả khi mặc|effect when worn|上身效果很好。|Mặc lên rất đẹp.
+试穿效果|hiệu quả mặc thử|try-on effect|看看试穿效果。|Xem hiệu quả mặc thử.
+版型|form dáng|fit; cut|版型要配合面料。|Form dáng phải hợp với vải.
+宽松|rộng rãi|loose fit|宽松款用软一点的布。|Form rộng dùng vải mềm hơn.
+修身|ôm dáng|slim fit|修身款要有弹力。|Form ôm cần co giãn.
+黏合衬|mex dựng|fusible interlining|领子用黏合衬。|Cổ áo dùng mex.
+无纺衬|mex không dệt|non-woven interlining|便宜的用无纺衬。|Loại rẻ dùng mex không dệt.
+有纺衬|mex dệt|woven interlining|高档西装用有纺衬。|Vest cao cấp dùng mex dệt.
+压衬|ép mex|fuse interlining|压衬温度。|Nhiệt độ ép mex.
+脱胶|bong keo|delaminate|洗后脱胶。|Giặt xong bị bong keo.
+阿里巴巴|Alibaba|Alibaba|在阿里巴巴找面料。|Tìm vải trên Alibaba.
+一六八八|1688 (sàn sỉ TQ)|1688.com|一六八八上价格便宜。|Trên 1688 giá rẻ.
+淘宝|Taobao|Taobao|淘宝上可以买小量布。|Trên Taobao mua vải số ít được.
+抖音|Douyin (TikTok TQ)|Douyin|在抖音上直播卖布。|Livestream bán vải trên Douyin.
+专线物流|tuyến vận chuyển chuyên tuyến|dedicated logistics line|广州到胡志明市专线物流。|Tuyến chuyên Quảng Châu – TP.HCM.
+物流公司|công ty vận chuyển|logistics company|找物流公司发货。|Tìm công ty vận chuyển gửi hàng.
+按方收费|tính phí theo khối|charge by volume|物流按方收费。|Vận chuyển tính phí theo khối.
+按公斤收费|tính phí theo kg|charge by weight|小件按公斤收费。|Hàng nhỏ tính theo kg.
+运到|chở đến|deliver to|运到河内多少钱？|Chở đến Hà Nội bao nhiêu tiền?
+几天到|mấy ngày tới|how many days to arrive|大概几天到？|Khoảng mấy ngày tới?
+到了通知我|tới thì báo tôi|tell me when it arrives|货到了通知我。|Hàng tới thì báo tôi.
+收到货|nhận được hàng|receive the goods|收到货请检查。|Nhận hàng xin kiểm tra.
+数量不对|số lượng không đúng|wrong quantity|收到的数量不对。|Số lượng nhận không đúng.
+颜色不对|màu không đúng|wrong color|颜色不对，要退。|Màu không đúng, phải trả.
+跟样品不一样|khác mẫu|different from sample|大货跟样品不一样。|Hàng đại trà khác mẫu.
+质量有问题|chất lượng có vấn đề|quality problem|这批质量有问题。|Lô này chất lượng có vấn đề.
+拍照给我看|chụp ảnh cho tôi xem|send me a photo|有问题拍照给我看。|Có vấn đề chụp ảnh cho tôi xem.
+寄回来|gửi trả lại|send it back|把布寄回来。|Gửi trả vải lại.
+重新发|gửi lại|resend|我们重新发货。|Chúng tôi gửi lại hàng.
+补给您|bù cho anh|make it up to you|少的补给您。|Thiếu thì bù cho anh.
+下次注意|lần sau chú ý|will be careful next time|不好意思，下次注意。|Xin lỗi, lần sau chú ý.
+退一部分钱|hoàn một phần tiền|partial refund|退一部分钱给您。|Hoàn một phần tiền cho anh.
+折价|giảm giá bù|discount for defects|有疵点的折价处理。|Hàng lỗi giảm giá xử lý.
+协商解决|thương lượng giải quyết|settle through negotiation|我们协商解决。|Chúng ta thương lượng giải quyết.
+布料知识|kiến thức vải|fabric knowledge|销售要懂布料知识。|Bán hàng phải hiểu kiến thức vải.
+合成纤维|sợi tổng hợp|synthetic fiber|锦纶是合成纤维。|Nylon là sợi tổng hợp.
+纯棉|100% cotton|pure cotton|纯棉吸汗。|Cotton 100% thấm mồ hôi.
+全涤|100% polyester|all polyester|全涤比较便宜。|100% polyester khá rẻ.
+涤棉|poly-cotton (TC)|poly-cotton|涤棉不容易皱。|TC ít nhăn.
+棉涤|CVC|CVC|棉涤含棉多一点。|CVC nhiều cotton hơn.
+棉氨|cotton spandex|cotton-spandex|棉氨弹力布。|Vải cotton spandex co giãn.
+锦氨|nylon spandex|nylon-spandex|锦氨做瑜伽服。|Nylon spandex may đồ yoga.
+涤氨|poly spandex|poly-spandex|涤氨四面弹。|Poly spandex co giãn bốn chiều.
+真丝|lụa tơ tằm thật|real silk|真丝很贵。|Lụa thật rất đắt.
+全毛|100% len|pure wool|全毛大衣。|Măng tô 100% len.
+毛涤|len pha polyester|wool-poly|毛涤西装。|Vest len pha poly.
+双面呢|dạ hai mặt|double-faced wool|双面呢大衣很高级。|Măng tô dạ hai mặt rất sang.
+呢子|vải dạ|woolen cloth|冬天穿呢子大衣。|Mùa đông mặc áo dạ.
+粗花呢|vải tweed|tweed|香奈儿风粗花呢。|Tweed phong cách Chanel.
+人造毛|lông nhân tạo|faux fur|人造毛领子。|Cổ lông nhân tạo.
+羊羔绒|lông cừu nhân tạo (sherpa)|sherpa|羊羔绒外套。|Áo khoác sherpa.
+仿羊绒|giả cashmere|imitation cashmere|仿羊绒围巾。|Khăn giả cashmere.
+开发客户需求|tìm hiểu nhu cầu khách|understand customer needs|先了解客户需求再推荐。|Tìm hiểu nhu cầu khách rồi mới giới thiệu.
+目标价位|mức giá mục tiêu|target price range|您的目标价位是多少？|Mức giá anh nhắm là bao nhiêu?
+预算多少|ngân sách bao nhiêu|what's your budget?|您预算多少一米？|Ngân sách anh bao nhiêu một mét?
+做什么款|làm mẫu gì|what style are you making?|您做什么款？|Anh làm mẫu gì?
+卖到哪里|bán đi đâu|where will it be sold?|衣服卖到哪里？|Quần áo bán đi đâu?
+出口还是内销|xuất khẩu hay nội địa|export or domestic?|出口还是内销？|Xuất khẩu hay bán nội địa?
+需要测试吗|có cần thử nghiệm không|do you need testing?|需要做测试吗？|Có cần làm thử nghiệm không?
+有什么要求|có yêu cầu gì|any requirements?|对颜色有什么要求？|Màu sắc có yêu cầu gì?
+我帮您找|tôi tìm giúp anh|I'll find it for you|没有的话我帮您找。|Không có thì tôi tìm giúp anh.
+帮您开发|phát triển giúp anh|develop for you|我们可以帮您开发。|Chúng tôi có thể phát triển giúp anh.
+来样定做|làm theo mẫu gửi|make to sample|可以来样定做。|Có thể làm theo mẫu gửi.
+看图找布|tìm vải theo hình|find fabric from a photo|发图片我帮您看图找布。|Gửi hình tôi tìm vải theo hình giúp anh.
+分析布样|phân tích mẫu vải|analyze a swatch|我们帮您分析布样。|Chúng tôi phân tích mẫu vải giúp anh.
+复制|làm lại giống hệt|replicate|这块布可以复制。|Vải này có thể làm lại giống.
+差不多的|loại gần giống|similar one|有差不多的吗？|Có loại gần giống không?
+一模一样|y hệt|exactly the same|做不到一模一样。|Không làm được y hệt.
+相似度|độ giống|similarity|相似度百分之九十。|Giống khoảng 90%.
+面料展|hội chợ vải|fabric fair|上海面料展每年两次。|Hội chợ vải Thượng Hải mỗi năm hai lần.
+纺织展|triển lãm dệt may|textile exhibition|西贡纺织展在四月。|Triển lãm dệt may Sài Gòn vào tháng 4.
+展会样品|mẫu hội chợ|exhibition samples|展会样品带回去。|Mang mẫu hội chợ về.
+挂样|treo mẫu|hang samples|展位挂样。|Treo mẫu ở gian hàng.
+交换名片|trao danh thiếp|exchange business cards|在展会交换名片。|Trao danh thiếp ở hội chợ.
+展后跟进|theo dõi sau hội chợ|post-show follow-up|展后跟进客户。|Theo dõi khách sau hội chợ.
+寄样跟进|theo dõi sau gửi mẫu|follow up after sampling|寄样后要跟进。|Gửi mẫu xong phải theo dõi.
+样品反馈|phản hồi mẫu|sample feedback|客户给了样品反馈。|Khách đã phản hồi mẫu.
+选中了|chọn trúng|selected|客户选中了三款。|Khách chọn ba mẫu.
+没选中|không được chọn|not selected|这款没选中。|Mẫu này không được chọn.
+下大货|đặt hàng đại trà|place bulk order|客户确认后下大货。|Khách duyệt xong đặt đại trà.
+大货布|vải đại trà|bulk fabric|大货布要跟样一致。|Vải đại trà phải giống mẫu.
+头缸|mẻ nhuộm đầu|first dye lot|头缸先寄样确认。|Mẻ đầu gửi mẫu duyệt trước.
+船头样|mẫu đầu lô hàng|shipping sample|出货前寄船头样。|Trước khi xuất gửi mẫu đầu lô.
+确认意见|ý kiến duyệt|approval comments|等客户确认意见。|Đợi ý kiến duyệt của khách.
+修改意见|ý kiến chỉnh sửa|revision comments|按修改意见再打样。|Làm mẫu lại theo ý kiến sửa.
+第二次打样|làm mẫu lần hai|second sampling|第二次打样通过了。|Mẫu lần hai đã đạt.
+织布厂|xưởng dệt vải|weaving factory|我们有自己的织布厂。|Chúng tôi có xưởng dệt riêng.
+针织厂|xưởng dệt kim|knitting factory|针织厂做汗布。|Xưởng dệt kim làm vải thun.
+自有工厂|nhà máy riêng|own factory|我们有自有工厂。|Chúng tôi có nhà máy riêng.
+合作工厂|nhà máy hợp tác|partner factory|和十家合作工厂。|Hợp tác với 10 nhà máy.
+产能每月|năng lực mỗi tháng|monthly capacity|产能每月五十万米。|Năng lực mỗi tháng 500.000 mét.
+剑杆织机|máy dệt kiếm|rapier loom|剑杆织机织提花。|Máy dệt kiếm dệt jacquard.
+圆机|máy dệt kim tròn|circular knitting machine|圆机织汗布。|Máy dệt tròn dệt vải thun.
+经编机|máy dệt kim đan dọc|warp knitting machine|经编机做网布。|Máy đan dọc làm vải lưới.
+卷布机|máy cuộn vải|rolling machine|卷布机打卷。|Máy cuộn vải cuộn cuộn.
+多买多优惠|mua nhiều giảm nhiều|buy more save more|多买多优惠。|Mua nhiều giảm nhiều.
+满一百米|đủ 100 mét|over 100 meters|满一百米打九折。|Đủ 100 mét giảm 10%.
+零头|phần lẻ|odd remainder|零头送给您。|Phần lẻ tặng anh.
+抹零|bỏ số lẻ|round down the total|总价抹零。|Tổng tiền bỏ số lẻ.
+算您便宜点|tính rẻ cho anh|give you a better price|算您便宜点吧。|Tính rẻ cho anh chút nhé.
+不讲价|không mặc cả|fixed price|我们不讲价。|Chúng tôi không mặc cả.
+明码标价|niêm yết giá rõ ràng|clearly marked prices|店里明码标价。|Cửa hàng niêm yết giá rõ ràng.
+童叟无欺价|giá công bằng cho mọi người|fair price for all|童叟无欺价，大家一样。|Giá như nhau cho mọi người.
+现金价|giá trả tiền mặt|cash price|现金价便宜一点。|Trả tiền mặt rẻ hơn chút.
+含运费价|giá gồm vận chuyển|delivered price|这是含运费价。|Đây là giá gồm vận chuyển.
+不含运费|chưa gồm vận chuyển|excluding freight|报价不含运费。|Báo giá chưa gồm vận chuyển.
+开增值税发票|xuất hoá đơn VAT|issue a VAT invoice|要开增值税发票加百分之十。|Xuất hoá đơn VAT cộng 10%.
+不开票价|giá không xuất hoá đơn|price without invoice|不开票价是多少？|Giá không lấy hoá đơn là bao nhiêu?
+越南盾报价|báo giá bằng VND|quote in VND|本地客户用越南盾报价。|Khách nội địa báo bằng VND.
+美金报价|báo giá bằng USD|quote in USD|外贸用美金报价。|Ngoại thương báo bằng USD.
+汇率变动|biến động tỷ giá|exchange rate change|汇率变动影响价格。|Biến động tỷ giá ảnh hưởng giá.
+可乐瓶|chai nhựa|plastic bottle|十个可乐瓶做一件T恤。|10 chai nhựa làm một áo thun.
+无水染色|nhuộm không nước|waterless dyeing|无水染色很环保。|Nhuộm không nước rất thân thiện.
+原液染色|nhuộm từ dung dịch gốc|dope dyeing|原液染色省水省电。|Nhuộm dung dịch gốc tiết kiệm nước điện.
+植物染|nhuộm thực vật|plant-based dyeing|植物染颜色柔和。|Nhuộm thực vật màu dịu.
+证书齐全|đủ chứng nhận|fully certified|我们的环保证书齐全。|Chúng tôi đủ chứng nhận môi trường.
+吊牌标志|logo trên thẻ treo|hangtag logo|可以用认证吊牌标志。|Có thể dùng logo chứng nhận trên thẻ treo.
+布头|đầu tấm vải|fabric end|布头可以便宜卖。|Đầu tấm bán rẻ được.
+分不清正反面|không phân biệt được mặt phải trái|can't tell front from back|这块布分不清正反面。|Vải này không phân biệt được mặt phải trái.
+双面可用|dùng được cả hai mặt|reversible|这块布双面可用。|Vải này dùng được cả hai mặt.
+顺毛|xuôi tuyết|with the nap|绒布要顺毛裁。|Vải nhung phải cắt xuôi tuyết.
+倒毛|ngược tuyết|against the nap|倒毛颜色深一点。|Ngược tuyết màu đậm hơn.
+直纹|canh dọc|lengthwise grain|按直纹裁。|Cắt theo canh dọc.
+横纹|canh ngang|crosswise grain|横纹弹性大。|Canh ngang co giãn nhiều.
+斜裁|cắt xéo|bias cut|斜裁裙子垂感好。|Váy cắt xéo rủ đẹp.
+单向|một chiều|one-way|单向花型要注意方向。|Hoa văn một chiều phải chú ý hướng.
+不分方向|không phân hướng|non-directional|不分方向的花型省布。|Hoa văn không phân hướng tiết kiệm vải.
+脱散|tuột sợi|fraying; laddering|剪口会脱散。|Chỗ cắt sẽ tuột sợi.
+抽丝|tuột chỉ (kéo sợi)|snagging|丝袜容易抽丝。|Tất lụa dễ tuột chỉ.
+静电大|tĩnh điện nhiều|lots of static|化纤冬天静电大。|Sợi tổng hợp mùa đông tĩnh điện nhiều.
+闷热|bí nóng|stuffy|涤纶穿着有点闷热。|Mặc polyester hơi bí.
+凉快|mát mẻ|cool|亚麻穿着凉快。|Mặc lanh mát mẻ.
+扎人|ngứa (châm da)|itchy|羊毛有点扎人。|Len hơi ngứa.
+裁缝|thợ may|tailor|裁缝来买布。|Thợ may đến mua vải.
+裁缝店|tiệm may|tailor shop|街上有很多裁缝店。|Trên phố có nhiều tiệm may.
+量身定做|may đo|made to measure|量身定做西装。|May đo vest.
+做衣服|may quần áo|make clothes|买布做衣服。|Mua vải may quần áo.
+自己做|tự may|DIY|自己做比较便宜。|Tự may rẻ hơn.
+手工|thủ công|handmade|手工刺绣。|Thêu thủ công.
+缝纫机|máy may|sewing machine|家用缝纫机。|Máy may gia đình.
+针线|kim chỉ|needle and thread|针线在抽屉里。|Kim chỉ trong ngăn kéo.
+布店老板|chủ tiệm vải|fabric shop owner|布店老板很热情。|Chủ tiệm vải rất nhiệt tình.
+老主顾|khách quen lâu năm|regular customer|她是我们的老主顾。|Bà ấy là khách quen lâu năm.
+介绍朋友来|giới thiệu bạn bè đến|refer friends|介绍朋友来有优惠。|Giới thiệu bạn đến có ưu đãi.
+加微信下单|kết bạn WeChat để đặt|order via WeChat|加微信下单更方便。|Kết bạn WeChat đặt hàng tiện hơn.
+发视频看|gửi video xem|send a video|发视频看布的效果。|Gửi video xem hiệu ứng vải.
+直播看布|xem vải qua livestream|view fabric on livestream|晚上直播看布。|Tối xem vải qua livestream.
+实拍|ảnh chụp thật|real photo|这是实拍图。|Đây là ảnh chụp thật.
+色差难免|lệch màu khó tránh|slight color difference unavoidable|图片和实物色差难免。|Ảnh và hàng thật khó tránh lệch màu.
+以实物为准|lấy hàng thật làm chuẩn|actual product prevails|颜色以实物为准。|Màu lấy hàng thật làm chuẩn.
+防钻绒|chống xuyên lông|down-proof|羽绒服面料要防钻绒。|Vải áo phao phải chống xuyên lông.
+防风|chống gió|windproof|防风面料。|Vải chống gió.
+保暖面料|vải giữ ấm|thermal fabric|冬季保暖面料。|Vải giữ ấm mùa đông.
+发热面料|vải sinh nhiệt|heat-generating fabric|日本的发热面料。|Vải sinh nhiệt Nhật.
+凉感面料|vải mát lạnh|cooling fabric|夏天卖凉感面料。|Mùa hè bán vải mát.
+防晒面料|vải chống nắng|sun-protective fabric|防晒面料做防晒衣。|Vải chống nắng may áo chống nắng.
+可水洗|giặt được|washable|这个皮料可水洗。|Da này giặt được.
+免熨|không cần ủi|no-iron|免熨衬衫面料。|Vải sơ mi không cần ủi.
+抗菌防臭|kháng khuẩn khử mùi|antibacterial and anti-odor|袜子面料抗菌防臭。|Vải tất kháng khuẩn khử mùi.
+吸湿速干|hút ẩm khô nhanh|moisture-wicking quick-dry|运动服吸湿速干。|Đồ thể thao hút ẩm nhanh khô.
+两面弹|co giãn 2 chiều|two-way stretch|两面弹比较便宜。|Co giãn 2 chiều rẻ hơn.
+无弹|không co giãn|non-stretch|这款无弹。|Mẫu này không co giãn.
+微弹|co giãn nhẹ|slight stretch|微弹穿着舒服。|Co giãn nhẹ mặc thoải mái.
+高弹|co giãn mạnh|high stretch|高弹瑜伽布。|Vải yoga co giãn mạnh.
+回弹好|đàn hồi tốt|good recovery|回弹好不变形。|Đàn hồi tốt không biến dạng.
+布料行业|ngành vải|fabric trade|布料行业竞争很大。|Ngành vải cạnh tranh gay gắt.
+做布生意|buôn vải|run a fabric business|我做布生意十年了。|Tôi buôn vải 10 năm rồi.
+进布|nhập vải|buy in fabric|每个月去广州进布。|Mỗi tháng đi Quảng Châu nhập vải.
+出布|xuất vải|ship out fabric|今天出布两千米。|Hôm nay xuất 2.000 mét vải.
+囤布|tích trữ vải|stockpile fabric|涨价前囤布。|Trước khi tăng giá tích trữ vải.
+清库存|xả tồn kho|clear inventory|年底清库存。|Cuối năm xả tồn.
+换季|chuyển mùa|change of season|换季要上新款。|Chuyển mùa phải lên mẫu mới.
+上新|lên hàng mới|new arrivals|每周上新。|Mỗi tuần lên hàng mới.
+样品间展示|trưng bày phòng mẫu|showroom display|新款在样品间展示。|Mẫu mới trưng bày ở phòng mẫu.
+面料顾问|tư vấn vải|fabric consultant|我是您的面料顾问。|Tôi là tư vấn vải của anh.
+专业建议|lời khuyên chuyên môn|professional advice|给您专业建议。|Cho anh lời khuyên chuyên môn.
+性价比高|giá trị so với giá cao|great value|这款性价比高。|Mẫu này giá trị so với giá cao.
+物有所值|đáng đồng tiền|worth the money|贵是贵，物有所值。|Đắt thì đắt nhưng đáng tiền.
+样布架|giá treo mẫu vải|swatch rack|样布架上挂着新款。|Giá mẫu treo mẫu mới.
+布卷架|kệ cuộn vải|roll rack|布卷架放仓库。|Kệ cuộn vải để trong kho.
+搬布|bê vải|carry rolls|搬布很重。|Bê vải rất nặng.
+送货车|xe giao hàng|delivery truck|送货车下午到。|Xe giao hàng chiều tới.
+客户自提|khách tự lấy|customer pickup|也可以客户自提。|Khách cũng có thể tự đến lấy.
+上门看布|đến tận nơi xem vải|visit to see fabric|欢迎上门看布。|Hoan nghênh đến xem vải.
+营业时间|giờ mở cửa|business hours|营业时间早八点到晚六点。|Giờ mở cửa 8 giờ sáng đến 6 giờ chiều.
+周日休息|Chủ nhật nghỉ|closed on Sundays|我们周日休息。|Chúng tôi nghỉ Chủ nhật.
+随时联系|liên hệ bất cứ lúc nào|contact anytime|有需要随时联系。|Cần gì cứ liên hệ.
+欢迎下次光临|hẹn gặp lại lần sau|welcome back next time|谢谢，欢迎下次光临！|Cảm ơn, hẹn gặp lại lần sau!
