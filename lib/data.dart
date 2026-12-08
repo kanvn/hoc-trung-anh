@@ -213,6 +213,18 @@ class VoiceProfile {
   static const ageNames = {'child': 'Trẻ em', 'young': 'Thanh niên', 'adult': 'Trung niên', 'old': 'Người già'};
 }
 
+// ---------- Mục tiêu mỗi chủ đề ----------
+const wordTarget = 500; // từ flashcard / chủ đề
+const newWordsPerDay = 20; // từ mới mở ra mỗi ngày / chủ đề
+
+/// Nhóm từ xoay vòng để 500 từ phủ đủ mảng, không trùng.
+const _wordGroups = [
+  'danh từ: vật liệu, nguyên phụ liệu', 'danh từ: máy móc, dụng cụ, thiết bị', 'động từ: thao tác, công đoạn',
+  'tính từ: chất lượng, tình trạng', 'lỗi, khuyết tật, sự cố', 'giấy tờ, chứng từ, báo cáo, tiêu chuẩn',
+  'số đo, đơn vị, thông số kỹ thuật', 'chức danh, bộ phận, con người', 'giao tiếp: hỏi, yêu cầu, xác nhận',
+  'an toàn, môi trường, tuân thủ', 'khẩu ngữ, thành ngữ hay nói ở chỗ làm', 'thời gian, kế hoạch, giao hàng, số lượng',
+];
+
 // ---------- Kho câu theo chủ đề ----------
 const sentenceTarget = 500;
 
@@ -880,23 +892,63 @@ Trả về JSON đúng mẫu:
     return j;
   }
 
-  /// Nhờ AI tạo thêm từ cho 1 chủ đề
-  Future<int> generateTopicWords(Topic t, {int n = 10}) async {
+  /// AI tạo thêm [n] từ cho 1 chủ đề (tối đa [wordTarget] từ / chủ đề). Trả về số từ mới.
+  /// Từ mới được rải lịch: mỗi ngày [newWordsPerDay] từ / chủ đề, để flashcard không dồn một lúc.
+  Future<int> generateTopicWords(Topic t, {int n = 25}) async {
     final isZh = lang == 'zh';
-    final existing = cards.where((c) => c.lang == lang && c.topic == t.id).map((c) => c.term).join(', ');
-    final prompt = '''
-Tạo $n từ/cụm từ ${isZh ? 'tiếng Trung chữ $zhScript' : 'tiếng Anh'} hay dùng trong công việc chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam. Trình độ: $level.
-Không lặp các từ đã có: $existing
-Trả về JSON: [{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'tiếng Anh' : 'tiếng Trung'}","ex":"câu ví dụ trong ngữ cảnh nhà máy","exVi":"dịch"}]''';
-    final j = await ai.askJson(prompt);
-    final list = Gemini.asList(j).map((w) => VCard.fromAi(Map<String, dynamic>.from(w), lang, t.id)).toList();
-    final n2 = await addCards(list);
-    final md = StringBuffer('### Từ mới chủ đề ${t.name}\n');
-    for (final w in list) {
-      md.writeln('- **${w.term}** ${w.reading} — ${w.vi} / ${w.other}');
+    final mine = cards.where((c) => c.lang == lang && c.topic == t.id).toList();
+    if (mine.length >= wordTarget) return 0;
+    n = n.clamp(1, wordTarget - mine.length);
+    final batch = mine.length ~/ 25;
+    final group = _wordGroups[batch % _wordGroups.length];
+    final stage = mine.length < 150
+        ? 'từ cơ bản, hay dùng nhất (~HSK 1–3)'
+        : mine.length < 350
+            ? 'từ trung cấp, chuyên môn thường gặp (~HSK 3–5)'
+            : 'từ nâng cao, thuật ngữ chuyên sâu, thành ngữ / khẩu ngữ (~HSK 5–6)';
+    final existing = mine.map((c) => c.term).join('、');
+    final prompt = """
+Tạo đúng $n từ / cụm từ ${isZh ? 'tiếng Trung chữ $zhScript' : 'tiếng Anh'} cho bộ flashcard $wordTarget từ, chủ đề "${t.name}" (${t.hint}) ở nhà máy giày – vải Việt Nam. $regionHint
+Đợt ${batch + 1}/${wordTarget ~/ 25}. Nhóm từ đợt này: $group. Mức độ: $stage. Người học trình độ $level.
+Từ phải dùng thật trong công việc; KHÔNG lặp bất kỳ từ nào đã có: $existing
+Trả về JSON: {"items":[{"term":"","reading":"${isZh ? 'pinyin có dấu' : 'IPA'}","vi":"nghĩa tiếng Việt","other":"${isZh ? 'tiếng Anh' : 'tiếng Trung chữ $zhScript'}","ex":"câu ví dụ ngắn trong ngữ cảnh nhà máy","exVi":"dịch"}]}""";
+    final j = await ai.askJson(prompt, temperature: 0.8);
+    final seen = mine.map((c) => c.term.trim()).toSet();
+    final now = DateTime.now();
+    final today0 = DateTime(now.year, now.month, now.day);
+    // ngày bắt đầu học các từ mới: sau ngày của từ chưa học xa nhất trong chủ đề
+    var startDay = 0, inDay = mine.where((c) => c.reps == 0 && !DateTime.fromMillisecondsSinceEpoch(c.due).isAfter(now)).length;
+    for (final c in mine.where((c) => c.reps == 0)) {
+      final d = DateTime.fromMillisecondsSinceEpoch(c.due).difference(today0).inDays;
+      if (d > startDay) {
+        startDay = d;
+        inDay = 0;
+      }
+      if (d == startDay && d > 0) inDay++;
     }
-    await appendNotebook(md.toString());
-    return n2;
+    final list = <VCard>[];
+    for (final w in Gemini.asList(j)) {
+      if (w is! Map) continue;
+      final c = VCard.fromAi(Map<String, dynamic>.from(w), lang, t.id);
+      if (c.term.isEmpty || !seen.add(c.term.trim())) continue;
+      if (mine.length + list.length >= wordTarget) break;
+      if (inDay >= newWordsPerDay) {
+        startDay++;
+        inDay = 0;
+      }
+      c.due = startDay == 0 ? now.millisecondsSinceEpoch : today0.add(Duration(days: startDay, hours: 5)).millisecondsSinceEpoch;
+      inDay++;
+      list.add(c);
+    }
+    final added = await addCards(list);
+    if (list.isNotEmpty) {
+      final md = StringBuffer('### Từ mới chủ đề ${t.name} (${mine.length + added}/$wordTarget)\n');
+      for (final w in list) {
+        md.writeln('- **${w.term}** ${w.reading} — ${w.vi} / ${w.other}');
+      }
+      await appendNotebook(md.toString());
+    }
+    return added;
   }
 
   // ----- Bộ từ HSK (offline) -----

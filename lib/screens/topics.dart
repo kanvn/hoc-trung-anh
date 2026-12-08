@@ -11,14 +11,32 @@ class TopicsScreen extends StatefulWidget {
 
 class _TopicsScreenState extends State<TopicsScreen> {
   String? _loading;
+  bool _stop = false;
 
-  Future<void> _gen(Topic t) async {
-    setState(() => _loading = t.id);
+  /// Tạo từ cho chủ đề: 1 đợt 25 từ, hoặc liên tục tới đủ 500 (bấm lại để dừng).
+  Future<void> _gen(Topic t, {bool full = false}) async {
+    if (_loading != null) {
+      if (full && _loading == t.id) setState(() => _stop = true);
+      return;
+    }
+    setState(() {
+      _loading = t.id;
+      _stop = false;
+    });
+    final s = Store.i;
+    var total = 0, empty = 0;
     try {
-      final n = await Store.i.generateTopicWords(t);
-      if (mounted) toast(context, 'Đã thêm $n từ mới “${t.name}” vào thẻ ôn tập');
+      do {
+        final n = await s.generateTopicWords(t);
+        total += n;
+        empty = n == 0 ? empty + 1 : 0;
+        if (mounted) setState(() {});
+      } while (full && !_stop && mounted && s.countTopic(t.id) < wordTarget && empty < 2);
+      if (mounted) {
+        toast(context, 'Đã thêm $total từ “${t.name}” · ${s.countTopic(t.id)}/$wordTarget từ · mỗi ngày mở $newWordsPerDay từ mới');
+      }
     } catch (e) {
-      if (mounted) toast(context, '$e');
+      if (mounted) toast(context, total > 0 ? 'Đã thêm $total từ, dừng vì: $e' : '$e');
     }
     if (mounted) setState(() => _loading = null);
   }
@@ -55,14 +73,55 @@ class _TopicsScreenState extends State<TopicsScreen> {
               label: Text('Kho 500 câu giao tiếp (${s.sentencesOf(t.id).length}/$sentenceTarget)'),
             ),
             const SizedBox(height: 8),
-            FilledButton.icon(
-              onPressed: () {
-                Navigator.pop(ctx);
-                _gen(t);
-              },
-              icon: const SIcon(Ico.spark, color: Colors.white, size: 18),
-              label: const Text('AI tạo 10 từ mới'),
-            ),
+            Builder(builder: (_) {
+              final n = s.countTopic(t.id);
+              final l = s.learnedTopic(t.id);
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Row(children: [
+                  Expanded(child: Text('Flashcard: $n/$wordTarget từ · đã học $l', style: const TextStyle(fontWeight: FontWeight.w600))),
+                  Text('${(n * 100 / wordTarget).round()}%', style: TextStyle(color: t.color, fontWeight: FontWeight.w700)),
+                ]),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: Stack(children: [
+                    LinearProgressIndicator(value: n / wordTarget, minHeight: 8, color: t.color.withValues(alpha: .35), backgroundColor: C.line),
+                    LinearProgressIndicator(value: l / wordTarget, minHeight: 8, color: t.color, backgroundColor: Colors.transparent),
+                  ]),
+                ),
+                const SizedBox(height: 10),
+                if (n < wordTarget)
+                  Row(children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
+                        onPressed: () {
+                          Navigator.pop(ctx);
+                          _gen(t);
+                        },
+                        icon: const SIcon(Ico.spark, size: 16, color: C.red),
+                        label: const Text('Thêm 25 từ'),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: () {
+                          Navigator.pop(ctx);
+                          _gen(t, full: true);
+                        },
+                        icon: const SIcon(Ico.spark, color: Colors.white, size: 16),
+                        label: Text(_loading == t.id ? 'Dừng tạo' : 'Tạo đủ $wordTarget từ'),
+                      ),
+                    ),
+                  ])
+                else
+                  const Text('Đã đủ 500 từ cho chủ đề này.', style: TextStyle(color: C.green, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 4),
+                const Text('Mỗi đợt 25 từ, độ khó tăng dần. Từ mới mở ra $newWordsPerDay từ / ngày trong Flashcard.',
+                    style: TextStyle(fontSize: 11, color: C.muted)),
+              ]);
+            }),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(minimumSize: const Size(44, 48)),
@@ -125,7 +184,15 @@ class _TopicsScreenState extends State<TopicsScreen> {
                     Row(children: [
                       _tile(t, 40),
                       const Spacer(),
-                      if (_loading == t.id) const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+                      if (_loading == t.id)
+                        Tooltip(
+                          message: 'Đang tạo từ · chạm thẻ rồi bấm lại để dừng',
+                          child: SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2.5, value: s.countTopic(t.id) / wordTarget, color: t.color, backgroundColor: C.line),
+                          ),
+                        ),
                     ]),
                     const Spacer(),
                     Text(t.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14), maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -134,7 +201,7 @@ class _TopicsScreenState extends State<TopicsScreen> {
                     Builder(builder: (_) {
                       final n = s.countTopic(t.id);
                       final l = s.learnedTopic(t.id);
-                      return Text('$n từ · ${n == 0 ? 0 : (l * 100 / n).round()}% thuộc · ${s.sentencesOf(t.id).length}/$sentenceTarget câu',
+                      return Text('$n/$wordTarget từ · học $l · ${s.sentencesOf(t.id).length}/$sentenceTarget câu',
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 11, color: C.muted));
                     }),
@@ -145,9 +212,9 @@ class _TopicsScreenState extends State<TopicsScreen> {
           const SizedBox(height: 14),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(minimumSize: const Size(44, 52)),
-            onPressed: () => toast(context, 'Chạm vào 1 chủ đề rồi chọn “AI tạo 10 từ mới”'),
+            onPressed: () => toast(context, 'Chạm vào 1 chủ đề rồi chọn “Tạo đủ $wordTarget từ”'),
             icon: const SIcon(Ico.spark, size: 18, color: C.red),
-            label: const Text('Nhờ AI tạo từ mới theo chủ đề'),
+            label: const Text('Mỗi chủ đề: $wordTarget từ flashcard + $sentenceTarget câu'),
           ),
         ]);
       },

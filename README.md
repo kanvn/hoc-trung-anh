@@ -3,6 +3,7 @@
 App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, bán hàng, sản xuất, giày, vải, thực phẩm, dung môi/hoá chất, Lab/QA/ISO.
 
 ## Tính năng
+- **Mỗi chủ đề 500 từ flashcard**: AI tạo từng đợt 25 từ (xoay vòng nhóm từ, độ khó tăng dần, không trùng), nút "Tạo đủ 500 từ"; từ mới mở 20 từ/ngày/chủ đề.
 - **Bài AI hằng ngày**: Gemini tự soạn 8 từ + hội thoại + 3 câu luyện nói, bám theo lỗi sai gần đây.
 - **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
 - **Lịch sử học thẻ**: lưu mọi lượt ôn (ngày giờ, Quên/Khó/Nhớ/Dễ), tỉ lệ nhớ 7 ngày, danh sách thẻ hay quên, lịch sử từng thẻ.
