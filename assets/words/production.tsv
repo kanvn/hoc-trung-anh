@@ -100,7 +100,7 @@
 等待	děngdài	chờ đợi	waiting	工人在等料。	Công nhân đang chờ liệu.
 过度加工	guòdùjiāgōng	gia công thừa	over-processing	客户不要的工序就是过度加工。	Công đoạn khách không cần là gia công thừa.
 多余动作	duōyúdòngzuò	thao tác thừa	unnecessary motion	弯腰拿东西是多余动作。	Cúi người lấy đồ là thao tác thừa.
-提案	tíàn	đề xuất	suggestion	这个月提案有三十条。	Tháng này có 30 đề xuất.
+提案	tí'àn	đề xuất	suggestion	这个月提案有三十条。	Tháng này có 30 đề xuất.
 QCC小组	QCC xiǎo zǔ	nhóm chất lượng QCC	quality control circle	QCC小组每周开会。	Nhóm QCC họp mỗi tuần.
 人机料法环	rén jī liào fǎ huán	5M1E (người-máy-liệu-phương pháp-môi trường)	man, machine, material, method, environment	从人机料法环五个方面找原因。	Tìm nguyên nhân từ 5 mặt người máy liệu phương pháp môi trường.
 PDCA	PDCA	vòng PDCA	plan-do-check-act	改善要按PDCA走。	Cải tiến phải theo vòng PDCA.
@@ -153,7 +153,7 @@ PDCA	PDCA	vòng PDCA	plan-do-check-act	改善要按PDCA走。	Cải tiến phả
 机械手	jīxièshǒu	tay máy	robot arm	机械手代替人工喷胶。	Tay máy thay người phun keo.
 传感器	chuángǎnqì	cảm biến	sensor	传感器检测不到就停机。	Cảm biến không phát hiện là máy dừng.
 感应器	gǎnyìngqì	cảm ứng	proximity sensor	手伸进去感应器会停机。	Đưa tay vào là cảm ứng dừng máy.
-急停按钮	jítíngànniǔ	nút dừng khẩn	emergency stop button	有危险马上按急停按钮。	Nguy hiểm thì bấm ngay nút dừng khẩn.
+急停按钮	jítíng'ànniǔ	nút dừng khẩn	emergency stop button	有危险马上按急停按钮。	Nguy hiểm thì bấm ngay nút dừng khẩn.
 光栅	guāngshān	rèm sáng an toàn	light curtain	冲床要装光栅。	Máy dập phải lắp rèm sáng.
 防护罩	fánghùzhào	tấm che bảo vệ	guard	防护罩不能拆。	Không được tháo tấm che.
 安全生产	ānquánshēngchǎn	an toàn sản xuất	production safety	安全生产第一。	An toàn sản xuất là trên hết.
@@ -240,13 +240,13 @@ ERP系统	ERP xì tǒng	hệ thống ERP	ERP system	订单都录在ERP系统里�
 自动喷涂	zìdòngpēntú	phun sơn tự động	automatic spraying	自动喷涂颜色更均匀。	Phun tự động màu đều hơn.
 快一点	kuàiyìdiǎn	nhanh lên chút	hurry up	快一点，货车在等。	Nhanh lên chút, xe tải đang đợi.
 慢慢来	mànmànlái	từ từ thôi	take it easy	慢慢来，别做错。	Từ từ thôi, đừng làm sai.
-注意安全	zhùyìānquán	chú ý an toàn	be careful; safety first	搬东西注意安全。	Bê đồ chú ý an toàn.
+注意安全	zhùyì'ānquán	chú ý an toàn	be careful; safety first	搬东西注意安全。	Bê đồ chú ý an toàn.
 做好了吗	zuòhǎolema	làm xong chưa	is it done?	那批货做好了吗？	Lô hàng đó làm xong chưa?
 还差多少	háichàduōshǎo	còn thiếu bao nhiêu	how many left?	还差多少双？	Còn thiếu bao nhiêu đôi?
 马上	mǎshàng	ngay lập tức	right away	我马上过去。	Tôi qua ngay.
 等一下	děngyíxià	đợi một chút	wait a moment	等一下，我问问组长。	Đợi chút, tôi hỏi tổ trưởng.
 赶得上	gǎndeshàng	kịp	can make it	加班的话赶得上。	Tăng ca thì kịp.
-人不够	rénbùgòu	không đủ người	short-staffed	今天请假的多，人不够。	Hôm nay nhiều người nghỉ, không đủ người.
+人不够	rénbúgòu	không đủ người	short-staffed	今天请假的多，人不够。	Hôm nay nhiều người nghỉ, không đủ người.
 换人	huànrén	đổi người	replace someone	这个工位换人做。	Vị trí này đổi người làm.
 顶岗	dǐnggǎng	làm thay vị trí	cover a post	小李请假，你来顶岗。	Lý nghỉ, bạn làm thay nhé.
 轮岗	lúngǎng	luân chuyển vị trí	job rotation	轮岗可以学多种技能。	Luân chuyển giúp học nhiều kỹ năng.

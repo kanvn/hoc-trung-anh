@@ -28,10 +28,40 @@ def py(term):
     if term in FIX:
         return FIX[term]
     syl = [x[0] for x in pinyin(term, style=Style.TONE, heteronym=False, errors=lambda s: [s])]
+    if len(syl) == len(term):
+        syl = _sandhi(term, syl)
     han = [s for s, ch in zip(syl, term) if HAN.match(ch)]
     if len(term) <= 4 and len(han) == len(term):
-        return ''.join(syl)
+        out = syl[0]
+        for s in syl[1:]:
+            out += ("'" if s[:1] in VOWEL0 else '') + s
+        return out
     return ' '.join(syl)
+
+
+VOWEL0 = set('aāáǎàoōóǒòeēéěè')
+T4 = set('àèìòùǜ')
+NUM = set('零一二三四五六七八九十百千万第两')
+
+
+def _tone4(s):
+    return any(c in T4 for c in s)
+
+
+def _sandhi(term, syl):
+    """Biến điệu 一/不 theo cách viết pinyin chuẩn (yí/yì, bú)."""
+    syl = list(syl)
+    for i, ch in enumerate(term):
+        if i + 1 >= len(term) or not HAN.match(term[i + 1]):
+            continue
+        nxt = syl[i + 1]
+        if ch == '不' and syl[i] in ('bù', 'bú'):
+            syl[i] = 'bú' if _tone4(nxt) else 'bù'
+        elif ch == '一' and syl[i] in ('yī', 'yí', 'yì'):
+            if (i > 0 and term[i - 1] in NUM) or term[i + 1] in NUM or term[i + 1] in '月号日楼':
+                continue
+            syl[i] = 'yí' if _tone4(nxt) else 'yì'
+    return syl
 
 
 def main():

@@ -3,7 +3,7 @@
 App học tiếng Trung + tiếng Anh theo ngữ cảnh công việc: công ty, bán hàng, sản xuất, giày, vải, thực phẩm, dung môi/hoá chất, Lab/QA/ISO.
 
 ## Tính năng
-- **Bộ từ soạn sẵn (offline, không cần AI)**: mỗi chủ đề 500 từ có pinyin, nghĩa Việt/Anh, câu ví dụ — nguồn ở `tools/words_src/`, chạy `python3 tools/build_words.py` để tạo `assets/words/`. Đã có: Lab · QA/QC, Dung môi · hoá chất, Giày · da · đế, Vải · dệt may, Sản xuất · chuyền.
+- **Bộ từ soạn sẵn (offline, không cần AI)**: mỗi chủ đề 500 từ có pinyin, nghĩa Việt/Anh, câu ví dụ — nguồn ở `tools/words_src/`, chạy `python3 tools/build_words.py` để tạo `assets/words/`. Đã có: Lab · QA/QC, Dung môi · hoá chất, Giày · da · đế, Vải · dệt may, Sản xuất · chuyền, Bán hàng · báo giá.
 - **Mỗi chủ đề 500 từ flashcard**: AI tạo từng đợt 25 từ (xoay vòng nhóm từ, độ khó tăng dần, không trùng), nút "Tạo đủ 500 từ"; từ mới mở 20 từ/ngày/chủ đề.
 - **Bài AI hằng ngày**: Gemini tự soạn 8 từ + hội thoại + 3 câu luyện nói, bám theo lỗi sai gần đây.
 - **Thẻ từ HSK / English**: lặp lại ngắt quãng (SM-2), có phát âm, ví dụ Trung–Anh–Việt.
