@@ -1,0 +1,500 @@
+达成率|tỉ lệ đạt|achievement rate|这周的达成率只有八成。|Tỉ lệ đạt tuần này chỉ 80%.
+生产计划|kế hoạch sản xuất|production plan|生产计划改了三次。|Kế hoạch sản xuất đã đổi ba lần.
+工单|lệnh sản xuất|work order|没有工单不能开工。|Không có lệnh sản xuất thì không được làm.
+赶货|chạy hàng gấp|rush production|这个月都在赶货。|Cả tháng này đều chạy hàng gấp.
+班次|ca làm việc|shift|我们分两个班次。|Chúng tôi chia hai ca.
+白班|ca ngày|day shift|白班七点半开始。|Ca ngày bắt đầu 7 giờ 30.
+夜班|ca đêm|night shift|夜班人手不够。|Ca đêm thiếu người.
+早会|họp đầu ca|morning meeting|早会讲一下昨天的问题。|Họp đầu ca nói lại vấn đề hôm qua.
+车间主任|quản đốc xưởng|workshop director|车间主任每天巡线。|Quản đốc xưởng ngày nào cũng đi chuyền.
+操作工|công nhân vận hành|operator|新操作工要先培训。|Công nhân mới phải đào tạo trước.
+熟练工|thợ lành nghề|skilled worker|熟练工一小时做一百双。|Thợ lành nghề một giờ làm 100 đôi.
+新员工|nhân viên mới|new employee|新员工跟师傅学一周。|Nhân viên mới theo thợ cả học một tuần.
+师傅|thợ cả; sư phụ|master worker|师傅教我怎么调机器。|Thợ cả dạy tôi chỉnh máy.
+上道工序|công đoạn trước|upstream process|问题出在上道工序。|Lỗi nằm ở công đoạn trước.
+下道工序|công đoạn sau|downstream process|下道工序是你的客户。|Công đoạn sau là khách hàng của bạn.
+流程|quy trình|process flow|先把流程画出来。|Vẽ quy trình ra trước.
+节拍|nhịp chuyền|takt time|节拍时间是四十五秒。|Nhịp chuyền là 45 giây.
+平衡率|tỉ lệ cân bằng chuyền|line balance rate|平衡率太低，有人闲有人忙。|Cân bằng chuyền thấp, người rảnh người bận.
+在制品|bán thành phẩm trên chuyền|work in progress (WIP)|在制品堆太多了。|Bán thành phẩm dồn quá nhiều.
+原材料|nguyên vật liệu|raw material|原材料还没到。|Nguyên liệu chưa về.
+备料|chuẩn bị vật tư|material preparation|明天的料今天要备好。|Liệu ngày mai hôm nay phải chuẩn bị xong.
+开线|mở chuyền|line start|新款明天开线。|Mẫu mới mai mở chuyền.
+换线|đổi mã hàng trên chuyền|changeover|换线要一个小时。|Đổi mã hàng mất một tiếng.
+试产|sản xuất thử|pilot run|新款先试产两百双。|Mẫu mới sản xuất thử 200 đôi.
+量产|sản xuất hàng loạt|mass production|试产没问题就量产。|Sản xuất thử ổn thì sản xuất hàng loạt.
+首件|sản phẩm đầu tiên|first article|首件要给品管确认。|Sản phẩm đầu phải đưa QC xác nhận.
+机器|máy móc|machine|机器每天要保养。|Máy móc phải bảo dưỡng hàng ngày.
+机修|thợ sửa máy|mechanic|快叫机修过来。|Gọi thợ máy qua nhanh.
+停机时间|thời gian dừng máy|downtime|要减少停机时间。|Phải giảm thời gian dừng máy.
+治具|đồ gá|jig; fixture|用治具定位更准。|Dùng đồ gá định vị chuẩn hơn.
+工具|dụng cụ|tool|用完工具放回原位。|Dùng xong để dụng cụ về chỗ cũ.
+不良品|hàng lỗi|defective product|不良品放红色箱子。|Hàng lỗi bỏ vào thùng đỏ.
+良率|tỉ lệ hàng đạt|yield|这个月良率提高了。|Tháng này tỉ lệ đạt tăng lên.
+直通率|tỉ lệ đạt ngay lần đầu|first pass yield|直通率要达到九成五。|Tỉ lệ đạt lần đầu phải đạt 95%.
+自检|tự kiểm|self-inspection|每个人做完要自检。|Mỗi người làm xong phải tự kiểm.
+互检|kiểm chéo|mutual inspection|上下工序互检。|Công đoạn trước sau kiểm chéo.
+现场|hiện trường; xưởng|shop floor|去现场看一下。|Xuống xưởng xem một chút.
+现场管理|quản lý hiện trường|shop floor management|现场管理要做好5S。|Quản lý hiện trường phải làm tốt 5S.
+素养|sẵn sàng; kỷ luật (S5)|sustain|素养是养成好习惯。|Kỷ luật là tạo thói quen tốt.
+看板|bảng quản lý trực quan|kanban board|今天的产量写在看板上。|Sản lượng hôm nay ghi trên bảng.
+目视管理|quản lý bằng mắt|visual management|目视管理一看就懂。|Quản lý bằng mắt nhìn là hiểu.
+精益生产|sản xuất tinh gọn|lean production|公司在推精益生产。|Công ty đang đẩy sản xuất tinh gọn.
+防呆|chống sai lỗi (poka-yoke)|error-proofing|加个防呆就不会装反。|Thêm chống sai lỗi thì không lắp ngược.
+标准化|tiêu chuẩn hoá|standardization|好的方法要标准化。|Cách làm tốt phải tiêu chuẩn hoá.
+计时|tính lương theo giờ|hourly pay|新人先计时。|Người mới tính theo giờ trước.
+计划部|phòng kế hoạch|planning department|计划部发了新的排程。|Phòng kế hoạch gửi lịch mới.
+生管|quản lý sản xuất (PMC)|production control|生管跟进每张订单。|PMC theo dõi từng đơn hàng.
+物控|kiểm soát vật tư|material control|物控说布下周才到。|Bên vật tư nói tuần sau vải mới về.
+排程表|bảng lịch sản xuất|production schedule|排程表贴在车间门口。|Bảng lịch dán ở cửa xưởng.
+日产量|sản lượng ngày|daily output|日产量要报给经理。|Sản lượng ngày phải báo quản lý.
+月产量|sản lượng tháng|monthly output|月产量突破十万双。|Sản lượng tháng vượt 100.000 đôi.
+小时产量|sản lượng giờ|hourly output|看板上有小时产量。|Trên bảng có sản lượng theo giờ.
+欠数|số còn thiếu|shortfall|这张单还欠数五百双。|Đơn này còn thiếu 500 đôi.
+超产|vượt sản lượng|over-production|超产也是浪费。|Làm vượt cũng là lãng phí.
+补数|làm bù số lượng|make-up quantity|不良的要补数。|Hàng lỗi phải làm bù.
+尾数|hàng lẻ cuối đơn|remaining quantity|尾数明天做完。|Hàng lẻ mai làm xong.
+插单|chen đơn gấp|order insertion|客户要插单，计划要重排。|Khách chen đơn, kế hoạch phải xếp lại.
+急单|đơn gấp|rush order|急单优先做。|Đơn gấp làm trước.
+订单量|số lượng đơn|order quantity|今年订单量下降了。|Năm nay lượng đơn giảm.
+淡季|mùa thấp điểm|low season|淡季工人放假多。|Mùa thấp điểm công nhân nghỉ nhiều.
+旺季|mùa cao điểm|peak season|旺季每天都加班。|Mùa cao điểm ngày nào cũng tăng ca.
+开工|bắt đầu làm việc|start work|春节后初八开工。|Sau Tết mùng 8 bắt đầu làm.
+收工|tan ca; nghỉ tay|finish work|五点半收工。|5 giờ 30 tan ca.
+下班|tan làm|get off work|下班前关好电源。|Trước khi tan làm tắt nguồn điện.
+打卡|chấm công|clock in|上班要打卡。|Đi làm phải chấm công.
+考勤|chuyên cần; chấm công|attendance|考勤每月统计一次。|Chuyên cần thống kê mỗi tháng một lần.
+请假|xin nghỉ phép|ask for leave|请假要提前一天。|Xin nghỉ phải báo trước một ngày.
+旷工|nghỉ không phép|absenteeism|旷工三天会被辞退。|Nghỉ không phép ba ngày sẽ bị cho thôi việc.
+迟到|đi trễ|be late|迟到要扣钱吗？|Đi trễ có bị trừ tiền không?
+出勤率|tỉ lệ đi làm|attendance rate|节后出勤率很低。|Sau Tết tỉ lệ đi làm rất thấp.
+流失率|tỉ lệ nghỉ việc|turnover rate|员工流失率太高。|Tỉ lệ công nhân nghỉ việc quá cao.
+招工|tuyển công nhân|recruit workers|旺季前要招工。|Trước mùa cao điểm phải tuyển công nhân.
+人手|nhân lực|manpower|人手不够，调两个人过来。|Thiếu người, điều hai người qua.
+调人|điều người|reassign staff|从三号线调人支援。|Điều người từ chuyền 3 sang hỗ trợ.
+支援|hỗ trợ|support|针车组需要支援。|Tổ may cần hỗ trợ.
+多能工|công nhân đa năng|multi-skilled worker|培养多能工，换线更快。|Đào tạo công nhân đa năng thì đổi hàng nhanh hơn.
+技能矩阵|ma trận kỹ năng|skill matrix|看技能矩阵安排工位。|Xem ma trận kỹ năng để bố trí vị trí.
+工资|tiền lương|wages|工资每月十号发。|Lương phát ngày 10 hàng tháng.
+奖金|tiền thưởng|bonus|达标的组有奖金。|Tổ đạt chỉ tiêu có thưởng.
+绩效|hiệu quả công việc (KPI)|performance|绩效和奖金挂钩。|KPI gắn với thưởng.
+指标|chỉ tiêu|indicator; KPI|这个指标每天要更新。|Chỉ tiêu này phải cập nhật mỗi ngày.
+产值|giá trị sản lượng|output value|这个月产值两百万美元。|Giá trị sản lượng tháng này 2 triệu USD.
+人工成本|chi phí nhân công|labor cost|越南人工成本比中国低。|Chi phí nhân công Việt Nam thấp hơn Trung Quốc.
+单价|đơn giá|unit price|每道工序有单价。|Mỗi công đoạn có đơn giá.
+工时|giờ công|man-hours|这双鞋要多少工时？|Đôi này cần bao nhiêu giờ công?
+动作分析|phân tích thao tác|motion study|做动作分析找浪费。|Phân tích thao tác để tìm lãng phí.
+秒表|đồng hồ bấm giây|stopwatch|IE拿秒表测时间。|IE cầm đồng hồ bấm giây đo thời gian.
+测时|bấm giờ|time study|每道工序测时五次。|Mỗi công đoạn bấm giờ năm lần.
+工业工程|kỹ thuật công nghiệp (IE)|industrial engineering|工业工程部负责算工时。|Phòng IE phụ trách tính giờ công.
+布局|bố trí mặt bằng|layout|车间布局要重新设计。|Bố trí xưởng phải thiết kế lại.
+单件流|dòng một sản phẩm|one-piece flow|单件流减少在制品。|Dòng một sản phẩm giảm hàng tồn trên chuyền.
+拉动|kéo (pull)|pull system|按下道工序的需要拉动生产。|Kéo sản xuất theo nhu cầu công đoạn sau.
+准时化|đúng lúc (JIT)|just-in-time|准时化就是不早不晚。|JIT là không sớm không muộn.
+快速换模|thay khuôn nhanh (SMED)|SMED|快速换模把时间缩到十分钟。|Thay khuôn nhanh rút còn 10 phút.
+全员生产维护|bảo trì toàn diện (TPM)|TPM|TPM要操作工也参与保养。|TPM cần cả công nhân tham gia bảo dưỡng.
+设备综合效率|hiệu suất thiết bị tổng thể (OEE)|OEE|这台机器的OEE只有六成。|OEE của máy này chỉ 60%.
+稼动率|tỉ lệ vận hành máy|utilization rate|稼动率太低，机器闲着。|Tỉ lệ vận hành thấp, máy để không.
+价值流图|sơ đồ chuỗi giá trị|value stream map|先画价值流图找问题。|Vẽ sơ đồ chuỗi giá trị để tìm vấn đề.
+增值|tạo giá trị gia tăng|value-added|搬运不增值。|Vận chuyển không tạo giá trị.
+等待|chờ đợi|waiting|工人在等料。|Công nhân đang chờ liệu.
+过度加工|gia công thừa|over-processing|客户不要的工序就是过度加工。|Công đoạn khách không cần là gia công thừa.
+多余动作|thao tác thừa|unnecessary motion|弯腰拿东西是多余动作。|Cúi người lấy đồ là thao tác thừa.
+提案|đề xuất|suggestion|这个月提案有三十条。|Tháng này có 30 đề xuất.
+QCC小组|nhóm chất lượng QCC|quality control circle|QCC小组每周开会。|Nhóm QCC họp mỗi tuần.
+人机料法环|5M1E (người-máy-liệu-phương pháp-môi trường)|man, machine, material, method, environment|从人机料法环五个方面找原因。|Tìm nguyên nhân từ 5 mặt người máy liệu phương pháp môi trường.
+PDCA|vòng PDCA|plan-do-check-act|改善要按PDCA走。|Cải tiến phải theo vòng PDCA.
+五个为什么|5 câu hỏi tại sao|5 whys|问五个为什么找到根本原因。|Hỏi 5 lần tại sao để tìm nguyên nhân gốc.
+红牌|thẻ đỏ (5S)|red tag|不用的东西贴红牌。|Đồ không dùng dán thẻ đỏ.
+定位线|vạch định vị|location marking|物料放在定位线内。|Vật tư đặt trong vạch định vị.
+标识卡|thẻ nhận diện|identification card|每箱都要挂标识卡。|Mỗi thùng phải treo thẻ nhận diện.
+状态标识|nhận diện trạng thái|status label|待检、合格、不合格要有状态标识。|Chờ kiểm, đạt, không đạt phải có nhận diện.
+周转箱|thùng luân chuyển|tote box|周转箱不能放地上。|Thùng luân chuyển không được đặt dưới đất.
+栈板|pallet|pallet|货物放在栈板上。|Hàng đặt trên pallet.
+电动车|xe điện (nội bộ)|electric cart|电动车在厂内限速五公里。|Xe điện trong xưởng giới hạn 5 km/h.
+厂区|khu vực nhà máy|factory area|厂区内禁止吸烟。|Trong nhà máy cấm hút thuốc.
+厂房|nhà xưởng|factory building|新厂房明年完工。|Nhà xưởng mới sang năm hoàn thành.
+开机|bật máy|start the machine|开机前先检查油位。|Trước khi bật máy kiểm tra mức dầu.
+关机|tắt máy|shut down the machine|下班要关机断电。|Tan ca phải tắt máy ngắt điện.
+调机|chỉnh máy|machine setup|换款要重新调机。|Đổi mẫu phải chỉnh máy lại.
+试机|chạy thử máy|trial run|修好以后先试机。|Sửa xong chạy thử máy trước.
+空转|chạy không tải|idle running|机器不要空转太久。|Máy đừng chạy không tải quá lâu.
+加油|tra dầu|lubricate; refuel|这个位置每天加油。|Chỗ này ngày nào cũng tra dầu.
+螺丝|ốc vít|screw|螺丝松了要拧紧。|Ốc lỏng thì phải siết chặt.
+松动|lỏng|loose|皮带有点松动。|Dây curoa hơi lỏng.
+皮带|dây curoa|belt|皮带断了，要换新的。|Dây curoa đứt rồi, phải thay mới.
+轴承|vòng bi|bearing|轴承有异响。|Vòng bi có tiếng lạ.
+马达|mô tơ|motor|马达烧了。|Mô tơ bị cháy.
+气缸|xi lanh khí|air cylinder|气缸漏气。|Xi lanh khí bị xì.
+气压|áp suất khí nén|air pressure|气压不够，机器压不紧。|Áp khí không đủ, máy ép không chặt.
+空压机|máy nén khí|air compressor|空压机房很吵。|Phòng máy nén khí rất ồn.
+电箱|tủ điện|electrical box|电箱要上锁。|Tủ điện phải khoá.
+跳闸|nhảy aptomat|trip (breaker)|电压不稳就跳闸。|Điện không ổn thì nhảy aptomat.
+停电|mất điện|power outage|昨天停电两个小时。|Hôm qua mất điện hai tiếng.
+发电机|máy phát điện|generator|停电就开发电机。|Mất điện thì chạy máy phát.
+用电量|lượng điện tiêu thụ|power consumption|夏天用电量大。|Mùa hè dùng điện nhiều.
+节能|tiết kiệm năng lượng|energy saving|换LED灯节能。|Đổi đèn LED để tiết kiệm điện.
+锅炉|lò hơi|boiler|锅炉要有专人看管。|Lò hơi phải có người chuyên trách.
+冷却水|nước làm mát|cooling water|冷却水温度太高。|Nước làm mát quá nóng.
+温控|điều khiển nhiệt độ|temperature control|温控器坏了。|Bộ điều khiển nhiệt hỏng rồi.
+设定值|giá trị cài đặt|set point|温度设定值是一百二十度。|Nhiệt độ cài đặt là 120 độ.
+实际值|giá trị thực tế|actual value|实际值和设定值差五度。|Giá trị thực lệch cài đặt 5 độ.
+参数表|bảng thông số|parameter sheet|机器旁边要挂参数表。|Bên máy phải treo bảng thông số.
+点检表|phiếu kiểm tra máy|check sheet|点检表要签名。|Phiếu kiểm tra máy phải ký tên.
+设备编号|mã số thiết bị|equipment number|每台机器都有设备编号。|Mỗi máy đều có mã số thiết bị.
+预防保养|bảo dưỡng phòng ngừa|preventive maintenance|预防保养比坏了再修便宜。|Bảo dưỡng phòng ngừa rẻ hơn hỏng mới sửa.
+报修|báo sửa|report for repair|机器坏了先报修。|Máy hỏng thì báo sửa trước.
+维修单|phiếu sửa chữa|repair ticket|维修单要写故障原因。|Phiếu sửa phải ghi nguyên nhân hỏng.
+换刀|thay dao|change the blade|刀钝了要换刀。|Dao cùn phải thay.
+磨刀|mài dao|sharpen the blade|片皮机每天磨刀。|Máy lạng da ngày nào cũng mài dao.
+上料|nạp liệu|load material|自动上料省人工。|Nạp liệu tự động tiết kiệm nhân công.
+下料|lấy liệu ra; ra phôi|unload; blanking|下料要小心别刮伤。|Lấy liệu ra cẩn thận kẻo trầy.
+自动化|tự động hoá|automation|这条线自动化程度高。|Chuyền này mức tự động hoá cao.
+机械手|tay máy|robot arm|机械手代替人工喷胶。|Tay máy thay người phun keo.
+传感器|cảm biến|sensor|传感器检测不到就停机。|Cảm biến không phát hiện là máy dừng.
+感应器|cảm ứng|proximity sensor|手伸进去感应器会停机。|Đưa tay vào là cảm ứng dừng máy.
+急停按钮|nút dừng khẩn|emergency stop button|有危险马上按急停按钮。|Nguy hiểm thì bấm ngay nút dừng khẩn.
+光栅|rèm sáng an toàn|light curtain|冲床要装光栅。|Máy dập phải lắp rèm sáng.
+防护罩|tấm che bảo vệ|guard|防护罩不能拆。|Không được tháo tấm che.
+安全生产|an toàn sản xuất|production safety|安全生产第一。|An toàn sản xuất là trên hết.
+工伤|tai nạn lao động|work injury|这个月没有工伤。|Tháng này không có tai nạn lao động.
+劳保用品|đồ bảo hộ lao động|PPE|劳保用品要按时发。|Đồ bảo hộ phải phát đúng hạn.
+耳塞|nút tai|earplugs|噪音大的地方要戴耳塞。|Chỗ ồn phải đeo nút tai.
+上锁挂牌|khoá và treo thẻ (LOTO)|lockout tagout|维修前要上锁挂牌。|Trước khi sửa phải khoá và treo thẻ.
+消防通道|lối thoát hiểm|fire exit route|消防通道不能堆货。|Lối thoát hiểm không được chất hàng.
+消防演习|diễn tập PCCC|fire drill|每半年做一次消防演习。|Nửa năm diễn tập PCCC một lần.
+安全巡查|tuần tra an toàn|safety patrol|安全员每天安全巡查。|Nhân viên an toàn ngày nào cũng tuần tra.
+噪音|tiếng ồn|noise|噪音超过八十五分贝。|Tiếng ồn vượt 85 dB.
+温度|nhiệt độ|temperature|车间温度太高，工人很热。|Xưởng quá nóng, công nhân rất nóng.
+饮用水|nước uống|drinking water|饮用水每季度检测。|Nước uống kiểm nghiệm mỗi quý.
+食堂|nhà ăn|canteen|食堂十一点开饭。|Nhà ăn 11 giờ bắt đầu.
+宿舍|ký túc xá|dormitory|宿舍离工厂很近。|Ký túc xá gần nhà máy.
+休息时间|giờ nghỉ|break time|下午有十分钟休息时间。|Buổi chiều có 10 phút nghỉ.
+午休|nghỉ trưa|lunch break|午休一个小时。|Nghỉ trưa một tiếng.
+ERP系统|hệ thống ERP|ERP system|订单都录在ERP系统里。|Đơn hàng đều nhập vào ERP.
+录入|nhập liệu|data entry|产量每两小时录入一次。|Sản lượng hai tiếng nhập một lần.
+报表|báo cáo (bảng biểu)|report|每天下班前交生产报表。|Mỗi ngày trước khi tan ca nộp báo cáo sản xuất.
+日报|báo cáo ngày|daily report|日报发到群里。|Báo cáo ngày gửi vào nhóm.
+汇总|tổng hợp|summarize|把各线数据汇总给我。|Tổng hợp số liệu các chuyền cho tôi.
+扫码|quét mã|scan code|每箱出货前扫码。|Mỗi thùng quét mã trước khi xuất.
+批次号|số lô|batch number|每箱贴批次号。|Mỗi thùng dán số lô.
+流程卡|phiếu theo công đoạn|routing card|流程卡跟着货走。|Phiếu công đoạn đi theo hàng.
+交接|bàn giao|hand over|半成品交接要点数。|Bàn giao bán thành phẩm phải đếm số.
+点数|đếm số lượng|count|点数不对要马上说。|Đếm không khớp phải báo ngay.
+入库|nhập kho|warehouse in|成品检验合格才能入库。|Thành phẩm đạt mới được nhập kho.
+出库|xuất kho|warehouse out|出库要有出库单。|Xuất kho phải có phiếu xuất.
+仓管|thủ kho|warehouse keeper|找仓管拿钥匙。|Tìm thủ kho lấy chìa khoá.
+盘点|kiểm kê|stocktaking|月底要盘点。|Cuối tháng phải kiểm kê.
+呆滞料|vật tư tồn đọng|slow-moving stock|呆滞料要尽快处理。|Vật tư tồn đọng phải xử lý sớm.
+安全库存|tồn kho an toàn|safety stock|常用料要有安全库存。|Liệu dùng thường xuyên phải có tồn an toàn.
+采购|mua hàng|purchasing|采购说供应商涨价了。|Bộ phận mua nói nhà cung cấp tăng giá.
+外协厂|xưởng gia công ngoài|subcontractor|外协厂的品质要跟进。|Chất lượng xưởng gia công ngoài phải theo dõi.
+纸箱|thùng carton|carton|纸箱受潮会变形。|Thùng carton ẩm sẽ biến dạng.
+装柜|đóng container|container loading|明天早上装柜。|Sáng mai đóng container.
+货柜|container|container|一个货柜装八千双。|Một container chứa 8.000 đôi.
+船期|lịch tàu|vessel schedule|船期是二十号。|Lịch tàu ngày 20.
+空运|đường hàng không|air freight|赶不上船期只能空运。|Không kịp tàu thì phải đi máy bay.
+预估|ước tính|estimate|预估这周能做完。|Ước tính tuần này làm xong.
+产能分析|phân tích năng lực|capacity analysis|接单前要做产能分析。|Trước khi nhận đơn phải phân tích năng lực.
+负荷|tải|load|下个月负荷超过百分之百。|Tháng sau tải vượt 100%.
+满负荷|đầy tải|full capacity|工厂满负荷运转。|Nhà máy chạy đầy tải.
+闲置|nhàn rỗi; để không|idle|有两台机器闲置。|Có hai máy để không.
+提前|sớm hơn|ahead of schedule|这张单提前三天完成。|Đơn này xong sớm ba ngày.
+推迟|lùi lại|postpone|开线推迟到下周。|Mở chuyền lùi sang tuần sau.
+落后|chậm; tụt lại|behind|进度落后两天。|Tiến độ chậm hai ngày.
+追回|đuổi kịp|catch up|周末加班把进度追回来。|Cuối tuần tăng ca để đuổi kịp tiến độ.
+完成|hoàn thành|complete|今天完成了一千八百双。|Hôm nay hoàn thành 1.800 đôi.
+异常|bất thường|abnormality|有异常马上停下来。|Có bất thường dừng lại ngay.
+异常处理|xử lý bất thường|abnormality handling|异常处理要在半小时内响应。|Xử lý bất thường phải phản hồi trong nửa tiếng.
+安灯|đèn báo Andon|andon|拉安灯叫人帮忙。|Kéo đèn Andon gọi người hỗ trợ.
+临时措施|biện pháp tạm thời|temporary measure|先做临时措施，再找原因。|Làm biện pháp tạm trước rồi tìm nguyên nhân.
+永久措施|biện pháp lâu dài|permanent measure|永久措施要写进SOP。|Biện pháp lâu dài phải đưa vào SOP.
+双针车|máy may 2 kim|double-needle machine|这条线用双针车。|Đường này dùng máy 2 kim.
+锁边机|máy vắt sổ|overlock machine|布边要用锁边机。|Mép vải dùng máy vắt sổ.
+套结机|máy đánh bọ|bartack machine|口袋两端打套结。|Hai đầu túi đánh bọ.
+钉扣机|máy đính nút|button sewing machine|钉扣机一分钟钉二十颗。|Máy đính nút một phút đính 20 nút.
+锁眼机|máy thùa khuyết|buttonhole machine|锁眼机要调好长度。|Máy thùa khuyết phải chỉnh đúng chiều dài.
+线张力|độ căng chỉ|thread tension|调一下线张力。|Chỉnh lại độ căng chỉ.
+压脚|chân vịt|presser foot|压脚压力太大会压伤皮料。|Chân vịt ép mạnh sẽ hằn da.
+送布牙|răng cưa đẩy vải|feed dog|送布牙磨损了。|Răng cưa bị mòn.
+梭芯|suốt chỉ|bobbin|梭芯要绕满。|Suốt chỉ phải quấn đầy.
+机针|kim máy|machine needle|断针要登记。|Kim gãy phải đăng ký.
+断针管理|quản lý kim gãy|broken needle control|断针管理是客户的要求。|Quản lý kim gãy là yêu cầu của khách.
+金属检测|kiểm tra kim loại|metal detection|婴儿用品一定要做金属检测。|Đồ trẻ sơ sinh nhất định phải dò kim loại.
+自动裁床|máy cắt tự động|automatic cutter|自动裁床省布。|Máy cắt tự động tiết kiệm vải.
+唛架|sơ đồ giác|marker|唛架利用率要百分之八十五以上。|Hiệu suất sơ đồ phải trên 85%.
+排料|giác sơ đồ|marker making|电脑排料比手工快。|Giác bằng máy tính nhanh hơn tay.
+分包|chia bó|bundling|裁好以后分包编号。|Cắt xong chia bó đánh số.
+编号|đánh số|numbering|每片都要编号，避免色差。|Mỗi mảnh phải đánh số tránh lệch màu.
+捆扎|bó; buộc|tie up|裁片按尺码捆扎。|Bán thành phẩm bó theo size.
+蒸汽熨斗|bàn ủi hơi|steam iron|蒸汽熨斗温度别太高。|Bàn ủi hơi đừng để quá nóng.
+剪线头|cắt chỉ thừa|trim threads|包装前要剪线头。|Trước đóng gói phải cắt chỉ thừa.
+尾部|cuối chuyền|end of line|尾部有QC全检。|Cuối chuyền có QC kiểm toàn bộ.
+注塑机|máy ép phun|injection molding machine|大底用注塑机做。|Đế dùng máy ép phun.
+油压机|máy ép thuỷ lực|hydraulic press|油压机压大底。|Máy ép thuỷ lực ép đế.
+冲床|máy dập|punch press|冲床最危险，要两手按钮。|Máy dập nguy hiểm nhất, phải bấm hai tay.
+烤箱|lò sấy|oven|烤箱温度六十度。|Lò sấy 60 độ.
+热熔胶机|máy keo nóng chảy|hot melt machine|热熔胶机要预热。|Máy keo nóng phải làm nóng trước.
+网版印刷|in lưới|screen printing|商标用网版印刷。|Logo in lưới.
+激光切割|cắt laser|laser cutting|激光切割很精准。|Cắt laser rất chính xác.
+自动喷涂|phun sơn tự động|automatic spraying|自动喷涂颜色更均匀。|Phun tự động màu đều hơn.
+快一点|nhanh lên chút|hurry up|快一点，货车在等。|Nhanh lên chút, xe tải đang đợi.
+慢慢来|từ từ thôi|take it easy|慢慢来，别做错。|Từ từ thôi, đừng làm sai.
+注意安全|chú ý an toàn|be careful; safety first|搬东西注意安全。|Bê đồ chú ý an toàn.
+做好了吗|làm xong chưa|is it done?|那批货做好了吗？|Lô hàng đó làm xong chưa?
+还差多少|còn thiếu bao nhiêu|how many left?|还差多少双？|Còn thiếu bao nhiêu đôi?
+马上|ngay lập tức|right away|我马上过去。|Tôi qua ngay.
+等一下|đợi một chút|wait a moment|等一下，我问问组长。|Đợi chút, tôi hỏi tổ trưởng.
+赶得上|kịp|can make it|加班的话赶得上。|Tăng ca thì kịp.
+人不够|không đủ người|short-staffed|今天请假的多，人不够。|Hôm nay nhiều người nghỉ, không đủ người.
+换人|đổi người|replace someone|这个工位换人做。|Vị trí này đổi người làm.
+顶岗|làm thay vị trí|cover a post|小李请假，你来顶岗。|Lý nghỉ, bạn làm thay nhé.
+轮岗|luân chuyển vị trí|job rotation|轮岗可以学多种技能。|Luân chuyển giúp học nhiều kỹ năng.
+老员工|công nhân lâu năm|veteran worker|老员工带新员工。|Công nhân lâu năm kèm người mới.
+带教|kèm cặp|mentoring|每个新人都有人带教。|Mỗi người mới đều có người kèm.
+试用期|thời gian thử việc|probation|试用期两个月。|Thử việc hai tháng.
+转正|lên chính thức|become permanent|试用期满可以转正。|Hết thử việc được lên chính thức.
+辞职|nghỉ việc|resign|她下个月要辞职。|Tháng sau cô ấy nghỉ việc.
+合同|hợp đồng|contract|劳动合同一年一签。|Hợp đồng lao động ký mỗi năm.
+社保|bảo hiểm xã hội|social insurance|公司给员工买社保。|Công ty đóng BHXH cho nhân viên.
+年假|phép năm|annual leave|年假有十二天。|Phép năm có 12 ngày.
+调休|nghỉ bù|compensatory leave|周日加班，周三调休。|Chủ nhật tăng ca, thứ Tư nghỉ bù.
+加班费|tiền tăng ca|overtime pay|加班费是一点五倍。|Tiền tăng ca gấp 1,5 lần.
+工时上限|giới hạn giờ làm|working hour limit|每月加班不能超过工时上限。|Tăng ca mỗi tháng không vượt giới hạn.
+员工手册|sổ tay nhân viên|employee handbook|新员工要读员工手册。|Nhân viên mới phải đọc sổ tay.
+厂规|nội quy nhà máy|factory rules|违反厂规要处罚。|Vi phạm nội quy sẽ bị phạt.
+处罚|xử phạt|punishment|第一次警告，第二次处罚。|Lần đầu cảnh cáo, lần hai xử phạt.
+表扬|khen ngợi|praise|三号线这个月受到表扬。|Chuyền 3 tháng này được khen.
+优秀员工|nhân viên xuất sắc|outstanding employee|每月评一次优秀员工。|Mỗi tháng bình chọn nhân viên xuất sắc.
+团队|đội nhóm|team|我们是一个团队。|Chúng ta là một đội.
+配合|phối hợp ăn ý|cooperate|大家配合得很好。|Mọi người phối hợp rất tốt.
+负责人|người phụ trách|person in charge|这台机器的负责人是谁？|Ai phụ trách máy này?
+申请|đơn xin; đề nghị|application|写个申请买新机器。|Viết đề nghị mua máy mới.
+优先级|mức ưu tiên|priority|先排优先级再做。|Xếp mức ưu tiên rồi mới làm.
+重要|quan trọng|important|这个客户很重要。|Khách này rất quan trọng.
+临时|tạm thời|temporary|临时调到包装组。|Tạm điều sang tổ đóng gói.
+长期|lâu dài|long-term|这是长期合作的客户。|Đây là khách hợp tác lâu dài.
+目前|hiện tại|currently|目前做了一半。|Hiện làm được một nửa.
+预计|dự kiến|expected|预计下午三点完成。|Dự kiến 3 giờ chiều xong.
+实际|thực tế|actual|实际产量比计划少。|Sản lượng thực ít hơn kế hoạch.
+差异|chênh lệch|variance|计划和实际差异很大。|Kế hoạch và thực tế chênh nhiều.
+对比|so sánh|compare|跟上个月对比一下。|So sánh với tháng trước.
+上升|tăng lên|rise|这周投诉上升了。|Tuần này khiếu nại tăng.
+下降|giảm xuống|drop|效率下降了五个点。|Hiệu suất giảm 5 điểm.
+平均|trung bình|average|平均每人每小时十二双。|Trung bình mỗi người mỗi giờ 12 đôi.
+合计|cộng lại; tổng|total|三条线合计五千双。|Ba chuyền tổng 5.000 đôi.
+件|cái; chiếc (lượng từ)|piece|一件衣服。|Một chiếc áo.
+箱|thùng|box; carton|一箱装十二双。|Một thùng đựng 12 đôi.
+打|tá (12 cái)|dozen|一打袜子。|Một tá tất.
+吨|tấn|ton|这个月用了两吨胶水。|Tháng này dùng hai tấn keo.
+平方英尺|feet vuông|square foot|皮料按平方英尺算。|Da tính theo feet vuông.
+制造|chế tạo|manufacture|这些鞋在越南制造。|Giày này sản xuất tại Việt Nam.
+组装|lắp ráp|assemble|鞋面和大底在这里组装。|Mũ giày và đế lắp ráp ở đây.
+装配线|chuyền lắp ráp|assembly line|装配线有六十个人。|Chuyền lắp ráp có 60 người.
+工艺卡|thẻ quy trình|process card|工艺卡写明每一步。|Thẻ quy trình ghi rõ từng bước.
+技术部|phòng kỹ thuật|technical department|技术部明天来指导。|Mai phòng kỹ thuật đến hướng dẫn.
+纸版|rập giấy|paper pattern|纸版要和刀模对。|Rập giấy phải khớp dao chặt.
+尺码段|dải size|size range|这个尺码段要多做。|Dải size này phải làm nhiều.
+配码|phối size|size assortment|每箱按配码装。|Mỗi thùng đóng theo phối size.
+型体|form giày; dáng|model; shape|这个型体卖得最好。|Form này bán chạy nhất.
+废料|phế liệu|waste material|废料要分类放。|Phế liệu phải phân loại.
+垃圾分类|phân loại rác|waste sorting|车间要做垃圾分类。|Xưởng phải phân loại rác.
+节约|tiết kiệm|save|节约用水用电。|Tiết kiệm nước điện.
+浪费时间|lãng phí thời gian|waste time|找工具很浪费时间。|Tìm dụng cụ rất mất thời gian.
+效率低|hiệu suất thấp|low efficiency|新款效率低是正常的。|Mẫu mới hiệu suất thấp là bình thường.
+学习曲线|đường cong học tập|learning curve|新款有学习曲线。|Mẫu mới có đường cong học tập.
+爬坡|giai đoạn tăng tốc|ramp-up|新线爬坡要两周。|Chuyền mới tăng tốc mất hai tuần.
+产出|đầu ra|output; yield|投入和产出要对得上。|Đầu vào và đầu ra phải khớp.
+投入|đầu vào; đưa vào|input|今天投入两千双。|Hôm nay đưa vào 2.000 đôi.
+在线|trên chuyền|on the line|在线还有三百双。|Trên chuyền còn 300 đôi.
+离线|ngoài chuyền|off-line|离线修理不影响产量。|Sửa ngoài chuyền không ảnh hưởng sản lượng.
+修补|sửa chữa nhỏ; dặm vá|touch up|小问题可以修补。|Lỗi nhỏ có thể dặm sửa.
+清洁剂|chất tẩy rửa|cleaner|用清洁剂擦胶痕。|Dùng chất tẩy lau vết keo.
+胶痕|vết keo|glue stain|鞋面有胶痕。|Mũ giày có vết keo.
+刮伤|trầy xước|scratch|搬运时刮伤了。|Bị trầy khi vận chuyển.
+压痕|vết hằn|press mark|皮面有压痕。|Mặt da có vết hằn.
+少件|thiếu chi tiết|missing part|这只鞋少件。|Chiếc giày này thiếu chi tiết.
+搬|bê; khiêng|carry; move|帮我把这箱搬过去。|Giúp tôi bê thùng này qua.
+放|đặt; để|put|放在架子上。|Để lên kệ.
+拿|cầm; lấy|take; fetch|去仓库拿两卷线。|Đi kho lấy hai cuộn chỉ.
+送|đưa; gửi|deliver|把样品送到品管部。|Đưa mẫu đến phòng QC.
+推|đẩy|push|把推车推到这边。|Đẩy xe qua bên này.
+按|ấn; bấm|press|按绿色按钮开始。|Bấm nút xanh để bắt đầu.
+撕|xé|tear off|撕掉保护膜。|Xé lớp màng bảo vệ.
+擦|lau|wipe|用布擦干净。|Lấy vải lau sạch.
+洗手|rửa tay|wash hands|进车间前要洗手。|Trước khi vào xưởng phải rửa tay.
+排队|xếp hàng|line up|领工资要排队。|Lĩnh lương phải xếp hàng.
+检查一下|kiểm tra một chút|check it|你再检查一下。|Bạn kiểm tra lại chút.
+再做一次|làm lại lần nữa|do it again|不对，再做一次。|Không đúng, làm lại lần nữa.
+照这个做|làm theo cái này|do it like this|照这个样品做。|Làm theo mẫu này.
+不要碰|đừng chạm|don't touch|机器运转时不要碰。|Máy đang chạy đừng chạm.
+禁止|cấm|prohibit|禁止吸烟。|Cấm hút thuốc.
+允许|cho phép|allow|没有允许不能进仓库。|Không được phép thì không vào kho.
+规定|quy định|regulation; rule|按公司规定处理。|Xử lý theo quy định công ty.
+问题|vấn đề|problem|有什么问题吗？|Có vấn đề gì không?
+原因|nguyên nhân|cause|原因还在查。|Nguyên nhân đang tìm.
+办法|cách; biện pháp|way; method|我们想个办法。|Chúng ta nghĩ cách nhé.
+同意|đồng ý|agree|经理同意了。|Quản lý đồng ý rồi.
+准备|chuẩn bị|prepare|准备好了吗？|Chuẩn bị xong chưa?
+开始|bắt đầu|start|八点开始生产。|8 giờ bắt đầu sản xuất.
+结束|kết thúc|end|会议十点结束。|Cuộc họp kết thúc lúc 10 giờ.
+继续|tiếp tục|continue|休息完继续做。|Nghỉ xong làm tiếp.
+上午|buổi sáng|morning|上午做完这批。|Sáng làm xong lô này.
+下午|buổi chiều|afternoon|下午三点开会。|3 giờ chiều họp.
+晚上|buổi tối|evening|晚上不加班。|Tối không tăng ca.
+今天|hôm nay|today|今天产量很好。|Sản lượng hôm nay rất tốt.
+明天|ngày mai|tomorrow|明天早点来。|Mai đến sớm chút.
+昨天|hôm qua|yesterday|昨天的报表还没交。|Báo cáo hôm qua chưa nộp.
+这周|tuần này|this week|这周要出两个柜。|Tuần này phải xuất hai container.
+下周|tuần sau|next week|下周客户来验厂。|Tuần sau khách đến đánh giá nhà máy.
+月底|cuối tháng|end of month|月底前完成。|Hoàn thành trước cuối tháng.
+年底|cuối năm|end of year|年底订单最多。|Cuối năm đơn nhiều nhất.
+春节|Tết Nguyên đán|Lunar New Year|春节放假十天。|Tết nghỉ 10 ngày.
+放假|nghỉ lễ|have a holiday|国庆节放假吗？|Quốc khánh có nghỉ không?
+星期天|Chủ nhật|Sunday|星期天要上班吗？|Chủ nhật có đi làm không?
+分钟|phút|minute|五分钟后开始。|5 phút nữa bắt đầu.
+秒|giây|second|一双三十秒。|Một đôi 30 giây.
+一半|một nửa|half|做了一半。|Làm được một nửa.
+全部|toàn bộ|all|全部做完了。|Làm xong toàn bộ.
+剩下|còn lại|remaining|剩下的明天做。|Phần còn lại mai làm.
+多少|bao nhiêu|how many|一共多少箱？|Tổng cộng bao nhiêu thùng?
+订单评审|xem xét đơn hàng|order review|接单前开订单评审会。|Trước khi nhận đơn họp xem xét đơn.
+主生产计划|kế hoạch sản xuất tổng (MPS)|master production schedule|主生产计划每周更新。|Kế hoạch tổng cập nhật hàng tuần.
+物料需求计划|hoạch định nhu cầu vật tư (MRP)|material requirements planning|MRP算出要买多少料。|MRP tính ra cần mua bao nhiêu liệu.
+生产周期|chu kỳ sản xuất|production cycle|生产周期是二十一天。|Chu kỳ sản xuất là 21 ngày.
+交货准时率|tỉ lệ giao đúng hạn|on-time delivery rate|交货准时率要九成八。|Tỉ lệ giao đúng hạn phải 98%.
+交付|bàn giao; giao hàng|delivery|按时交付最重要。|Giao đúng hạn là quan trọng nhất.
+齐套率|tỉ lệ đủ bộ vật tư|kitting rate|齐套率低经常停线。|Tỉ lệ đủ bộ thấp nên hay dừng chuyền.
+物料到位|vật tư về đủ|materials in place|物料到位后马上开线。|Liệu về đủ là mở chuyền ngay.
+欠料|nợ liệu|material owed|这张单还欠料三项。|Đơn này còn thiếu ba loại liệu.
+催料|hối thúc vật tư|chase materials|采购去催料了。|Mua hàng đi hối liệu rồi.
+替代料|vật tư thay thế|substitute material|用替代料要客户同意。|Dùng liệu thay thế phải khách đồng ý.
+来料|liệu đầu vào|incoming material|来料先检验。|Liệu đầu vào kiểm trước.
+隔离区|khu cách ly|quarantine area|不良品放隔离区。|Hàng lỗi để khu cách ly.
+特采|đặc cách sử dụng|special acceptance|这批料特采使用。|Lô liệu này đặc cách dùng.
+储存条件|điều kiện bảo quản|storage conditions|注意储存条件，避免高温。|Chú ý điều kiện bảo quản, tránh nóng.
+发霉|mốc|go moldy|鞋子发霉被退货。|Giày bị mốc nên bị trả hàng.
+温湿度记录|ghi nhiệt độ độ ẩm|temperature and humidity log|每天两次温湿度记录。|Mỗi ngày ghi nhiệt ẩm hai lần.
+产线平衡|cân bằng chuyền|line balancing|新款要重新做产线平衡。|Mẫu mới phải cân bằng chuyền lại.
+分工|phân công|division of labor|分工清楚效率才高。|Phân công rõ hiệu suất mới cao.
+工作量|khối lượng công việc|workload|每人工作量差不多。|Khối lượng mỗi người tương đương.
+人员配置|bố trí nhân sự|staffing|这条线人员配置是四十五人。|Chuyền này bố trí 45 người.
+直接人工|lao động trực tiếp|direct labor|直接人工占成本三成。|Lao động trực tiếp chiếm 30% chi phí.
+间接人工|lao động gián tiếp|indirect labor|间接人工太多了。|Lao động gián tiếp quá nhiều.
+生产效率|năng suất sản xuất|productivity|生产效率提高了一成。|Năng suất tăng 10%.
+每小时|mỗi giờ|per hour|每小时做一百五十双。|Mỗi giờ làm 150 đôi.
+每人每天|mỗi người mỗi ngày|per person per day|每人每天三百件。|Mỗi người mỗi ngày 300 chiếc.
+达成|đạt được|achieve|这个月目标达成。|Tháng này đạt mục tiêu.
+奖励|khen thưởng|reward|零事故有奖励。|Không tai nạn có thưởng.
+竞赛|thi đua|competition|各线举行产量竞赛。|Các chuyền thi đua sản lượng.
+排名|xếp hạng|ranking|五号线排名第一。|Chuyền 5 xếp hạng nhất.
+士气|tinh thần|morale|赶货太久士气低。|Chạy hàng lâu quá tinh thần xuống.
+疲劳|mệt mỏi|fatigue|连续加班容易疲劳。|Tăng ca liên tục dễ mệt.
+人体工学|công thái học|ergonomics|椅子高度要符合人体工学。|Chiều cao ghế phải hợp công thái học.
+站立作业|làm việc đứng|standing work|站立作业要有防疲劳垫。|Làm đứng phải có thảm chống mỏi.
+重复动作|thao tác lặp lại|repetitive motion|重复动作容易受伤。|Thao tác lặp lại dễ chấn thương.
+智能制造|sản xuất thông minh|smart manufacturing|老板想做智能制造。|Sếp muốn làm sản xuất thông minh.
+数字化|số hoá|digitalization|车间看板数字化了。|Bảng xưởng đã số hoá.
+无纸化|không giấy tờ|paperless|报表全部无纸化。|Báo cáo đều không giấy.
+平板电脑|máy tính bảng|tablet|组长用平板电脑报产量。|Tổ trưởng báo sản lượng bằng máy tính bảng.
+实时|thời gian thực|real-time|产量实时显示在屏幕上。|Sản lượng hiển thị thời gian thực trên màn hình.
+大屏|màn hình lớn|big screen|车间大屏显示各线效率。|Màn hình lớn hiển thị hiệu suất các chuyền.
+联网|kết nối mạng|networked|机器联网可以看稼动。|Máy kết nối mạng xem được vận hành.
+物联网|IoT|Internet of Things|物联网传感器监控温度。|Cảm biến IoT giám sát nhiệt độ.
+机器人|robot|robot|这条线有四台机器人。|Chuyền này có bốn robot.
+视觉检测|kiểm tra bằng camera|vision inspection|视觉检测比人眼快。|Kiểm tra camera nhanh hơn mắt người.
+程序|chương trình|program|换款要改程序。|Đổi mẫu phải sửa chương trình.
+系统故障|lỗi hệ thống|system failure|系统故障，先手写记录。|Hệ thống lỗi, ghi tay trước.
+备份|sao lưu|backup|数据每天备份。|Dữ liệu sao lưu hằng ngày.
+权限|quyền hạn|permission|你没有修改权限。|Bạn không có quyền sửa.
+密码|mật khẩu|password|密码不要告诉别人。|Đừng nói mật khẩu cho người khác.
+打印|in|print|打印十张标签。|In 10 tờ nhãn.
+复印|photo; sao chụp|photocopy|把SOP复印一份贴在工位。|Photo SOP dán ở vị trí làm việc.
+扫描|quét (scan)|scan|把签好的单扫描发给我。|Scan phiếu đã ký gửi tôi.
+受控文件|tài liệu kiểm soát|controlled document|受控文件要盖章。|Tài liệu kiểm soát phải đóng dấu.
+归档|lưu hồ sơ|file; archive|记录用完要归档。|Hồ sơ dùng xong phải lưu.
+保存期限|thời hạn lưu trữ|retention period|记录保存期限三年。|Thời hạn lưu hồ sơ ba năm.
+越南语|tiếng Việt|Vietnamese|作业指导书要有越南语。|Hướng dẫn công việc phải có tiếng Việt.
+中文|tiếng Trung|Chinese|中国干部要学越南语，越南干部学中文。|Cán bộ TQ học tiếng Việt, cán bộ VN học tiếng Trung.
+听不懂|nghe không hiểu|don't understand|我听不懂，请再说一遍。|Tôi nghe không hiểu, nói lại giúp.
+说慢一点|nói chậm chút|speak slower|请说慢一点。|Xin nói chậm chút.
+明白了|hiểu rồi|got it|明白了，我马上做。|Hiểu rồi, tôi làm ngay.
+知道了|biết rồi|noted|知道了，谢谢。|Biết rồi, cảm ơn.
+不好意思|xin lỗi; ngại quá|sorry; excuse me|不好意思，我来晚了。|Xin lỗi, tôi đến trễ.
+谢谢配合|cảm ơn đã hợp tác|thanks for cooperating|请大家遵守规定，谢谢配合。|Mọi người tuân thủ quy định, cảm ơn hợp tác.
+分厂|nhà máy chi nhánh|branch factory|分厂在平阳省。|Nhà máy chi nhánh ở Bình Dương.
+总部|trụ sở chính|headquarters|总部在台湾。|Trụ sở chính ở Đài Loan.
+工业区|khu công nghiệp|industrial park|工厂在工业区里面。|Nhà máy nằm trong khu công nghiệp.
+门卫|bảo vệ cổng|security guard|访客要在门卫登记。|Khách phải đăng ký ở cổng bảo vệ.
+访客|khách tham quan|visitor|访客要戴访客证。|Khách phải đeo thẻ khách.
+参观|tham quan|visit; tour|客户下午来参观工厂。|Chiều khách đến tham quan nhà máy.
+带路|dẫn đường|lead the way|我带你去车间。|Tôi dẫn bạn đi xưởng.
+楼上|tầng trên|upstairs|办公室在楼上。|Văn phòng ở tầng trên.
+楼下|tầng dưới|downstairs|仓库在楼下。|Kho ở tầng dưới.
+旁边|bên cạnh|next to|品管室在针车旁边。|Phòng QC bên cạnh khu may.
+对面|đối diện|opposite|食堂在宿舍对面。|Nhà ăn đối diện ký túc xá.
+电梯|thang máy|elevator|货梯不能载人。|Thang hàng không được chở người.
+货梯|thang chở hàng|freight elevator|半成品用货梯送上楼。|Bán thành phẩm đưa lên bằng thang hàng.
+楼梯|cầu thang|stairs|上下楼梯扶扶手。|Lên xuống cầu thang vịn tay vịn.
+通道|lối đi|aisle|通道要保持畅通。|Lối đi phải luôn thông thoáng.
+架子|kệ|shelf; rack|样品放在架子上。|Mẫu để trên kệ.
+储物柜|tủ đồ cá nhân|locker|个人物品放储物柜。|Đồ cá nhân để vào tủ.
+手机|điện thoại|mobile phone|上班时间不能玩手机。|Giờ làm không được chơi điện thoại.
+对讲机|bộ đàm|walkie-talkie|组长用对讲机联系。|Tổ trưởng liên lạc bằng bộ đàm.
+广播|loa phát thanh|broadcast|广播通知开会。|Loa thông báo họp.
+铃声|tiếng chuông|bell|铃声响了就开工。|Chuông reo là bắt đầu làm.
+工牌|thẻ nhân viên|employee badge|进厂要戴工牌。|Vào xưởng phải đeo thẻ.
+工号|mã số nhân viên|employee ID|报一下你的工号。|Đọc mã số nhân viên của bạn.
+人事部|phòng nhân sự|HR department|请假单交给人事部。|Đơn nghỉ nộp phòng nhân sự.
+财务部|phòng tài chính|finance department|财务部算加工费。|Phòng tài chính tính phí gia công.
+总务|hành chính tổng vụ|general affairs|宿舍问题找总务。|Vấn đề ký túc xá tìm tổng vụ.
+工会|công đoàn|trade union|工会组织活动。|Công đoàn tổ chức hoạt động.
+福利|phúc lợi|benefits|公司福利不错。|Phúc lợi công ty khá tốt.
+班车|xe đưa đón|shuttle bus|班车六点半出发。|Xe đưa đón khởi hành 6 giờ 30.
+餐补|phụ cấp ăn|meal allowance|夜班有餐补。|Ca đêm có phụ cấp ăn.
+全勤奖|thưởng chuyên cần|perfect attendance bonus|这个月拿到全勤奖。|Tháng này được thưởng chuyên cần.
+年终奖|thưởng cuối năm|year-end bonus|年终奖是一个月工资。|Thưởng cuối năm là một tháng lương.
+涨工资|tăng lương|pay raise|明年一月涨工资。|Tháng 1 năm sau tăng lương.
+最低工资|lương tối thiểu|minimum wage|工资不能低于最低工资。|Lương không thấp hơn lương tối thiểu.
+工资单|phiếu lương|payslip|工资单要看清楚。|Phiếu lương phải xem kỹ.
+扣款|khấu trừ|deduction|扣款要有原因。|Khấu trừ phải có lý do.
+意见箱|hộp thư góp ý|suggestion box|有意见可以投意见箱。|Có ý kiến có thể bỏ hộp thư góp ý.
+热线|đường dây nóng|hotline|员工热线可以匿名投诉。|Đường dây nóng có thể khiếu nại ẩn danh.
+申诉|khiếu nại|grievance|员工有申诉渠道。|Nhân viên có kênh khiếu nại.
+童工|lao động trẻ em|child labor|工厂绝对不能用童工。|Nhà máy tuyệt đối không dùng lao động trẻ em.
+强迫劳动|lao động cưỡng bức|forced labor|禁止强迫劳动。|Cấm lao động cưỡng bức.
+社会责任|trách nhiệm xã hội|social responsibility|客户很重视社会责任。|Khách rất coi trọng trách nhiệm xã hội.
+验厂|đánh giá nhà máy|factory audit|验厂前要准备资料。|Trước đánh giá nhà máy phải chuẩn bị hồ sơ.
+产销会|họp sản xuất – kinh doanh|production-sales meeting|每周一开产销会。|Thứ Hai hàng tuần họp sản xuất – kinh doanh.
+生产会议|họp sản xuất|production meeting|生产会议讨论交期。|Họp sản xuất bàn ngày giao.
+检讨|kiểm điểm; rút kinh nghiệm|review; self-criticism|出了事故要开检讨会。|Có sự cố phải họp rút kinh nghiệm.
+经验|kinh nghiệm|experience|他有十年制鞋经验。|Anh ấy có 10 năm kinh nghiệm làm giày.
+技巧|mẹo; kỹ thuật|technique|这个动作有技巧。|Thao tác này có mẹo.
+手法|thao tác tay|hand technique|每个人手法不一样。|Mỗi người thao tác tay khác nhau.
+示范|làm mẫu; thị phạm|demonstrate|组长示范一遍。|Tổ trưởng làm mẫu một lần.
+练习|luyện tập|practice|新手先在废料上练习。|Người mới tập trên phế liệu trước.
+合格证|giấy chứng nhận đạt|certificate|考核通过发合格证。|Sát hạch đạt cấp giấy chứng nhận.
+记录表|bảng ghi chép|record form|每天填记录表。|Mỗi ngày điền bảng ghi chép.
+单据|chứng từ|document; receipt|出货单据要齐全。|Chứng từ xuất hàng phải đầy đủ.
+送货单|phiếu giao hàng|delivery note|送货单一式三联。|Phiếu giao hàng ba liên.
+领料单|phiếu lĩnh vật tư|requisition form|领料单要组长签字。|Phiếu lĩnh phải tổ trưởng ký.
+入库单|phiếu nhập kho|receiving slip|仓管开入库单。|Thủ kho lập phiếu nhập.
+出库单|phiếu xuất kho|issue slip|没有出库单不能拿货。|Không có phiếu xuất không lấy hàng.
+调拨|điều chuyển|transfer|从二厂调拨一千米布。|Điều chuyển 1.000 m vải từ nhà máy 2.
+借用|mượn|borrow|借用工具要登记。|Mượn dụng cụ phải đăng ký.
+归还|trả lại|return|用完马上归还。|Dùng xong trả ngay.
+丢失|mất|lose|工具丢失要赔。|Mất dụng cụ phải đền.
+损坏|hư hỏng|damage|故意损坏要处罚。|Cố ý làm hỏng bị phạt.
+更换|thay thế|replace|灯管坏了要更换。|Bóng đèn hỏng phải thay.
+申购|đề nghị mua|purchase request|没有备件就填申购单。|Không có phụ tùng thì điền phiếu đề nghị mua.
+预算|ngân sách|budget|今年设备预算不够。|Ngân sách thiết bị năm nay không đủ.
+投资|đầu tư|investment|买新机器是投资。|Mua máy mới là đầu tư.
+回报|hoàn vốn; lợi ích|return|自动化两年回报。|Tự động hoá hai năm hoàn vốn.
+扩产|mở rộng sản xuất|expand production|明年要扩产两条线。|Năm sau mở rộng thêm hai chuyền.
+搬厂|chuyển nhà máy|relocate factory|很多中国工厂搬厂到越南。|Nhiều nhà máy TQ chuyển sang Việt Nam.
+本地化|bản địa hoá|localization|干部要本地化。|Cán bộ phải bản địa hoá.
+供应链|chuỗi cung ứng|supply chain|供应链要稳定。|Chuỗi cung ứng phải ổn định.
+产业链|chuỗi ngành|industry chain|越南的鞋业产业链越来越完整。|Chuỗi ngành giày VN ngày càng hoàn chỉnh.
+关税|thuế quan|tariff|关税提高，订单转来越南。|Thuế quan tăng, đơn chuyển sang Việt Nam.
+出口|xuất khẩu|export|我们百分之百出口。|Chúng tôi xuất khẩu 100%.
+进口|nhập khẩu|import|大部分原料从中国进口。|Phần lớn nguyên liệu nhập từ TQ.
