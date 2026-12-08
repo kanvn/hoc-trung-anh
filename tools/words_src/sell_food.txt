@@ -1,0 +1,500 @@
+快消品|hàng tiêu dùng nhanh (FMCG)|fast-moving consumer goods|我们做快消品。|Chúng tôi làm hàng tiêu dùng nhanh.
+食品贸易|thương mại thực phẩm|food trade|做食品贸易十年。|Làm thương mại thực phẩm 10 năm.
+农产品|nông sản|agricultural products|越南农产品出口中国。|Nông sản VN xuất sang TQ.
+水产品|thuỷ sản|aquatic products|水产品出口很多。|Xuất khẩu thuỷ sản rất nhiều.
+干货|đồ khô|dried goods|干货保存时间长。|Đồ khô bảo quản lâu.
+生鲜|hàng tươi sống|fresh produce|生鲜要冷链。|Hàng tươi sống cần chuỗi lạnh.
+冻品|hàng đông lạnh|frozen goods|冻品用冷柜运输。|Hàng đông lạnh chở bằng container lạnh.
+休闲食品|đồ ăn vặt đóng gói|snack foods|休闲食品卖得很好。|Đồ ăn vặt bán rất chạy.
+调味品|gia vị đóng gói|condiments|调味品出口东南亚。|Gia vị xuất Đông Nam Á.
+保健品|thực phẩm chức năng|health supplements|保健品要注册。|Thực phẩm chức năng phải đăng ký.
+婴幼儿食品|thực phẩm trẻ em|baby food|婴幼儿食品要求最严。|Thực phẩm trẻ em yêu cầu nghiêm nhất.
+进口商|nhà nhập khẩu|importer|中国进口商来越南采购。|Nhà nhập khẩu TQ sang VN thu mua.
+出口商|nhà xuất khẩu|exporter|我们是大米出口商。|Chúng tôi là nhà xuất khẩu gạo.
+分销商|nhà phân phối|distributor|在河内找分销商。|Tìm nhà phân phối ở Hà Nội.
+总代理|tổng đại lý|general agent|他是越南总代理。|Anh ấy là tổng đại lý VN.
+区域代理|đại lý khu vực|regional agent|招区域代理。|Tuyển đại lý khu vực.
+二级批发|bán sỉ cấp hai|secondary wholesale|二级批发商。|Nhà bán sỉ cấp hai.
+铺货|phủ hàng|distribute to stores|新品要铺货到超市。|Hàng mới phải phủ vào siêu thị.
+铺货率|tỉ lệ phủ hàng|distribution coverage|铺货率百分之六十。|Tỉ lệ phủ 60%.
+上架费|phí lên kệ|slotting fee|超市收上架费。|Siêu thị thu phí lên kệ.
+条码费|phí mã vạch|barcode fee|每个产品条码费。|Phí mã vạch mỗi sản phẩm.
+堆头|ụ trưng bày|end-cap display|春节做堆头。|Tết làm ụ trưng bày.
+端架|đầu kệ|end shelf|买端架位置。|Mua vị trí đầu kệ.
+陈列|trưng bày|display|陈列要整齐。|Trưng bày phải gọn gàng.
+货架位置|vị trí kệ|shelf position|好的货架位置很贵。|Vị trí kệ đẹp rất đắt.
+黄金位置|vị trí vàng|eye-level position|放在黄金位置。|Đặt ở vị trí vàng.
+促销员|nhân viên PG bán hàng|promoter|超市里有促销员。|Trong siêu thị có PG.
+试吃活动|hoạt động ăn thử|tasting event|周末做试吃活动。|Cuối tuần làm hoạt động ăn thử.
+特价|giá đặc biệt|special price|这周特价。|Tuần này giá đặc biệt.
+第二件半价|cái thứ hai nửa giá|second item half price|第二件半价。|Mua cái thứ hai nửa giá.
+捆绑销售|bán kèm combo|bundle sale|两种产品捆绑销售。|Bán combo hai sản phẩm.
+临期|cận hạn|near expiry|临期产品打折。|Hàng cận hạn giảm giá.
+退换货|đổi trả hàng|returns and exchanges|过期的可以退换货吗？|Hàng hết hạn đổi trả được không?
+账期六十天|nợ 60 ngày|60-day payment terms|超市账期六十天。|Siêu thị nợ 60 ngày.
+回款慢|thu tiền chậm|slow payment|超市回款慢。|Siêu thị trả tiền chậm.
+压款|giữ tiền hàng|withhold payment|大超市喜欢压款。|Siêu thị lớn hay giữ tiền.
+现款现货|tiền trao cháo múc|cash on delivery|小店都是现款现货。|Cửa hàng nhỏ đều tiền trao cháo múc.
+大米出口|xuất khẩu gạo|rice export|越南大米出口世界第三。|VN xuất khẩu gạo thứ ba thế giới.
+茉莉香米|gạo thơm Jasmine|jasmine rice|茉莉香米很受欢迎。|Gạo Jasmine rất được ưa chuộng.
+ST25大米|gạo ST25|ST25 rice|ST25大米得过世界最好大米奖。|Gạo ST25 từng đạt giải gạo ngon nhất thế giới.
+碎米率|tỉ lệ tấm|broken rate|碎米率百分之五。|Tỉ lệ tấm 5%.
+新米|gạo mới|new crop rice|今年的新米。|Gạo mới năm nay.
+陈米|gạo cũ|old rice|陈米便宜。|Gạo cũ rẻ.
+罗布斯塔|cà phê Robusta|Robusta|越南主要种罗布斯塔。|VN chủ yếu trồng Robusta.
+阿拉比卡|cà phê Arabica|Arabica|大叻有阿拉比卡。|Đà Lạt có Arabica.
+生豆|cà phê nhân|green coffee beans|出口生豆。|Xuất cà phê nhân.
+烘焙豆|cà phê rang|roasted beans|烘焙豆价格高。|Cà phê rang giá cao.
+速溶咖啡|cà phê hoà tan|instant coffee|三合一速溶咖啡。|Cà phê hoà tan 3 in 1.
+黑胡椒|tiêu đen|black pepper|黑胡椒出口欧洲。|Tiêu đen xuất châu Âu.
+白胡椒|tiêu trắng|white pepper|白胡椒更贵。|Tiêu trắng đắt hơn.
+桂皮|quế|cinnamon|安沛桂皮。|Quế Yên Bái.
+八角|hoa hồi|star anise|谅山八角。|Hoa hồi Lạng Sơn.
+腰果仁|nhân điều|cashew kernel|腰果仁分级W320。|Nhân điều phân loại W320.
+腰果分级|phân loại điều|cashew grading|按大小腰果分级。|Phân loại điều theo kích cỡ.
+椰子油|dầu dừa|coconut oil|槟椥椰子油。|Dầu dừa Bến Tre.
+椰子糖|kẹo dừa|coconut candy|椰子糖是特产。|Kẹo dừa là đặc sản.
+果干|trái cây sấy|dried fruit|芒果干是爆款。|Xoài sấy là hàng hot.
+芒果干|xoài sấy|dried mango|芒果干出口韩国。|Xoài sấy xuất Hàn Quốc.
+菠萝蜜干|mít sấy|dried jackfruit|菠萝蜜干很脆。|Mít sấy rất giòn.
+冻干|sấy thăng hoa|freeze-dried|冻干水果。|Trái cây sấy thăng hoa.
+果蔬脆片|rau củ sấy giòn|fruit and veggie chips|果蔬脆片。|Rau củ sấy giòn.
+鲜果出口|xuất khẩu trái cây tươi|fresh fruit export|鲜果出口要检疫。|Xuất trái cây tươi phải kiểm dịch.
+榴莲出口|xuất khẩu sầu riêng|durian export|榴莲出口中国很火。|Sầu riêng xuất TQ rất sốt.
+冷冻榴莲|sầu riêng đông lạnh|frozen durian|冷冻榴莲也能出口。|Sầu riêng đông lạnh cũng xuất được.
+果园|vườn cây ăn trái|orchard|果园注册编码。|Mã số vườn trồng.
+包装厂|cơ sở đóng gói|packing house|包装厂要注册。|Cơ sở đóng gói phải đăng ký.
+种植基地|vùng trồng|growing area|种植基地有编码。|Vùng trồng có mã số.
+采摘|thu hái|harvest; pick|早上采摘。|Thu hái buổi sáng.
+成熟度|độ chín|ripeness|按成熟度分级。|Phân loại theo độ chín.
+个头|kích cỡ (quả)|size (of fruit)|个头大的贵。|Quả to thì đắt.
+规格分级|phân loại quy cách|grading|按规格分级包装。|Đóng gói theo phân loại.
+一级果|quả loại 1|grade A fruit|一级果出口。|Quả loại 1 xuất khẩu.
+次果|quả loại 2|lower grade fruit|次果做加工。|Quả loại 2 đi chế biến.
+边境口岸|cửa khẩu biên giới|border gate|货从谅山边境口岸出口。|Hàng xuất qua cửa khẩu Lạng Sơn.
+友谊关|cửa khẩu Hữu Nghị|Youyi Pass|友谊关口岸。|Cửa khẩu Hữu Nghị.
+压车|kẹt xe hàng ở cửa khẩu|trucks backed up|旺季口岸压车。|Mùa cao điểm xe hàng kẹt ở cửa khẩu.
+通关时间|thời gian thông quan|clearance time|通关时间三天。|Thông quan mất ba ngày.
+正式出口|xuất khẩu chính ngạch|formal export|榴莲要走正式出口。|Sầu riêng phải xuất chính ngạch.
+边贸|buôn bán tiểu ngạch|border trade|以前很多是边贸。|Trước đây nhiều hàng đi tiểu ngạch.
+议定书|nghị định thư|protocol|中越签了榴莲议定书。|Trung–Việt ký nghị định thư sầu riêng.
+准入|được phép nhập khẩu|market access|这种水果还没准入。|Loại trái này chưa được phép nhập.
+植物检疫证书|giấy kiểm dịch thực vật|phytosanitary certificate|附植物检疫证书。|Kèm giấy kiểm dịch thực vật.
+熏蒸|hun trùng|fumigation|出口前熏蒸。|Hun trùng trước khi xuất.
+农残超标|vượt dư lượng thuốc BVTV|excess pesticide residue|农残超标被退回。|Vượt dư lượng thuốc nên bị trả về.
+镉超标|vượt cadimi|excess cadmium|榴莲镉超标。|Sầu riêng vượt cadimi.
+金胺O|vàng O (auramine O)|auramine O|检测金胺O。|Kiểm tra vàng O.
+检测报告齐全|đủ báo cáo kiểm nghiệm|complete test reports|检测报告齐全才能出口。|Đủ báo cáo kiểm nghiệm mới xuất được.
+冷柜|container lạnh|reefer container|鲜果用冷柜。|Trái tươi dùng container lạnh.
+温度记录仪|thiết bị ghi nhiệt độ|temperature logger|冷柜里放温度记录仪。|Đặt thiết bị ghi nhiệt trong container.
+预冷|làm lạnh sơ bộ|pre-cooling|采摘后马上预冷。|Thu hoạch xong làm lạnh ngay.
+保鲜期|thời gian giữ tươi|shelf life (fresh)|保鲜期十五天。|Giữ tươi 15 ngày.
+烂果|quả hỏng|rotten fruit|到港有烂果。|Đến cảng có quả hỏng.
+称重结算|thanh toán theo cân|settle by weight|到货称重结算。|Hàng tới cân rồi thanh toán.
+产地价|giá tại vườn|farm-gate price|产地价今天降了。|Giá tại vườn hôm nay giảm.
+收购价|giá thu mua|purchase price|收购价每公斤五万盾。|Giá thu mua 50.000 đồng/kg.
+江南果菜市场|chợ Giang Nam Quảng Châu|Jiangnan market|广州江南果菜市场。|Chợ trái cây Giang Nam Quảng Châu.
+收货商|thương lái|buyer; collector|收货商来果园收。|Thương lái đến vườn thu mua.
+订货量|lượng đặt hàng|order volume|这周订货量增加。|Tuần này lượng đặt tăng.
+行情|giá thị trường; tình hình|market conditions|今天行情怎么样？|Hôm nay thị trường thế nào?
+行情好|thị trường tốt|good market|今年榴莲行情好。|Năm nay sầu riêng được giá.
+价格暴跌|giá rớt mạnh|price crash|丰收价格暴跌。|Được mùa rớt giá.
+丰收|được mùa|bumper harvest|今年荔枝丰收。|Năm nay vải được mùa.
+减产|mất mùa|reduced harvest|干旱减产。|Hạn hán mất mùa.
+旺季供应|nguồn cung mùa vụ|peak-season supply|旺季供应充足。|Mùa vụ nguồn cung dồi dào.
+反季节|trái vụ|off-season|反季节榴莲价格高。|Sầu riêng trái vụ giá cao.
+品牌食品|thực phẩm có thương hiệu|branded food|做自己的品牌食品。|Làm thực phẩm thương hiệu riêng.
+新品上市|ra mắt sản phẩm mới|new product launch|新品上市做促销。|Ra mắt sản phẩm mới làm khuyến mãi.
+口味选择|lựa chọn vị|flavor options|有五种口味选择。|Có 5 vị để chọn.
+原味|vị nguyên bản|original flavor|原味卖得最好。|Vị nguyên bản bán chạy nhất.
+辣味|vị cay|spicy flavor|辣味适合年轻人。|Vị cay hợp giới trẻ.
+甜味|vị ngọt|sweet flavor|甜味小孩喜欢。|Trẻ con thích vị ngọt.
+咸味|vị mặn|salty flavor|咸味配啤酒。|Vị mặn nhắm với bia.
+海苔味|vị rong biển|seaweed flavor|海苔味薯片。|Khoai tây chiên vị rong biển.
+芝士味|vị phô mai|cheese flavor|芝士味饼干。|Bánh quy vị phô mai.
+榴莲味|vị sầu riêng|durian flavor|榴莲味饼干。|Bánh quy vị sầu riêng.
+抹茶味|vị matcha|matcha flavor|抹茶味很受欢迎。|Vị matcha rất được ưa.
+包装规格|quy cách đóng gói|pack size|包装规格有一百克和五百克。|Quy cách 100 g và 500 g.
+小包装|gói nhỏ|small pack|小包装方便携带。|Gói nhỏ tiện mang theo.
+家庭装|gói gia đình|family pack|家庭装更划算。|Gói gia đình lợi hơn.
+礼盒装|hộp quà|gift box|春节礼盒装。|Hộp quà Tết.
+散装|hàng xá; bán lẻ cân ký|bulk (unpackaged)|散装按斤卖。|Hàng xá bán theo cân.
+袋装|đóng túi|bagged|袋装五公斤。|Túi 5 kg.
+罐装|đóng lon/hũ|canned; jarred|罐装咖啡。|Cà phê lon.
+瓶装|đóng chai|bottled|瓶装鱼露。|Nước mắm đóng chai.
+盒装|đóng hộp|boxed|盒装饼干。|Bánh quy hộp.
+一箱几包|một thùng mấy gói|packs per carton|一箱几包？|Một thùng mấy gói?
+外箱尺寸|kích thước thùng ngoài|carton dimensions|外箱尺寸多少？|Kích thước thùng ngoài bao nhiêu?
+托盘|pallet|pallet|一个托盘放六十箱。|Một pallet 60 thùng.
+二十尺柜|container 20 feet|20-foot container|二十尺柜装多少箱？|Container 20 feet chứa bao nhiêu thùng?
+四十尺柜|container 40 feet|40-foot container|一个四十尺柜。|Một container 40 feet.
+混装|ghép nhiều loại|mixed load|可以混装几种产品。|Có thể ghép nhiều loại sản phẩm.
+标签贴|dán nhãn phụ|sticker label|进口要贴中文标签贴。|Nhập khẩu phải dán nhãn phụ tiếng Trung.
+越南语标签|nhãn tiếng Việt|Vietnamese label|进口越南要越南语标签。|Nhập vào VN cần nhãn tiếng Việt.
+产品注册|đăng ký sản phẩm|product registration|在越南要产品注册。|Ở VN phải đăng ký sản phẩm.
+自我公布|tự công bố sản phẩm|self-declaration|一般食品做自我公布。|Thực phẩm thường làm tự công bố.
+食品安全局|Cục An toàn thực phẩm|Food Safety Authority|向食品安全局申请。|Nộp hồ sơ Cục ATTP.
+您想要什么口味|anh muốn vị gì|which flavor would you like?|您想要什么口味？|Anh muốn vị gì?
+可以尝一尝|có thể nếm thử|you can taste it|可以先尝一尝。|Có thể nếm thử trước.
+免费试吃|ăn thử miễn phí|free tasting|欢迎免费试吃。|Mời ăn thử miễn phí.
+好吃再买|ngon rồi hãy mua|buy if you like it|好吃再买。|Ngon rồi hãy mua.
+保质期多久|hạn dùng bao lâu|how long is the shelf life?|这个保质期多久？|Cái này hạn dùng bao lâu?
+怎么保存|bảo quản thế nào|how to store?|开了以后怎么保存？|Mở rồi bảo quản thế nào?
+放冰箱|để tủ lạnh|put in the fridge|开封后放冰箱。|Mở ra rồi để tủ lạnh.
+当天吃完|ăn hết trong ngày|eat the same day|最好当天吃完。|Tốt nhất ăn hết trong ngày.
+含糖吗|có đường không|does it contain sugar?|这个含糖吗？|Cái này có đường không?
+无糖|không đường|sugar-free|有无糖的吗？|Có loại không đường không?
+低糖|ít đường|low sugar|低糖饼干。|Bánh quy ít đường.
+低盐|ít muối|low salt|低盐鱼露。|Nước mắm ít muối.
+低脂|ít béo|low fat|低脂牛奶。|Sữa ít béo.
+高蛋白|giàu đạm|high protein|高蛋白零食。|Đồ ăn vặt giàu đạm.
+零添加|không phụ gia|no additives|零添加，纯天然。|Không phụ gia, tự nhiên.
+纯天然|hoàn toàn tự nhiên|all natural|纯天然原料。|Nguyên liệu hoàn toàn tự nhiên.
+手工制作|làm thủ công|handmade|手工制作的饼。|Bánh làm thủ công.
+传统工艺|công nghệ truyền thống|traditional craft|传统工艺做的鱼露。|Nước mắm làm theo cách truyền thống.
+祖传配方|công thức gia truyền|family recipe|祖传配方。|Công thức gia truyền.
+老少皆宜|già trẻ đều hợp|suitable for all ages|这个老少皆宜。|Món này già trẻ đều hợp.
+送礼佳品|quà biếu tuyệt vời|great gift|送礼佳品。|Quà biếu tuyệt vời.
+越南特产|đặc sản Việt Nam|Vietnamese specialty|带点越南特产回中国。|Mang chút đặc sản VN về TQ.
+伴手礼|quà mang về|souvenir gift|买伴手礼送同事。|Mua quà về tặng đồng nghiệp.
+销量第一|bán chạy số 1|best seller|这款销量第一。|Mẫu này bán chạy số 1.
+网红|hot trên mạng|internet-famous|网红零食。|Đồ ăn vặt hot mạng.
+冻虾|tôm đông lạnh|frozen shrimp|冻虾出口美国。|Tôm đông lạnh xuất Mỹ.
+白虾|tôm thẻ chân trắng|whiteleg shrimp|白虾价格便宜。|Tôm thẻ giá rẻ.
+黑虎虾|tôm sú|black tiger shrimp|黑虎虾个头大。|Tôm sú to con.
+虾的规格|cỡ tôm|shrimp count|规格是每公斤三十只。|Cỡ 30 con/kg.
+去头|bỏ đầu|headless|去头虾。|Tôm bỏ đầu.
+去壳|bóc vỏ|peeled|去壳留尾。|Bóc vỏ chừa đuôi.
+冰衣|lớp mạ băng|glazing|冰衣百分之二十。|Mạ băng 20%.
+单冻|đông rời (IQF)|IQF|单冻虾仁。|Tôm nõn đông rời.
+块冻|đông block|block frozen|块冻鱼片。|Cá phi lê đông block.
+鱼片|cá phi lê|fish fillet|巴沙鱼片。|Phi lê cá basa.
+鱼干|cá khô|dried fish|鱼干是下酒菜。|Cá khô là món nhắm.
+虾干|tôm khô|dried shrimp|虾干煮汤。|Tôm khô nấu canh.
+鱿鱼干|mực khô|dried squid|烤鱿鱼干。|Mực khô nướng.
+海参|hải sâm|sea cucumber|海参很贵。|Hải sâm rất đắt.
+燕窝|yến sào|bird's nest|庆和燕窝很有名。|Yến Khánh Hoà rất nổi tiếng.
+蜂蜜|mật ong|honey|越南蜂蜜出口美国。|Mật ong VN xuất Mỹ.
+人参|nhân sâm|ginseng|玉灵人参。|Sâm Ngọc Linh.
+米纸出口|xuất khẩu bánh tráng|rice paper export|米纸出口欧洲。|Bánh tráng xuất châu Âu.
+米粉出口|xuất khẩu bún phở khô|rice noodle export|干米粉出口。|Xuất khẩu bún phở khô.
+方便粉|phở/bún ăn liền|instant rice noodles|方便粉很受欢迎。|Phở ăn liền rất được ưa.
+鱼露出口|xuất khẩu nước mắm|fish sauce export|富国鱼露出口。|Nước mắm Phú Quốc xuất khẩu.
+辣椒酱|tương ớt|chili sauce|越南辣椒酱。|Tương ớt Việt Nam.
+酱料|nước sốt|sauces|各种酱料。|Các loại nước sốt.
+腰果加工|chế biến điều|cashew processing|平福腰果加工厂。|Xưởng chế biến điều Bình Phước.
+咖啡加工|chế biến cà phê|coffee processing|多乐咖啡加工厂。|Xưởng cà phê Đắk Lắk.
+外卖平台|nền tảng giao đồ ăn|food delivery platform|在外卖平台上卖。|Bán trên nền tảng giao đồ ăn.
+抽成|phí hoa hồng (nền tảng)|commission cut|平台抽成百分之二十五。|Nền tảng thu 25%.
+骑手|tài xế giao hàng|delivery rider|骑手来取餐。|Tài xế đến lấy món.
+出餐|ra món|serve out an order|出餐要快。|Ra món phải nhanh.
+好评率|tỉ lệ đánh giá tốt|positive rating|好评率百分之九十八。|Tỉ lệ đánh giá tốt 98%.
+月销|bán mỗi tháng|monthly sales|这家店月销三千单。|Quán này bán 3.000 đơn/tháng.
+加盟|nhượng quyền|franchise|加盟费多少？|Phí nhượng quyền bao nhiêu?
+加盟店|cửa hàng nhượng quyền|franchise store|开了五十家加盟店。|Mở 50 cửa hàng nhượng quyền.
+直营店|cửa hàng trực thuộc|company-owned store|直营店管理更好。|Cửa hàng trực thuộc quản lý tốt hơn.
+连锁店|chuỗi cửa hàng|chain store|奶茶连锁店。|Chuỗi trà sữa.
+门店选址|chọn mặt bằng|store location selection|门店选址很重要。|Chọn mặt bằng rất quan trọng.
+人流量|lưu lượng người|foot traffic|这条街人流量大。|Phố này đông người qua lại.
+租金|tiền thuê|rent|租金太贵了。|Tiền thuê đắt quá.
+翻台率|tỉ lệ quay vòng bàn|table turnover rate|中午翻台率高。|Trưa quay vòng bàn nhanh.
+客流|lượng khách|customer flow|周末客流多。|Cuối tuần đông khách.
+营业额每天|doanh thu mỗi ngày|daily revenue|营业额每天两千万盾。|Doanh thu mỗi ngày 20 triệu đồng.
+成本控制|kiểm soát giá vốn|cost control|食材成本控制在三成。|Giá vốn nguyên liệu giữ 30%.
+食材|nguyên liệu nấu ăn|ingredients|食材每天进货。|Nguyên liệu nhập hằng ngày.
+供应链管理|quản lý chuỗi cung ứng|supply chain management|连锁店要做好供应链管理。|Chuỗi cửa hàng phải quản lý tốt chuỗi cung ứng.
+中央厨房|bếp trung tâm|central kitchen|中央厨房统一配送。|Bếp trung tâm phân phối thống nhất.
+半成品菜|món sơ chế sẵn|semi-prepared dishes|半成品菜很方便。|Món sơ chế sẵn rất tiện.
+预制菜|món chế biến sẵn|pre-made dishes|预制菜很流行。|Món chế biến sẵn đang thịnh.
+配送|giao hàng phân phối|delivery; distribution|每天早上配送。|Mỗi sáng giao hàng.
+餐饮业|ngành F&B|catering industry|餐饮业竞争激烈。|Ngành F&B cạnh tranh gay gắt.
+酒店采购|thu mua khách sạn|hotel purchasing|给酒店采购供货。|Cung cấp cho bộ phận mua khách sạn.
+团购|mua theo nhóm|group buying|公司团购年货。|Công ty mua Tết theo nhóm.
+企业福利采购|mua quà phúc lợi doanh nghiệp|corporate gift purchasing|中秋节企业福利采购。|Trung thu doanh nghiệp mua quà phúc lợi.
+年货|hàng Tết|New Year goods|年底卖年货。|Cuối năm bán hàng Tết.
+永旺|AEON|AEON|产品进了永旺超市。|Sản phẩm đã vào siêu thị AEON.
+大型超市|đại siêu thị|hypermarket|大型超市要求多。|Đại siêu thị yêu cầu nhiều.
+连锁超市|chuỗi siêu thị|supermarket chain|进连锁超市不容易。|Vào chuỗi siêu thị không dễ.
+传统市场|chợ truyền thống|traditional market|越南人还喜欢去传统市场。|Người Việt vẫn thích đi chợ truyền thống.
+杂货店|tiệm tạp hoá|grocery store|街口的杂货店。|Tiệm tạp hoá đầu ngõ.
+批发部|đại lý bán sỉ|wholesale outlet|杂货店去批发部进货。|Tiệm tạp hoá lấy hàng ở đại lý sỉ.
+现代渠道|kênh hiện đại|modern trade|超市便利店是现代渠道。|Siêu thị, cửa hàng tiện lợi là kênh hiện đại.
+传统渠道|kênh truyền thống|general trade|杂货店是传统渠道。|Tạp hoá là kênh truyền thống.
+终端|điểm bán lẻ|point of sale|终端陈列很重要。|Trưng bày điểm bán rất quan trọng.
+动销|bán ra (tại điểm bán)|sell-through|铺货以后要动销。|Phủ hàng rồi phải bán ra được.
+压货给经销商|dồn hàng cho NPP|push stock to distributors|不要压货给经销商。|Đừng dồn hàng cho nhà phân phối.
+库存周转|vòng quay tồn kho|inventory turnover|库存周转快。|Vòng quay tồn kho nhanh.
+窜货|bán phá vùng|cross-territory selling|禁止窜货。|Cấm bán phá vùng.
+价格体系|hệ thống giá|price structure|维护价格体系。|Giữ hệ thống giá.
+建议零售价|giá bán lẻ đề xuất|suggested retail price|建议零售价三万盾。|Giá lẻ đề xuất 30.000 đồng.
+出厂价格|giá xuất xưởng|ex-factory price|出厂价格不变。|Giá xuất xưởng không đổi.
+经销价|giá nhà phân phối|distributor price|经销价是零售价的七成。|Giá NPP bằng 70% giá lẻ.
+利润空间|biên lợi nhuận|profit margin|给经销商留利润空间。|Chừa biên lợi nhuận cho NPP.
+市场推广费|phí marketing|marketing fund|厂家出市场推广费。|Nhà máy chi phí marketing.
+陈列费|phí trưng bày|display fee|超市收陈列费。|Siêu thị thu phí trưng bày.
+年度返利|chiết khấu cuối năm|annual rebate|达到目标有年度返利。|Đạt chỉ tiêu có chiết khấu cuối năm.
+销售任务|chỉ tiêu bán|sales quota|每个月的销售任务。|Chỉ tiêu bán mỗi tháng.
+冲量|chạy số lượng|push volume|月底冲量。|Cuối tháng chạy doanh số.
+业务代表|đại diện kinh doanh|sales representative|业务代表跑终端。|Đại diện kinh doanh đi điểm bán.
+拜访路线|tuyến viếng thăm|visit route|每天的拜访路线。|Tuyến đi thăm điểm bán mỗi ngày.
+订货单|phiếu đặt hàng|order form|杂货店填订货单。|Tạp hoá điền phiếu đặt hàng.
+多少钱一斤|bao nhiêu tiền một cân|how much per jin?|芒果多少钱一斤？|Xoài bao nhiêu một cân?
+多少钱一公斤|bao nhiêu một kg|how much per kilo?|虾多少钱一公斤？|Tôm bao nhiêu một kg?
+来两斤|lấy hai cân|give me two jin|来两斤荔枝。|Cho hai cân vải.
+称一称|cân thử|weigh it|帮我称一称。|Cân giúp tôi.
+够秤|đủ cân|full weight|保证够秤。|Đảm bảo đủ cân.
+缺斤少两|cân thiếu|short weight|我们不缺斤少两。|Chúng tôi không cân thiếu.
+新鲜的|đồ tươi|fresh ones|要新鲜的。|Lấy đồ tươi.
+今天刚到|hôm nay mới về|just arrived today|这批今天刚到。|Lô này hôm nay mới về.
+早上进的|sáng nay mới nhập|bought in this morning|菜是早上进的。|Rau sáng nay mới nhập.
+甜不甜|có ngọt không|is it sweet?|这个西瓜甜不甜？|Dưa này có ngọt không?
+不甜不要钱|không ngọt không lấy tiền|free if not sweet|不甜不要钱！|Không ngọt không lấy tiền!
+挑一挑|chọn thử|pick and choose|您自己挑一挑。|Anh tự chọn đi.
+可以挑吗|chọn được không|can I choose?|可以挑吗？|Chọn được không?
+包起来|gói lại|wrap it up|帮我包起来。|Gói lại giúp tôi.
+要袋子吗|cần túi không|need a bag?|要袋子吗？|Cần túi không?
+自带购物袋|tự mang túi|bring your own bag|请自带购物袋。|Vui lòng tự mang túi.
+找零|tiền thối|change|找零给您。|Tiền thối của anh.
+零钱|tiền lẻ|small change|没有零钱。|Không có tiền lẻ.
+转账可以吗|chuyển khoản được không|can I transfer?|转账可以吗？|Chuyển khoản được không?
+扫这个码|quét mã này|scan this code|扫这个码付款。|Quét mã này thanh toán.
+再送你一个|tặng thêm một cái|one more for free|买五个再送你一个。|Mua 5 tặng thêm 1.
+下次再来|lần sau lại đến|come again|谢谢，下次再来！|Cảm ơn, lần sau lại đến!
+常来|hay ghé|come often|欢迎常来。|Hoan nghênh ghé thường xuyên.
+虾片|bánh phồng tôm|prawn crackers|虾片是越南特产。|Bánh phồng tôm là đặc sản Việt.
+绿豆糕|bánh đậu xanh|mung bean cake|海阳绿豆糕。|Bánh đậu xanh Hải Dương.
+椰子饼|bánh dừa|coconut cookies|椰子饼很香。|Bánh dừa rất thơm.
+花生糖|kẹo lạc|peanut brittle|花生糖。|Kẹo lạc.
+芝麻糖|kẹo mè xửng|sesame candy|顺化芝麻糖。|Kẹo mè xửng Huế.
+猪肉干|khô heo|pork jerky|猪肉干是零食。|Khô heo là đồ ăn vặt.
+牛肉干|khô bò|beef jerky|牛肉干很好卖。|Khô bò bán rất chạy.
+腊肠|lạp xưởng|Chinese sausage|过年买腊肠。|Tết mua lạp xưởng.
+肉松|ruốc; chà bông|meat floss|面包夹肉松。|Bánh mì kẹp chà bông.
+越南扎肉|giò lụa|Vietnamese pork roll|越南扎肉配法棍。|Giò lụa ăn với bánh mì.
+鱼饼|chả cá|fish cake|芽庄鱼饼。|Chả cá Nha Trang.
+米酒|rượu gạo|rice wine|越南米酒很烈。|Rượu gạo VN rất mạnh.
+啤酒品牌|thương hiệu bia|beer brand|西贡啤酒是越南品牌。|Bia Sài Gòn là thương hiệu VN.
+果酒|rượu trái cây|fruit wine|荔枝果酒。|Rượu vải.
+功能饮料|nước tăng lực|energy drink|功能饮料卖给工人。|Nước tăng lực bán cho công nhân.
+运动饮料|nước uống thể thao|sports drink|运动饮料补充电解质。|Nước thể thao bổ sung điện giải.
+凉茶|trà thảo mộc|herbal tea|广东凉茶。|Trà thảo mộc Quảng Đông.
+椰子水|nước dừa|coconut water|瓶装椰子水出口。|Nước dừa đóng chai xuất khẩu.
+燕窝饮料|nước yến|bird's nest drink|燕窝饮料礼盒。|Hộp quà nước yến.
+豆奶|sữa đậu|soy drink|盒装豆奶。|Sữa đậu hộp.
+果冻|thạch|jelly|小孩爱吃果冻。|Trẻ con thích thạch.
+布丁|bánh flan|pudding|焦糖布丁。|Bánh flan caramel.
+冰棍|kem que|popsicle|夏天卖冰棍。|Mùa hè bán kem que.
+食品展|hội chợ thực phẩm|food expo|参加东盟食品展。|Tham gia hội chợ thực phẩm ASEAN.
+博览会|hội chợ triển lãm|expo|中国东盟博览会在南宁。|Hội chợ Trung Quốc–ASEAN ở Nam Ninh.
+采购商洽谈|gặp gỡ giao thương|buyer matchmaking|采购商洽谈会。|Hội nghị gặp gỡ giao thương.
+样品寄送|gửi mẫu|sample shipment|食品样品寄送要报关。|Gửi mẫu thực phẩm phải khai báo.
+试订单|đơn hàng thử|trial order|先下一个试订单。|Đặt một đơn thử trước.
+小柜试单|đơn thử container nhỏ|trial container|先做一个小柜试单。|Làm đơn thử một container nhỏ.
+长期供货|cung cấp lâu dài|long-term supply|希望长期供货。|Mong cung cấp lâu dài.
+年度合同|hợp đồng năm|annual contract|签年度合同锁价。|Ký hợp đồng năm khoá giá.
+供货稳定|nguồn hàng ổn định|steady supply|保证供货稳定。|Đảm bảo nguồn hàng ổn định.
+产能证明|chứng minh năng lực|capacity proof|客户要产能证明。|Khách yêu cầu chứng minh năng lực.
+验厂视频|video tham quan nhà máy|factory video|发验厂视频给客户。|Gửi video nhà máy cho khách.
+OEM代工|gia công OEM|OEM manufacturing|我们做OEM代工。|Chúng tôi gia công OEM.
+贴客户牌子|dán nhãn khách|private label|可以贴客户牌子。|Có thể dán nhãn của khách.
+包装设计|thiết kế bao bì|packaging design|我们帮您做包装设计。|Chúng tôi thiết kế bao bì giúp anh.
+印刷版费|phí bản in|printing plate fee|新包装有印刷版费。|Bao bì mới có phí bản in.
+起订量每款|tối thiểu mỗi mẫu|MOQ per SKU|起订量每款一千箱。|Tối thiểu mỗi mẫu 1.000 thùng.
+单品|mã hàng (SKU)|SKU|有二十个单品。|Có 20 mã hàng.
+产品线|dòng sản phẩm|product line|扩大产品线。|Mở rộng dòng sản phẩm.
+爆品|sản phẩm chủ lực hot|hero product|打造爆品。|Tạo sản phẩm hot.
+复购|mua lặp lại|repeat purchase|好吃才有复购。|Ngon mới có người mua lại.
+口碑传播|truyền miệng|word-of-mouth marketing|靠口碑传播。|Dựa vào truyền miệng.
+保质期剩余|hạn dùng còn lại|remaining shelf life|到货时保质期剩余三分之二。|Khi hàng đến hạn dùng còn 2/3.
+三分之二|hai phần ba|two thirds|进口要求保质期剩三分之二。|Nhập khẩu yêu cầu hạn còn 2/3.
+生产批次|lô sản xuất|production batch|同一个生产批次。|Cùng một lô sản xuất.
+先到期先出|hết hạn trước xuất trước (FEFO)|first expired, first out|食品仓库先到期先出。|Kho thực phẩm hết hạn trước xuất trước.
+仓储温度|nhiệt độ kho|storage temperature|仓储温度二十五度以下。|Nhiệt độ kho dưới 25 độ.
+防潮防晒|chống ẩm chống nắng|keep dry and out of sun|运输要防潮防晒。|Vận chuyển phải chống ẩm chống nắng.
+胀袋|phồng túi|swollen package|胀袋说明变质了。|Phồng túi nghĩa là đã hỏng.
+漏气包装|bao bì xì hơi|leaking package|漏气包装要挑出来。|Bao bì xì hơi phải lựa ra.
+压坏|bị đè bẹp|crushed|运输时压坏了。|Bị đè bẹp khi vận chuyển.
+破损率|tỉ lệ hư hỏng|breakage rate|破损率要低于百分之一。|Tỉ lệ hư hỏng dưới 1%.
+客户退货|khách trả hàng|customer returns|处理客户退货。|Xử lý khách trả hàng.
+食品投诉|khiếu nại thực phẩm|food complaint|食品投诉要马上处理。|Khiếu nại thực phẩm phải xử lý ngay.
+吃出异物|ăn phải dị vật|find foreign matter|客户吃出异物。|Khách ăn phải dị vật.
+吃坏肚子|ăn bị đau bụng|get an upset stomach|有人说吃坏肚子。|Có người nói ăn bị đau bụng.
+产品责任险|bảo hiểm trách nhiệm sản phẩm|product liability insurance|买产品责任险。|Mua bảo hiểm trách nhiệm sản phẩm.
+批次追溯|truy xuất lô|batch traceability|根据批号做批次追溯。|Truy xuất lô theo số lô.
+下架处理|gỡ khỏi kệ|remove from shelves|问题产品下架处理。|Sản phẩm lỗi gỡ khỏi kệ.
+媒体曝光|bị báo chí phanh phui|media exposure|食品问题被媒体曝光。|Vấn đề thực phẩm bị báo chí đưa tin.
+品牌形象|hình ảnh thương hiệu|brand image|保护品牌形象。|Bảo vệ hình ảnh thương hiệu.
+虾农|người nuôi tôm|shrimp farmer|虾农卖给加工厂。|Người nuôi tôm bán cho nhà máy chế biến.
+养殖场|trại nuôi|farm (aquaculture)|巴沙鱼养殖场。|Trại nuôi cá basa.
+养殖|nuôi trồng|farming; breeding|湄公河三角洲养殖。|Nuôi trồng ở ĐBSCL.
+饲料|thức ăn chăn nuôi|feed|饲料价格涨了。|Giá thức ăn tăng.
+抗生素残留|dư lượng kháng sinh|antibiotic residue|检测抗生素残留。|Kiểm dư lượng kháng sinh.
+ASC认证|chứng nhận ASC|ASC certification|养殖场有ASC认证。|Trại nuôi có chứng nhận ASC.
+可持续捕捞|đánh bắt bền vững|sustainable fishing|MSC是可持续捕捞认证。|MSC là chứng nhận đánh bắt bền vững.
+农户|nông hộ|farmer household|从农户收购。|Thu mua từ nông hộ.
+合作社|hợp tác xã|cooperative|跟合作社签约。|Ký hợp đồng với hợp tác xã.
+订单农业|nông nghiệp theo đơn|contract farming|发展订单农业。|Phát triển nông nghiệp theo đơn.
+良好农业规范|thực hành nông nghiệp tốt (GAP)|GAP|越南有VietGAP。|VN có VietGAP.
+全球良好农业规范|GlobalGAP|GlobalGAP|出口欧洲要GlobalGAP。|Xuất châu Âu cần GlobalGAP.
+收获季节|mùa thu hoạch|harvest season|荔枝收获季节在六月。|Mùa thu hoạch vải tháng 6.
+产量预估|dự báo sản lượng|yield forecast|今年产量预估增加。|Dự báo sản lượng năm nay tăng.
+天气影响|ảnh hưởng thời tiết|weather impact|天气影响产量。|Thời tiết ảnh hưởng sản lượng.
+干旱|hạn hán|drought|干旱咖啡减产。|Hạn hán cà phê mất mùa.
+盐碱化|nhiễm mặn|salinization|湄公河三角洲盐碱化。|ĐBSCL bị nhiễm mặn.
+期货价格|giá kỳ hạn|futures price|咖啡期货价格涨了。|Giá cà phê kỳ hạn tăng.
+伦敦交易所|sàn London|London exchange|罗布斯塔看伦敦交易所。|Robusta theo sàn London.
+现货价格|giá giao ngay|spot price|今天的现货价格。|Giá giao ngay hôm nay.
+虾酱|mắm tôm|shrimp paste|虾酱配米线。|Mắm tôm ăn với bún.
+鱼酱|mắm cá|fermented fish|顺化鱼酱。|Mắm cá Huế.
+酸菜|dưa chua|pickled vegetables|酸菜配饭。|Dưa chua ăn với cơm.
+泡菜|kim chi; đồ muối|pickles|韩国泡菜。|Kim chi Hàn Quốc.
+腌菜|rau muối|salted vegetables|越南腌菜。|Dưa cải muối VN.
+豆豉|đậu xị|fermented black beans|豆豉蒸排骨。|Sườn hấp đậu xị.
+蚝油|dầu hào|oyster sauce|蚝油炒青菜。|Rau xào dầu hào.
+味精|bột ngọt|MSG|少放味精。|Cho ít bột ngọt.
+鸡精|hạt nêm gà|chicken bouillon|鸡精调味。|Nêm hạt nêm gà.
+汤底|nước dùng|soup base|火锅汤底。|Nước lẩu.
+酱汁包|gói sốt|sauce sachet|方便面里有酱汁包。|Trong mì gói có gói sốt.
+调料包|gói gia vị|seasoning packet|调料包另外放。|Gói gia vị để riêng.
+即食|ăn liền|ready-to-eat|即食燕窝。|Yến ăn liền.
+即饮|uống liền|ready-to-drink|即饮咖啡。|Cà phê uống liền.
+加热即食|hâm là ăn|heat and eat|加热即食米饭。|Cơm hâm là ăn.
+自热火锅|lẩu tự sôi|self-heating hotpot|自热火锅很方便。|Lẩu tự sôi rất tiện.
+代餐|thực phẩm thay bữa|meal replacement|代餐粉。|Bột thay bữa.
+蛋白粉|bột protein|protein powder|健身用蛋白粉。|Tập gym dùng bột protein.
+营养品|thực phẩm dinh dưỡng|nutritional products|老人营养品。|Thực phẩm dinh dưỡng người già.
+功能性食品|thực phẩm chức năng|functional food|功能性食品要注册。|TP chức năng phải đăng ký.
+不得宣称|không được tuyên bố|must not claim|食品不得宣称治病。|Thực phẩm không được tuyên bố chữa bệnh.
+广告法|luật quảng cáo|advertising law|遵守广告法。|Tuân thủ luật quảng cáo.
+夸大宣传|quảng cáo phóng đại|exaggerated advertising|禁止夸大宣传。|Cấm quảng cáo phóng đại.
+小卖部|quầy tạp hoá nhỏ|small shop; kiosk|工厂里有小卖部。|Trong nhà máy có quầy tạp hoá.
+自动售货机|máy bán hàng tự động|vending machine|放一台自动售货机。|Đặt một máy bán hàng tự động.
+食品摊|sạp đồ ăn|food stall|夜市的食品摊。|Sạp đồ ăn chợ đêm.
+早餐摊|hàng ăn sáng|breakfast stall|工厂门口的早餐摊。|Hàng ăn sáng trước cổng nhà máy.
+流动摊贩|gánh hàng rong|street vendor|越南流动摊贩很多。|Ở VN nhiều hàng rong.
+推车卖|bán bằng xe đẩy|sell from a cart|推车卖法棍面包。|Đẩy xe bán bánh mì.
+叫卖|rao bán|hawk|在街上叫卖。|Rao bán ngoài phố.
+摆摊|bày sạp|set up a stall|周末去摆摊。|Cuối tuần đi bày sạp.
+生意好|buôn bán tốt|business is good|今天生意好。|Hôm nay buôn may bán đắt.
+生意淡|buôn bán ế|business is slow|下雨生意淡。|Mưa buôn bán ế.
+卖完了|bán hết rồi|sold out|今天卖完了。|Hôm nay bán hết rồi.
+还剩一点|còn một chút|a little left|还剩一点，便宜卖。|Còn chút xíu, bán rẻ.
+收摊|dọn sạp|close the stall|晚上十点收摊。|10 giờ tối dọn sạp.
+本钱|vốn|capital|做小生意本钱不多。|Buôn nhỏ vốn không nhiều.
+赚头|tiền lời|profit (colloquial)|这个没什么赚头。|Cái này chẳng lời mấy.
+薄利多销走量|lãi mỏng bán nhiều|thin margins high volume|小摊靠薄利多销走量。|Sạp nhỏ dựa vào lãi mỏng bán nhiều.
+回本|hồi vốn|recover costs|三个月回本。|Ba tháng hồi vốn.
+电商卖食品|bán thực phẩm online|sell food online|电商卖食品要注意保质期。|Bán thực phẩm online phải chú ý hạn dùng.
+虾皮|Shopee|Shopee|在虾皮上开店。|Mở shop trên Shopee.
+来赞达|Lazada|Lazada|来赞达平台。|Sàn Lazada.
+TikTok商店|TikTok Shop|TikTok Shop|在TikTok商店直播卖货。|Livestream bán trên TikTok Shop.
+旗舰店|cửa hàng flagship|flagship store|开品牌旗舰店。|Mở cửa hàng flagship thương hiệu.
+店铺评分|điểm đánh giá shop|shop rating|店铺评分四点九。|Điểm shop 4,9.
+发货时效|thời gian gửi hàng|shipping time|发货时效二十四小时。|Gửi hàng trong 24 giờ.
+包邮门槛|ngưỡng miễn ship|free shipping threshold|包邮门槛二十万盾。|Ngưỡng miễn ship 200.000 đồng.
+秒杀|flash sale|flash sale|晚上八点秒杀。|8 giờ tối flash sale.
+双十一|ngày 11/11|Singles' Day (11.11)|双十一大促。|Khuyến mãi lớn 11/11.
+大促|đợt khuyến mãi lớn|big promotion|大促期间订单多。|Đợt khuyến mãi lớn đơn rất nhiều.
+满减|mua đủ giảm|spend-and-save discount|满二十万减两万。|Đủ 200k giảm 20k.
+领券|nhận voucher|claim coupon|先领券再下单。|Nhận voucher rồi đặt.
+晒单|khoe đơn (đăng ảnh)|share a purchase photo|晒单有奖。|Đăng ảnh đơn có thưởng.
+带货主播|người livestream bán hàng|selling streamer|找带货主播合作。|Hợp tác với streamer bán hàng.
+坑位费|phí slot livestream|slot fee|主播收坑位费。|Streamer thu phí slot.
+佣金比例|tỉ lệ hoa hồng|commission rate|佣金比例百分之二十。|Hoa hồng 20%.
+种草|gieo trồng nhu cầu (review rủ mua)|seeding (product recommendation)|博主种草推荐。|Blogger review rủ mua.
+食品安全承诺|cam kết ATTP|food safety commitment|签食品安全承诺书。|Ký cam kết ATTP.
+供应商资质|hồ sơ năng lực NCC|supplier credentials|超市审核供应商资质。|Siêu thị kiểm tra hồ sơ NCC.
+进场|vào siêu thị|get listed|产品进场要三个月。|Sản phẩm vào siêu thị mất ba tháng.
+进场费|phí vào siêu thị|listing fee|进场费很高。|Phí vào siêu thị rất cao.
+扣点|chiết khấu siêu thị trừ|retailer margin|超市扣点百分之二十五。|Siêu thị trừ 25%.
+对账周期|chu kỳ đối chiếu|reconciliation cycle|对账周期一个月。|Chu kỳ đối chiếu một tháng.
+补货单|phiếu bổ sung hàng|replenishment order|超市发补货单。|Siêu thị gửi phiếu bổ sung.
+缺货率|tỉ lệ thiếu hàng|out-of-stock rate|降低缺货率。|Giảm tỉ lệ thiếu hàng.
+送货预约|hẹn giờ giao hàng|delivery appointment|超市仓库要送货预约。|Kho siêu thị phải hẹn giờ giao.
+收货标准|tiêu chuẩn nhận hàng|receiving standard|超市收货标准很严。|Tiêu chuẩn nhận hàng siêu thị rất nghiêm.
+拒收原因|lý do từ chối|reason for rejection|写明拒收原因。|Ghi rõ lý do từ chối.
+退货率|tỉ lệ trả hàng|return rate|退货率太高。|Tỉ lệ trả hàng quá cao.
+理货员|nhân viên sắp xếp hàng|merchandiser (shelf)|理货员整理货架。|Nhân viên xếp hàng sắp kệ.
+价签|thẻ giá|price tag|价签要跟系统一致。|Thẻ giá phải khớp hệ thống.
+促销海报|poster khuyến mãi|promo poster|贴促销海报。|Dán poster khuyến mãi.
+地堆|ụ hàng dưới sàn|floor stack display|做个地堆。|Làm một ụ hàng dưới sàn.
+收银台旁|cạnh quầy thu ngân|next to checkout|口香糖放收银台旁。|Kẹo cao su để cạnh quầy thu ngân.
+冲动消费|mua sắm bốc đồng|impulse buying|收银台旁边是冲动消费。|Cạnh quầy thu ngân là mua bốc đồng.
+早餐奶|sữa bữa sáng|breakfast milk|学生喝早餐奶。|Học sinh uống sữa bữa sáng.
+麦片|ngũ cốc yến mạch|oatmeal|早上吃麦片。|Sáng ăn yến mạch.
+坚果|các loại hạt|nuts|每日坚果。|Hạt dinh dưỡng mỗi ngày.
+瓜子|hạt dưa|melon seeds|过年嗑瓜子。|Tết cắn hạt dưa.
+开心果|hạt dẻ cười|pistachio|开心果很贵。|Hạt dẻ cười rất đắt.
+夏威夷果|hạt mắc ca|macadamia|越南也种夏威夷果。|VN cũng trồng mắc ca.
+葡萄干|nho khô|raisins|葡萄干做面包。|Nho khô làm bánh mì.
+红枣|táo đỏ|red dates|红枣泡茶。|Táo đỏ pha trà.
+枸杞|kỷ tử|goji berries|枸杞很养生。|Kỷ tử rất bổ.
+银耳|nấm tuyết|white fungus|银耳汤。|Chè nấm tuyết.
+木耳|mộc nhĩ|wood ear fungus|木耳炒肉。|Mộc nhĩ xào thịt.
+香菇|nấm hương|shiitake|干香菇。|Nấm hương khô.
+腐竹|tàu hũ ky|dried tofu skin|腐竹炒肉。|Tàu hũ ky xào thịt.
+紫菜|rong biển tím|laver|紫菜蛋花汤。|Canh rong biển trứng.
+海带|rong biển kombu|kelp|海带汤。|Canh rong biển.
+绿豆|đậu xanh|mung beans|绿豆汤消暑。|Chè đậu xanh giải nhiệt.
+红豆|đậu đỏ|red beans|红豆冰。|Chè đậu đỏ đá.
+黑芝麻|vừng đen|black sesame|黑芝麻糊。|Chè vừng đen.
+冷冻肉|thịt đông lạnh|frozen meat|进口冷冻肉。|Thịt đông lạnh nhập khẩu.
+鸡爪|chân gà|chicken feet|鸡爪出口中国。|Chân gà xuất sang TQ.
+鸡翅|cánh gà|chicken wings|烤鸡翅。|Cánh gà nướng.
+鸡腿|đùi gà|chicken drumstick|炸鸡腿。|Đùi gà rán.
+五花肉|thịt ba chỉ|pork belly|五花肉烤着吃。|Ba chỉ nướng ăn.
+里脊|thăn|tenderloin|猪里脊。|Thăn heo.
+排骨价格|giá sườn|rib price|排骨价格涨了。|Giá sườn tăng.
+牛腩|nạm bò|beef brisket|牛腩炖萝卜。|Nạm bò hầm củ cải.
+屠宰场|lò mổ|slaughterhouse|屠宰场要检疫。|Lò mổ phải kiểm dịch.
+检疫章|dấu kiểm dịch|quarantine stamp|猪肉上有检疫章。|Thịt heo có dấu kiểm dịch.
+非洲猪瘟|dịch tả lợn châu Phi|African swine fever|非洲猪瘟影响猪价。|Dịch tả lợn châu Phi ảnh hưởng giá heo.
+禽流感|cúm gia cầm|avian flu|禽流感期间不能进口鸡。|Thời cúm gia cầm không nhập gà.
+疫情|dịch bệnh|epidemic|疫情影响出口。|Dịch bệnh ảnh hưởng xuất khẩu.
+活禽|gia cầm sống|live poultry|活禽市场关闭。|Chợ gia cầm sống đóng cửa.
+活海鲜|hải sản sống|live seafood|活海鲜空运到香港。|Hải sản sống bay đi Hồng Kông.
+活虾|tôm sống|live shrimp|活虾价格高。|Tôm sống giá cao.
+活鱼运输|vận chuyển cá sống|live fish transport|活鱼运输要充氧。|Chở cá sống phải bơm oxy.
+食品销售员|nhân viên bán thực phẩm|food sales staff|招聘食品销售员。|Tuyển nhân viên bán thực phẩm.
+食品经销商|nhà phân phối thực phẩm|food distributor|找胡志明市的食品经销商。|Tìm NPP thực phẩm ở TP.HCM.
+冷链配送|giao hàng chuỗi lạnh|cold chain delivery|冻品要冷链配送。|Hàng đông phải giao chuỗi lạnh.
+冷藏车|xe lạnh|refrigerated truck|冷藏车每天送货。|Xe lạnh giao hàng mỗi ngày.
+保温箱|thùng giữ nhiệt|insulated box|小件用保温箱。|Hàng nhỏ dùng thùng giữ nhiệt.
+冰袋|túi đá gel|ice pack|放冰袋保冷。|Bỏ túi đá giữ lạnh.
+干冰|đá khô|dry ice|冰淇淋用干冰。|Kem dùng đá khô.
+断链|đứt chuỗi lạnh|cold chain break|运输断链会变质。|Đứt chuỗi lạnh hàng sẽ hỏng.
+温度超标|nhiệt độ vượt mức|temperature excursion|到货温度超标。|Hàng tới nhiệt độ vượt mức.
+签收前检查|kiểm tra trước khi ký nhận|check before signing|签收前检查温度。|Kiểm nhiệt độ trước khi ký nhận.
+最后一公里|chặng cuối|last mile|最后一公里配送最贵。|Giao chặng cuối đắt nhất.
+当日达|giao trong ngày|same-day delivery|生鲜当日达。|Hàng tươi giao trong ngày.
+次日达|giao ngày hôm sau|next-day delivery|干货次日达。|Đồ khô giao ngày hôm sau.
+前置仓|kho trung chuyển gần khách|forward warehouse|在市区开前置仓。|Mở kho gần khách ở nội thành.
+社区团购|mua chung khu dân cư|community group buying|社区团购卖蔬菜。|Mua chung khu dân cư bán rau.
+团长|trưởng nhóm mua chung|group leader|团长负责收货。|Trưởng nhóm nhận hàng.
+自提点|điểm nhận hàng|pickup point|在小区设自提点。|Đặt điểm nhận hàng ở khu dân cư.
+中越贸易|thương mại Trung–Việt|China–Vietnam trade|中越贸易额每年增加。|Kim ngạch Trung–Việt tăng hằng năm.
+东盟|ASEAN|ASEAN|东盟自由贸易区。|Khu mậu dịch tự do ASEAN.
+自由贸易协定|hiệp định thương mại tự do|free trade agreement|越南签了很多自由贸易协定。|VN ký nhiều FTA.
+零关税|thuế suất 0%|zero tariff|东盟内部零关税。|Nội khối ASEAN thuế 0%.
+E表|C/O mẫu E|Form E|出口中国要E表。|Xuất TQ cần C/O form E.
+贸易壁垒|rào cản thương mại|trade barrier|技术性贸易壁垒。|Rào cản kỹ thuật thương mại.
+反倾销|chống bán phá giá|anti-dumping|巴沙鱼被征反倾销税。|Cá basa bị đánh thuế chống bán phá giá.
+配额|hạn ngạch|quota|大米出口配额。|Hạn ngạch xuất khẩu gạo.
+出口退税|hoàn thuế xuất khẩu|export tax rebate|申请出口退税。|Xin hoàn thuế xuất khẩu.
+外汇|ngoại tệ|foreign exchange|收外汇。|Thu ngoại tệ.
+结汇|kết hối|settle foreign exchange|收到美元去结汇。|Nhận USD đi kết hối.
+人民币结算|thanh toán bằng NDT|RMB settlement|边贸用人民币结算。|Tiểu ngạch thanh toán bằng NDT.
+信用保险|bảo hiểm tín dụng|credit insurance|买出口信用保险。|Mua bảo hiểm tín dụng xuất khẩu.
+买方违约|bên mua vi phạm|buyer default|担心买方违约。|Lo bên mua vi phạm.
+货到不付款|hàng đến không trả tiền|non-payment after delivery|货到不付款的风险。|Rủi ro hàng tới không trả tiền.
+弃货|bỏ hàng|abandon cargo|买家弃货了。|Bên mua bỏ hàng.
+转卖|bán lại|resell|弃货只能转卖。|Hàng bị bỏ chỉ có thể bán lại.
+滞港费|phí lưu container|demurrage|货在港口有滞港费。|Hàng nằm cảng bị phí lưu.
+冷柜电费|phí điện container lạnh|reefer plug-in fee|冷柜电费很贵。|Phí điện container lạnh rất đắt.
+货权|quyền sở hữu hàng|title to goods|提单代表货权。|Vận đơn đại diện quyền sở hữu hàng.
+放货|giao hàng (khi chưa thu tiền)|release cargo|没收款不能放货。|Chưa thu tiền không được giao hàng.
+电放|điện giao hàng (telex release)|telex release|付清后电放。|Trả đủ rồi điện giao hàng.
+正本提单|vận đơn gốc|original B/L|寄正本提单。|Gửi vận đơn gốc.
+副本|bản sao|copy|先发提单副本。|Gửi bản sao vận đơn trước.
+货代费用|phí forwarder|forwarder charges|货代费用清单。|Bảng phí forwarder.
+目的港费用|phí cảng đến|destination charges|目的港费用买方付。|Phí cảng đến bên mua trả.
