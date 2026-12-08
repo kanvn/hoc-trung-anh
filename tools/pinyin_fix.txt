@@ -1,0 +1,6 @@
+# Sửa pinyin khi máy đoán sai chữ đa âm: chữ Hán|pinyin đúng
+调湿|tiáoshī
+色差|sèchā
+色差值|sèchāzhí
+调胶|tiáojiāo
+调胶间|tiáojiāojiān

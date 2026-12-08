@@ -1,0 +1,501 @@
+# Dung môi · hoá chất — chữ Hán|nghĩa Việt|nghĩa Anh|câu ví dụ|dịch
+丙酮|axeton|acetone|丙酮挥发得很快。|Axeton bay hơi rất nhanh.
+丁酮|MEK (metyl etyl xeton)|methyl ethyl ketone (MEK)|处理剂里含有丁酮。|Chất xử lý có chứa MEK.
+甲苯|toluen|toluene|甲苯是限用溶剂。|Toluen là dung môi hạn chế.
+二甲苯|xylen|xylene|二甲苯的味道很刺鼻。|Xylen có mùi rất hắc.
+苯|benzen|benzene|苯是严禁使用的。|Benzen bị nghiêm cấm sử dụng.
+乙酸乙酯|etyl axetat|ethyl acetate|胶水用乙酸乙酯稀释。|Keo được pha loãng bằng etyl axetat.
+乙酸丁酯|butyl axetat|butyl acetate|油墨里有乙酸丁酯。|Trong mực in có butyl axetat.
+环己酮|xyclohexanon|cyclohexanone|环己酮用来溶解PVC。|Xyclohexanon dùng để hoà tan PVC.
+正己烷|n-hexan|n-hexane|正己烷对神经有害。|N-hexan có hại cho thần kinh.
+庚烷|heptan|heptane|清洗剂改用庚烷。|Chất tẩy rửa chuyển sang dùng heptan.
+异丙醇|cồn isopropyl (IPA)|isopropyl alcohol (IPA)|用异丙醇擦鞋面。|Dùng cồn IPA lau mũ giày.
+乙醇|etanol|ethanol|乙醇比较安全。|Etanol tương đối an toàn.
+甲醇|metanol|methanol|甲醇有毒，不能用。|Metanol độc, không được dùng.
+二氯甲烷|diclometan (DCM)|dichloromethane|二氯甲烷已经被禁用了。|Diclometan đã bị cấm dùng.
+三氯乙烯|tricloetylen|trichloroethylene|三氯乙烯不能出现在车间。|Tricloetylen không được xuất hiện trong xưởng.
+二甲基甲酰胺|DMF (dimetylformamit)|dimethylformamide (DMF)|PU革里可能有二甲基甲酰胺残留。|Da PU có thể còn tồn dư DMF.
+溶剂型|loại gốc dung môi|solvent-based|溶剂型胶要慢慢淘汰。|Keo gốc dung môi phải loại bỏ dần.
+水性|gốc nước|water-based|水性处理剂味道小。|Chất xử lý gốc nước ít mùi.
+稀释剂|chất pha loãng (thinner)|thinner|稀释剂不要加太多。|Đừng cho quá nhiều chất pha loãng.
+清洗剂|chất tẩy rửa|cleaning agent|清洗剂用完要盖好。|Dùng xong chất tẩy rửa phải đậy kín.
+脱脂剂|chất tẩy dầu mỡ|degreaser|皮料先用脱脂剂处理。|Da phải xử lý bằng chất tẩy dầu trước.
+固化剂|chất đóng rắn|hardener; curing agent|胶水和固化剂按比例混合。|Trộn keo và chất đóng rắn theo tỉ lệ.
+硬化剂|chất làm cứng|hardener|硬化剂加百分之五。|Thêm 5% chất làm cứng.
+架桥剂|chất khâu mạch (cross-linker)|crosslinker|胶水要加架桥剂。|Keo phải thêm chất khâu mạch.
+促进剂|chất xúc tiến|accelerator|橡胶里加了促进剂。|Trong cao su có thêm chất xúc tiến.
+催化剂|chất xúc tác|catalyst|催化剂要单独存放。|Chất xúc tác phải bảo quản riêng.
+抗氧化剂|chất chống oxy hoá|antioxidant|加抗氧化剂防止黄变。|Thêm chất chống oxy hoá để chống ố vàng.
+增塑剂|chất hoá dẻo|plasticizer|增塑剂会迁移出来。|Chất hoá dẻo sẽ thôi ra ngoài.
+发泡剂|chất tạo bọt|foaming agent|EVA里有发泡剂。|EVA có chất tạo bọt.
+脱模剂|chất chống dính khuôn|mold release agent|脱模剂喷太多会影响粘合。|Phun quá nhiều chất chống dính khuôn sẽ ảnh hưởng độ dán.
+防水剂|chất chống thấm|water repellent|面料喷了防水剂。|Vải đã được phun chất chống thấm.
+柔软剂|chất làm mềm|softener|洗水时加柔软剂。|Khi giặt thêm chất làm mềm.
+染料|thuốc nhuộm|dye|染料要有检测报告。|Thuốc nhuộm phải có báo cáo kiểm nghiệm.
+颜料|bột màu (pigment)|pigment|颜料分散不均匀。|Bột màu phân tán không đều.
+色浆|màu sệt (paste)|color paste|调色用色浆。|Pha màu dùng màu sệt.
+油墨|mực in|ink|丝印油墨干得太慢。|Mực in lụa khô quá chậm.
+油漆|sơn|paint|鞋跟要喷油漆。|Gót giày phải phun sơn.
+光油|dầu bóng (vecni)|varnish|最后喷一层光油。|Cuối cùng phun một lớp dầu bóng.
+树脂|nhựa (resin)|resin|这款胶是聚氨酯树脂。|Loại keo này là nhựa polyurethane.
+聚氨酯|polyurethane (PU)|polyurethane|聚氨酯胶粘力很强。|Keo PU bám dính rất mạnh.
+氯丁胶|keo chloroprene (keo vàng)|neoprene adhesive|氯丁胶要通风使用。|Keo chloroprene phải dùng nơi thông gió.
+环氧树脂|nhựa epoxy|epoxy resin|环氧树脂要两组份混合。|Nhựa epoxy phải trộn hai thành phần.
+硅胶|silicone|silicone|硅胶模具耐高温。|Khuôn silicone chịu nhiệt cao.
+滑石粉|bột talc|talc powder|大底脱模用滑石粉。|Tháo khuôn đế dùng bột talc.
+碳酸钙|canxi cacbonat|calcium carbonate|填料用碳酸钙。|Chất độn dùng canxi cacbonat.
+炭黑|muội than (carbon black)|carbon black|橡胶里加炭黑增加耐磨。|Thêm muội than vào cao su để tăng chịu mài mòn.
+硫磺|lưu huỳnh|sulfur|橡胶硫化要用硫磺。|Lưu hoá cao su phải dùng lưu huỳnh.
+硫化|lưu hoá|vulcanization|硫化温度一百六十度。|Nhiệt độ lưu hoá 160 độ.
+酸|axit|acid|酸要放在耐腐蚀的柜子里。|Axit phải để trong tủ chống ăn mòn.
+碱|bazơ, kiềm|alkali; base|碱性溶液会伤皮肤。|Dung dịch kiềm sẽ làm hại da.
+盐酸|axit clohiđric|hydrochloric acid|盐酸挥发性很强。|Axit clohiđric bay hơi rất mạnh.
+硫酸|axit sunfuric|sulfuric acid|硫酸要小心稀释。|Axit sunfuric phải pha loãng cẩn thận.
+氢氧化钠|natri hiđroxit (xút)|sodium hydroxide|氢氧化钠会烧伤皮肤。|Xút sẽ làm bỏng da.
+双氧水|nước oxy già|hydrogen peroxide|漂白用双氧水。|Tẩy trắng dùng nước oxy già.
+漂白剂|chất tẩy trắng|bleach|漂白剂不能跟酸混合。|Chất tẩy trắng không được trộn với axit.
+氨水|nước amoniac|ammonia solution|氨水味道很冲。|Nước amoniac mùi rất nồng.
+甲醛释放|giải phóng formaldehyde|formaldehyde release|胶水的甲醛释放量要测。|Phải đo lượng formaldehyde giải phóng từ keo.
+氯化物|hợp chất clorua|chlorides|水里的氯化物偏高。|Clorua trong nước hơi cao.
+有机溶剂|dung môi hữu cơ|organic solvent|有机溶剂都是易燃的。|Dung môi hữu cơ đều dễ cháy.
+无机|vô cơ|inorganic|这是无机颜料。|Đây là bột màu vô cơ.
+化学名称|tên hoá học|chemical name|写清楚化学名称。|Ghi rõ tên hoá học.
+化学式|công thức hoá học|chemical formula|丙酮的化学式是什么？|Công thức hoá học của axeton là gì?
+化学文摘号|số CAS|CAS number|每种成分都要有化学文摘号。|Mỗi thành phần đều phải có số CAS.
+成分|thành phần|ingredient; composition|供应商不肯提供成分。|Nhà cung cấp không chịu cung cấp thành phần.
+配方|công thức pha chế|formulation; recipe|配方是保密的。|Công thức pha chế được giữ bí mật.
+浓度|nồng độ|concentration|浓度不能超过百分之十。|Nồng độ không được vượt 10%.
+纯度|độ tinh khiết|purity|这瓶丙酮纯度百分之九十九。|Chai axeton này độ tinh khiết 99%.
+固含量|hàm lượng rắn|solid content|胶水的固含量是百分之二十。|Hàm lượng rắn của keo là 20%.
+黏度|độ nhớt|viscosity|天气冷黏度会变高。|Trời lạnh độ nhớt sẽ tăng.
+比重|tỉ trọng|specific gravity|测一下溶液的比重。|Đo tỉ trọng của dung dịch.
+沸点|điểm sôi|boiling point|丙酮的沸点很低。|Điểm sôi của axeton rất thấp.
+闪点|điểm chớp cháy|flash point|闪点低于二十三度是易燃液体。|Điểm chớp cháy dưới 23 độ là chất lỏng dễ cháy.
+燃点|điểm bắt cháy|ignition point|远离燃点以上的热源。|Tránh xa nguồn nhiệt cao hơn điểm bắt cháy.
+挥发|bay hơi|volatilize; evaporate|溶剂挥发后会有气味。|Dung môi bay hơi sẽ có mùi.
+挥发性|tính bay hơi|volatility|挥发性越高越危险。|Tính bay hơi càng cao càng nguy hiểm.
+蒸气|hơi (bốc lên)|vapor|溶剂蒸气比空气重。|Hơi dung môi nặng hơn không khí.
+气味|mùi|smell; odor|车间的气味太大。|Mùi trong xưởng quá nặng.
+刺鼻|hắc mũi|pungent|这个味道很刺鼻。|Mùi này rất hắc.
+溶解|hoà tan|dissolve|这种胶不溶解于水。|Loại keo này không tan trong nước.
+混合|trộn, pha trộn|mix|两种溶剂不能混合。|Hai loại dung môi không được trộn.
+稀释|pha loãng|dilute|按一比三稀释。|Pha loãng theo tỉ lệ 1:3.
+搅拌|khuấy|stir|使用前要搅拌均匀。|Trước khi dùng phải khuấy đều.
+比例|tỉ lệ|ratio; proportion|混合比例是十比一。|Tỉ lệ trộn là 10:1.
+用量|lượng dùng|dosage; consumption|每双鞋的胶水用量是多少？|Lượng keo dùng cho mỗi đôi giày là bao nhiêu?
+开桶|mở thùng|open the drum|开桶后要写日期。|Mở thùng xong phải ghi ngày.
+密封|đậy kín, niêm kín|seal; airtight|用完要密封。|Dùng xong phải đậy kín.
+倒出|rót ra|pour out|倒出来的胶不能倒回去。|Keo đã rót ra không được đổ ngược vào.
+分装|chiết ra (bình nhỏ)|repackage; decant|溶剂分装到小瓶里。|Chiết dung môi ra bình nhỏ.
+分装瓶|bình chiết|dispensing bottle|分装瓶也要贴标签。|Bình chiết cũng phải dán nhãn.
+原装|nguyên đai nguyên kiện|original packaging|化学品要用原装桶。|Hoá chất phải dùng thùng nguyên bản.
+桶|thùng|drum; barrel|一桶胶水二十公斤。|Một thùng keo 20 kg.
+罐|lon, bình|can|一罐处理剂。|Một lon chất xử lý.
+瓶|chai|bottle|这瓶溶剂快用完了。|Chai dung môi này sắp hết.
+升|lít|liter|每天用掉五升丙酮。|Mỗi ngày dùng hết 5 lít axeton.
+毫升|mi-li-lít|milliliter|加二十毫升固化剂。|Thêm 20 ml chất đóng rắn.
+克|gam|gram|称十克样品。|Cân 10 gam mẫu.
+化学品仓库|kho hoá chất|chemical warehouse|化学品仓库要专人管理。|Kho hoá chất phải có người chuyên trách.
+化学品柜|tủ hoá chất|chemical cabinet|易燃品放在防爆化学品柜里。|Chất dễ cháy để trong tủ hoá chất chống cháy nổ.
+防爆|chống cháy nổ|explosion-proof|仓库的灯要防爆。|Đèn trong kho phải loại chống cháy nổ.
+防火|phòng cháy|fire prevention|化学品区要做好防火。|Khu hoá chất phải làm tốt công tác phòng cháy.
+易燃|dễ cháy|flammable|丙酮是易燃液体。|Axeton là chất lỏng dễ cháy.
+易燃品|hàng dễ cháy|flammable goods|易燃品远离电源。|Hàng dễ cháy để xa nguồn điện.
+易爆|dễ nổ|explosive|这种气体易爆。|Loại khí này dễ nổ.
+有毒|có độc|toxic|这个溶剂有毒。|Dung môi này có độc.
+剧毒|cực độc|highly toxic|剧毒品要双人双锁。|Chất cực độc phải hai người hai khoá.
+腐蚀性|tính ăn mòn|corrosive|强酸有腐蚀性。|Axit mạnh có tính ăn mòn.
+刺激性|tính kích ứng|irritant|对眼睛有刺激性。|Có tính kích ứng với mắt.
+致癌|gây ung thư|carcinogenic|苯是致癌物质。|Benzen là chất gây ung thư.
+过敏|dị ứng|allergy|有的人对胶水过敏。|Có người bị dị ứng với keo.
+中毒|ngộ độc|poisoning|吸入太多会中毒。|Hít vào quá nhiều sẽ bị ngộ độc.
+吸入|hít vào|inhale|避免吸入蒸气。|Tránh hít phải hơi.
+接触|tiếp xúc|contact|避免皮肤接触。|Tránh tiếp xúc với da.
+误食|nuốt phải|ingestion|误食要马上就医。|Nuốt phải phải đi khám ngay.
+溅到|bắn vào|splash onto|溶剂溅到眼睛里了。|Dung môi bắn vào mắt rồi.
+冲洗|rửa xối|rinse; flush|用清水冲洗十五分钟。|Rửa bằng nước sạch 15 phút.
+急救|sơ cứu|first aid|车间要有急救箱。|Xưởng phải có hộp sơ cứu.
+急救箱|hộp sơ cứu|first aid kit|急救箱里的药要定期换。|Thuốc trong hộp sơ cứu phải thay định kỳ.
+就医|đi khám bác sĩ|seek medical attention|情况严重要立刻就医。|Tình trạng nặng phải đi khám ngay.
+防护|bảo hộ|protection|做好个人防护。|Làm tốt công tác bảo hộ cá nhân.
+个人防护用品|đồ bảo hộ cá nhân (PPE)|personal protective equipment|上岗前穿好个人防护用品。|Trước khi làm việc phải mặc đồ bảo hộ cá nhân.
+口罩|khẩu trang|mask|普通口罩挡不住溶剂。|Khẩu trang thường không chặn được dung môi.
+防毒面具|mặt nạ phòng độc|respirator; gas mask|调胶要戴防毒面具。|Pha keo phải đeo mặt nạ phòng độc.
+活性炭|than hoạt tính|activated carbon|面具的活性炭要定期换。|Than hoạt tính của mặt nạ phải thay định kỳ.
+耐化学手套|găng tay chống hoá chất|chemical-resistant gloves|戴耐化学手套操作。|Thao tác phải đeo găng tay chống hoá chất.
+丁腈手套|găng tay nitrile|nitrile gloves|丁腈手套耐溶剂。|Găng tay nitrile chịu được dung môi.
+防护服|quần áo bảo hộ|protective clothing|穿上防护服再进去。|Mặc quần áo bảo hộ rồi mới vào.
+围裙|tạp dề|apron|刷胶工要穿围裙。|Công nhân quét keo phải mặc tạp dề.
+排风|hút gió, thải khí|exhaust ventilation|刷胶台要有排风。|Bàn quét keo phải có hút gió.
+抽风机|quạt hút|exhaust fan|抽风机坏了要马上修。|Quạt hút hỏng phải sửa ngay.
+废气|khí thải|exhaust gas|废气要经过处理再排放。|Khí thải phải được xử lý rồi mới thải ra.
+废气处理|xử lý khí thải|waste gas treatment|工厂装了废气处理设备。|Nhà máy đã lắp thiết bị xử lý khí thải.
+浓度检测|đo nồng độ|concentration monitoring|每季度做一次空气浓度检测。|Mỗi quý đo nồng độ trong không khí một lần.
+职业病|bệnh nghề nghiệp|occupational disease|长期接触溶剂会得职业病。|Tiếp xúc lâu với dung môi sẽ mắc bệnh nghề nghiệp.
+体检|khám sức khoẻ|health check|接触化学品的员工每年体检。|Nhân viên tiếp xúc hoá chất khám sức khoẻ hằng năm.
+泄漏|rò rỉ|leak; spill|化学品泄漏要马上处理。|Hoá chất rò rỉ phải xử lý ngay.
+溢出|tràn ra|overflow; spill|桶装太满会溢出。|Đổ thùng quá đầy sẽ tràn ra.
+吸附棉|bông thấm hút hoá chất|absorbent pad|用吸附棉吸干泄漏的溶剂。|Dùng bông thấm hút hết dung môi bị rò.
+应急|ứng phó khẩn cấp|emergency response|做好应急准备。|Chuẩn bị tốt công tác ứng phó khẩn cấp.
+应急预案|phương án ứng phó khẩn cấp|emergency plan|每年演练应急预案。|Mỗi năm diễn tập phương án ứng phó khẩn cấp.
+演练|diễn tập|drill|下个月做消防演练。|Tháng sau diễn tập phòng cháy chữa cháy.
+灭火器|bình chữa cháy|fire extinguisher|灭火器要每月检查。|Bình chữa cháy phải kiểm tra hằng tháng.
+干粉灭火器|bình chữa cháy bột|dry powder extinguisher|溶剂着火用干粉灭火器。|Dung môi cháy dùng bình bột.
+消防栓|trụ cứu hoả|fire hydrant|消防栓前面不能堆东西。|Trước trụ cứu hoả không được chất đồ.
+着火|bốc cháy|catch fire|溶剂着火了，快跑！|Dung môi bốc cháy rồi, chạy mau!
+明火|lửa trần|open flame|仓库严禁明火。|Kho nghiêm cấm lửa trần.
+禁止吸烟|cấm hút thuốc|no smoking|这里禁止吸烟。|Ở đây cấm hút thuốc.
+静电接地|tiếp địa chống tĩnh điện|static grounding|倒溶剂时桶要静电接地。|Khi rót dung môi thùng phải tiếp địa chống tĩnh điện.
+火花|tia lửa|spark|一点火花就可能爆炸。|Một tia lửa cũng có thể gây nổ.
+温度过高|nhiệt độ quá cao|overheating|仓库温度过高要开风扇。|Kho nhiệt độ quá cao phải bật quạt.
+阴凉|mát mẻ, râm mát|cool and shaded|化学品存放在阴凉处。|Hoá chất bảo quản ở nơi râm mát.
+避光|tránh ánh sáng|keep away from light|这种试剂要避光保存。|Thuốc thử này phải bảo quản tránh ánh sáng.
+干燥|khô ráo|dry|放在干燥通风的地方。|Để ở nơi khô ráo thoáng gió.
+二次容器|thùng chứa phụ (chống tràn)|secondary containment|桶下面要放二次容器。|Dưới thùng phải đặt khay chống tràn.
+防漏托盘|khay chống tràn|spill pallet|化学桶放在防漏托盘上。|Thùng hoá chất đặt trên khay chống tràn.
+隔离存放|bảo quản tách riêng|segregated storage|酸和碱要隔离存放。|Axit và kiềm phải bảo quản tách riêng.
+相容性|tính tương thích|compatibility|存放前看化学品的相容性。|Trước khi bảo quản phải xem tính tương thích của hoá chất.
+不相容|không tương thích|incompatible|氧化剂和易燃品不相容。|Chất oxy hoá và chất dễ cháy không tương thích.
+氧化剂|chất oxy hoá|oxidizer|氧化剂要单独放。|Chất oxy hoá phải để riêng.
+危险标志|ký hiệu nguy hiểm|hazard symbol|桶上要有危险标志。|Trên thùng phải có ký hiệu nguy hiểm.
+象形图|hình đồ cảnh báo (GHS)|pictogram|标签上有三个象形图。|Trên nhãn có ba hình đồ cảnh báo.
+警示语|từ cảnh báo|signal word|警示语是"危险"。|Từ cảnh báo là "Nguy hiểm".
+危险说明|câu cảnh báo nguy hại|hazard statement|看一下危险说明。|Xem câu cảnh báo nguy hại.
+防范说明|câu phòng ngừa|precautionary statement|按防范说明操作。|Thao tác theo câu phòng ngừa.
+全球统一制度|hệ thống GHS|GHS|标签要符合全球统一制度。|Nhãn phải phù hợp hệ thống GHS.
+化学品标签|nhãn hoá chất|chemical label|化学品标签不能撕掉。|Không được xé nhãn hoá chất.
+中文标签|nhãn tiếng Trung|Chinese label|进口化学品要有中文标签。|Hoá chất nhập khẩu phải có nhãn tiếng Trung.
+越南文标签|nhãn tiếng Việt|Vietnamese label|发给工人的要贴越南文标签。|Hoá chất phát cho công nhân phải dán nhãn tiếng Việt.
+化学品清单|danh mục hoá chất|chemical inventory|每月更新化学品清单。|Mỗi tháng cập nhật danh mục hoá chất.
+领用|lĩnh, nhận sử dụng|requisition|化学品领用要登记。|Lĩnh hoá chất phải ghi sổ.
+领用记录|sổ lĩnh dùng|requisition record|看一下领用记录。|Xem sổ lĩnh dùng.
+库存|tồn kho|inventory; stock|溶剂库存还有多少？|Dung môi tồn kho còn bao nhiêu?
+先进先出|nhập trước xuất trước (FIFO)|first in first out|化学品按先进先出使用。|Hoá chất dùng theo nguyên tắc nhập trước xuất trước.
+保质期|hạn sử dụng|shelf life|胶水保质期六个月。|Hạn sử dụng của keo là sáu tháng.
+生产日期|ngày sản xuất|production date|桶上找不到生产日期。|Trên thùng không tìm thấy ngày sản xuất.
+过期品|hàng hết hạn|expired goods|过期品不能再用。|Hàng hết hạn không được dùng nữa.
+空桶|thùng rỗng|empty drum|空桶要回收。|Thùng rỗng phải thu hồi.
+回收|thu hồi, tái chế|recycle; recover|溶剂可以回收再用吗？|Dung môi có thể thu hồi dùng lại không?
+危险废物|chất thải nguy hại|hazardous waste|废胶桶属于危险废物。|Thùng keo thải là chất thải nguy hại.
+废物处理|xử lý chất thải|waste disposal|找有资质的公司做废物处理。|Tìm công ty có giấy phép xử lý chất thải.
+转移联单|chứng từ chuyển giao chất thải|waste manifest|危险废物要有转移联单。|Chất thải nguy hại phải có chứng từ chuyển giao.
+废水|nước thải|wastewater|废水要达标才能排。|Nước thải phải đạt chuẩn mới được thải.
+污水处理|xử lý nước thải|sewage treatment|工厂有污水处理站。|Nhà máy có trạm xử lý nước thải.
+排放|xả thải|discharge|排放标准越来越严。|Tiêu chuẩn xả thải ngày càng chặt.
+环保|bảo vệ môi trường|environmental protection|环保部门来检查了。|Cơ quan môi trường đến kiểm tra.
+环评|đánh giá tác động môi trường|environmental impact assessment|新厂要做环评。|Nhà máy mới phải làm đánh giá tác động môi trường.
+污染|ô nhiễm|pollution|溶剂会污染地下水。|Dung môi sẽ làm ô nhiễm nước ngầm.
+土壤|đất|soil|泄漏会污染土壤。|Rò rỉ sẽ làm ô nhiễm đất.
+地下水|nước ngầm|groundwater|地下水检测合格。|Kiểm tra nước ngầm đạt.
+刷胶|quét keo|apply glue|刷胶要均匀。|Quét keo phải đều.
+刷处理剂|quét chất xử lý|apply primer|大底先刷处理剂。|Đế ngoài phải quét chất xử lý trước.
+喷胶|phun keo|spray glue|这个工序改成喷胶。|Công đoạn này đổi sang phun keo.
+点胶|chấm keo|dispense glue (dot)|配件位置要点胶。|Vị trí phụ kiện phải chấm keo.
+上胶|bôi keo|glue application|上胶范围要画线。|Phạm vi bôi keo phải kẻ vạch.
+胶膜|màng keo|adhesive film|热压胶膜贴在鞋面上。|Màng keo ép nhiệt dán lên mũ giày.
+胶量|lượng keo|amount of glue|胶量太少会开胶。|Lượng keo quá ít sẽ bị bong.
+涂布量|lượng phủ|coating weight|每平方米的涂布量是多少？|Lượng phủ mỗi mét vuông là bao nhiêu?
+干燥时间|thời gian khô|drying time|处理剂的干燥时间是五分钟。|Thời gian khô của chất xử lý là năm phút.
+开放时间|thời gian mở (keo)|open time|胶水开放时间不能太长。|Thời gian mở của keo không được quá dài.
+烘干|sấy khô|oven-dry|刷完胶进烘干线。|Quét keo xong vào chuyền sấy.
+烘干温度|nhiệt độ sấy|drying temperature|烘干温度设定五十五度。|Nhiệt độ sấy cài 55 độ.
+贴合|dán ghép|bonding; laminating|鞋面和大底贴合。|Dán ghép mũ giày với đế.
+打磨|mài nhám|buffing; roughing|大底要先打磨。|Đế ngoài phải mài nhám trước.
+磨粗|mài thô|roughing|鞋面底部要磨粗。|Phần đáy mũ giày phải mài thô.
+清洁|làm sạch|clean|打磨后用溶剂清洁。|Mài xong dùng dung môi làm sạch.
+擦拭|lau chùi|wipe|用布擦拭表面。|Dùng vải lau bề mặt.
+照射|chiếu (đèn UV)|irradiate|处理剂要UV照射。|Chất xử lý phải chiếu UV.
+紫外线|tia cực tím (UV)|ultraviolet (UV)|紫外线处理剂。|Chất xử lý dùng tia UV.
+等离子|plasma|plasma|有的工厂用等离子处理代替处理剂。|Có nhà máy dùng xử lý plasma thay cho chất xử lý.
+胶桶|thùng keo|glue bucket|胶桶不用要盖好。|Thùng keo không dùng phải đậy kín.
+胶刷|cọ quét keo|glue brush|胶刷用完要泡在溶剂里。|Cọ quét keo dùng xong phải ngâm trong dung môi.
+胶罐|lọ keo|glue pot|每个工位的胶罐要标名称。|Lọ keo ở mỗi vị trí phải ghi tên.
+调胶|pha keo|mix glue|调胶要在通风的地方。|Pha keo phải ở nơi thông gió.
+调胶间|phòng pha keo|glue mixing room|调胶间要装排风扇。|Phòng pha keo phải lắp quạt hút.
+配胶|phối keo|prepare adhesive|配胶比例写在墙上。|Tỉ lệ phối keo ghi trên tường.
+现配现用|pha đến đâu dùng đến đó|mix and use immediately|加了固化剂的胶要现配现用。|Keo đã thêm chất đóng rắn phải pha đến đâu dùng đến đó.
+使用期限|thời hạn sử dụng (sau pha)|pot life|混合后使用期限是四小时。|Thời hạn sử dụng sau khi trộn là bốn giờ.
+结块|vón cục|lumping; caking|胶水结块了不能用。|Keo bị vón cục không dùng được.
+分层|phân lớp|separation; layering|放久了会分层。|Để lâu sẽ bị phân lớp.
+沉淀|lắng cặn|sediment|桶底有沉淀。|Đáy thùng có cặn lắng.
+变质|biến chất|deteriorate|胶水已经变质了。|Keo đã bị biến chất.
+发白|bị trắng (keo/sơn)|blushing; whitening|湿度太高胶面会发白。|Độ ẩm quá cao mặt keo sẽ bị trắng.
+起泡|phồng rộp|blistering|油漆起泡了。|Sơn bị phồng rộp.
+龟裂|nứt chân chim|cracking (crazing)|涂层出现龟裂。|Lớp phủ xuất hiện nứt chân chim.
+发粘|dính tay|tacky; sticky|表面还发粘。|Bề mặt vẫn còn dính tay.
+残留|tồn dư|residue|溶剂残留太高。|Dung môi tồn dư quá cao.
+残胶|keo thừa|glue residue|擦掉鞋面上的残胶。|Lau sạch keo thừa trên mũ giày.
+去胶|tẩy keo|glue removal|用去胶剂清理溢胶。|Dùng chất tẩy keo xử lý keo lem.
+去污|tẩy bẩn|stain removal|去污剂会伤到皮料。|Chất tẩy bẩn sẽ làm hại da.
+白胶|keo sữa (PVA)|white glue (PVA)|纸盒用白胶。|Hộp giấy dùng keo sữa.
+黄胶|keo vàng|yellow glue (neoprene)|黄胶味道很大。|Keo vàng mùi rất nặng.
+万能胶|keo đa năng|contact cement|万能胶不能用在大货上。|Keo đa năng không được dùng cho hàng đại trà.
+快干胶|keo khô nhanh (keo 502)|instant glue|修补用快干胶。|Sửa chữa dùng keo khô nhanh.
+双面胶|băng keo hai mặt|double-sided tape|鞋垫用双面胶固定。|Lót giày cố định bằng băng keo hai mặt.
+喷枪|súng phun|spray gun|喷枪要每天清洗。|Súng phun phải rửa mỗi ngày.
+喷漆房|phòng sơn|spray booth|喷漆房要水帘。|Phòng sơn phải có màn nước.
+水帘|màn nước (hút sơn)|water curtain|水帘柜吸走漆雾。|Tủ màn nước hút bụi sơn.
+漆雾|bụi sơn|paint mist|漆雾对呼吸道不好。|Bụi sơn không tốt cho đường hô hấp.
+丝印|in lụa|screen printing|商标用丝印。|Logo in bằng in lụa.
+移印|in tampon (pad printing)|pad printing|鞋跟的字用移印。|Chữ trên gót giày dùng in tampon.
+热转印|in chuyển nhiệt|heat transfer printing|鞋舌商标是热转印的。|Logo lưỡi gà là in chuyển nhiệt.
+网版|khuôn lụa|screen|网版用完要洗干净。|Khuôn lụa dùng xong phải rửa sạch.
+洗网水|nước rửa khuôn lụa|screen wash|洗网水也是溶剂。|Nước rửa khuôn cũng là dung môi.
+固色剂|chất cầm màu|color fixing agent|加固色剂提高色牢度。|Thêm chất cầm màu để tăng độ bền màu.
+皮革化料|hoá chất thuộc da|leather chemicals|皮革化料要符合限用要求。|Hoá chất thuộc da phải đáp ứng yêu cầu hạn chế.
+鞣制|thuộc da|tanning|这是铬鞣制的皮。|Đây là da thuộc crom.
+铬鞣|thuộc crom|chrome tanning|铬鞣皮要测六价铬。|Da thuộc crom phải test crom hoá trị 6.
+植鞣|thuộc thực vật|vegetable tanning|植鞣皮颜色比较自然。|Da thuộc thực vật màu khá tự nhiên.
+加脂剂|chất ăn dầu (fatliquor)|fatliquor|加脂剂让皮料变软。|Chất ăn dầu làm da mềm ra.
+涂饰|hoàn thiện bề mặt da|finishing|皮料涂饰不均匀。|Lớp hoàn thiện da không đều.
+助剂|chất trợ (auxiliary)|auxiliary|染色助剂要报备。|Chất trợ nhuộm phải khai báo.
+表面活性剂|chất hoạt động bề mặt|surfactant|洗涤剂里有表面活性剂。|Chất tẩy rửa có chất hoạt động bề mặt.
+乳化剂|chất nhũ hoá|emulsifier|乳化剂不能含壬基酚。|Chất nhũ hoá không được chứa nonylphenol.
+分散剂|chất phân tán|dispersant|加分散剂让颜料均匀。|Thêm chất phân tán để bột màu đều.
+消泡剂|chất khử bọt|defoamer|水性胶要加消泡剂。|Keo gốc nước phải thêm chất khử bọt.
+防腐剂|chất bảo quản|preservative|水性产品里有防腐剂。|Sản phẩm gốc nước có chất bảo quản.
+杀菌剂|chất diệt khuẩn|biocide|鞋垫的杀菌剂要注册。|Chất diệt khuẩn trong lót giày phải đăng ký.
+抗菌|kháng khuẩn|antibacterial|抗菌鞋垫要测效果。|Lót giày kháng khuẩn phải test hiệu quả.
+防霉剂|chất chống mốc|anti-mold agent|皮料加了防霉剂。|Da đã thêm chất chống mốc.
+阻燃剂|chất chống cháy|flame retardant|有些阻燃剂被禁用。|Một số chất chống cháy bị cấm.
+紫外线吸收剂|chất hấp thụ UV|UV absorber|加紫外线吸收剂防黄变。|Thêm chất hấp thụ UV để chống ố vàng.
+光稳定剂|chất ổn định ánh sáng|light stabilizer|白色大底要加光稳定剂。|Đế trắng phải thêm chất ổn định ánh sáng.
+硫化剂|chất lưu hoá|vulcanizing agent|硫化剂的用量要准。|Lượng chất lưu hoá phải chính xác.
+交联剂|chất liên kết ngang|crosslinking agent|EVA发泡用交联剂。|Tạo bọt EVA dùng chất liên kết ngang.
+填充剂|chất độn|filler|填充剂加太多会变脆。|Thêm quá nhiều chất độn sẽ bị giòn.
+增稠剂|chất làm đặc|thickener|加点增稠剂。|Thêm chút chất làm đặc.
+偶联剂|chất ghép nối (coupling agent)|coupling agent|胶水里加偶联剂提高粘合力。|Thêm chất ghép nối vào keo để tăng lực dán.
+助燃|hỗ trợ cháy|combustion-supporting|氧气会助燃。|Oxy giúp quá trình cháy.
+自燃|tự bốc cháy|spontaneous combustion|沾了溶剂的抹布可能自燃。|Giẻ dính dung môi có thể tự bốc cháy.
+抹布|giẻ lau|rag|用过的抹布放在铁桶里。|Giẻ đã dùng bỏ vào thùng sắt.
+铁桶|thùng sắt|metal bin|铁桶要带盖子。|Thùng sắt phải có nắp.
+防火柜|tủ chống cháy|fireproof cabinet|防火柜门要关好。|Cửa tủ chống cháy phải đóng kỹ.
+最大存放量|lượng chứa tối đa|maximum storage quantity|车间里溶剂不能超过最大存放量。|Dung môi trong xưởng không được vượt lượng chứa tối đa.
+当班用量|lượng dùng trong ca|per-shift quantity|车间只放当班用量。|Trong xưởng chỉ để lượng dùng trong ca.
+交接班|giao ca|shift handover|交接班时清点化学品。|Khi giao ca phải kiểm đếm hoá chất.
+清点|kiểm đếm|count; check stock|每天下班清点桶数。|Cuối ngày kiểm đếm số thùng.
+登记|ghi sổ, đăng ký|register; log|领用要登记数量。|Lĩnh dùng phải ghi sổ số lượng.
+台账|sổ theo dõi|ledger; register|化学品台账要每月更新。|Sổ theo dõi hoá chất phải cập nhật hằng tháng.
+专人|người chuyên trách|designated person|化学品由专人发放。|Hoá chất do người chuyên trách cấp phát.
+上锁|khoá lại|lock|化学品柜下班要上锁。|Tủ hoá chất cuối ngày phải khoá.
+钥匙|chìa khoá|key|钥匙由主管保管。|Chìa khoá do trưởng bộ phận giữ.
+巡查|đi tuần kiểm tra|patrol; inspection round|安全员每天巡查化学品区。|Nhân viên an toàn đi tuần khu hoá chất mỗi ngày.
+安全员|nhân viên an toàn|safety officer|安全员发现桶没盖。|Nhân viên an toàn phát hiện thùng chưa đậy.
+隐患|mối nguy tiềm ẩn|hidden danger|发现隐患马上整改。|Phát hiện mối nguy phải khắc phục ngay.
+整改|khắc phục, chỉnh sửa|rectify|这些问题一周内整改。|Những vấn đề này khắc phục trong một tuần.
+事故|tai nạn, sự cố|accident|化学品事故要马上上报。|Sự cố hoá chất phải báo cáo ngay.
+未遂事件|sự cố suýt xảy ra|near miss|未遂事件也要记录。|Sự cố suýt xảy ra cũng phải ghi lại.
+警告|cảnh báo|warning|墙上贴了警告标志。|Trên tường dán biển cảnh báo.
+危险|nguy hiểm|danger|危险！不要靠近。|Nguy hiểm! Không được lại gần.
+小心|cẩn thận|be careful|小心地滑。|Cẩn thận sàn trơn.
+化学品管理|quản lý hoá chất|chemical management|品牌很重视化学品管理。|Thương hiệu rất coi trọng quản lý hoá chất.
+化学品政策|chính sách hoá chất|chemical policy|工厂制定了化学品政策。|Nhà máy đã ban hành chính sách hoá chất.
+有害化学物质零排放|chương trình ZDHC|ZDHC (Zero Discharge of Hazardous Chemicals)|品牌要求加入有害化学物质零排放计划。|Thương hiệu yêu cầu tham gia chương trình ZDHC.
+化学品网关|cổng ZDHC Gateway|ZDHC Gateway|在化学品网关上查合规等级。|Tra mức tuân thủ trên cổng ZDHC Gateway.
+合规等级|mức tuân thủ|conformance level|这个化学品是三级合规。|Hoá chất này tuân thủ cấp 3.
+化学品清单报告|báo cáo danh mục hoá chất (CIL)|chemical inventory list report|每月上传化学品清单报告。|Hằng tháng tải lên báo cáo danh mục hoá chất.
+废水测试|test nước thải|wastewater testing|一年做两次废水测试。|Mỗi năm làm hai lần test nước thải.
+欧盟化学品法规|quy định REACH (EU)|REACH regulation|出口欧洲要符合欧盟化学品法规。|Xuất khẩu sang châu Âu phải tuân thủ REACH.
+高度关注物质|chất được quan tâm đặc biệt (SVHC)|substances of very high concern (SVHC)|高度关注物质清单每半年更新。|Danh sách SVHC cập nhật mỗi nửa năm.
+附录十七|Phụ lục XVII (REACH)|Annex XVII|这个物质在附录十七里受限。|Chất này bị hạn chế trong Phụ lục XVII.
+加州65号提案|Prop 65 California|California Proposition 65|美国订单要符合加州65号提案。|Đơn hàng Mỹ phải tuân thủ Prop 65.
+持久性有机污染物|chất ô nhiễm hữu cơ khó phân huỷ (POPs)|persistent organic pollutants|持久性有机污染物被全面禁用。|Chất POPs bị cấm hoàn toàn.
+受限|bị hạn chế|restricted|这个物质受限于一千ppm。|Chất này bị giới hạn ở 1000 ppm.
+禁用|cấm dùng|banned; prohibited|禁用物质一律不能用。|Chất cấm tuyệt đối không được dùng.
+淘汰|loại bỏ dần|phase out|品牌要求明年淘汰溶剂型处理剂。|Thương hiệu yêu cầu năm sau loại bỏ chất xử lý gốc dung môi.
+替代品|chất thay thế|substitute|找一个更安全的替代品。|Tìm một chất thay thế an toàn hơn.
+替代|thay thế|substitute; replace|用水性胶替代油性胶。|Dùng keo gốc nước thay keo gốc dầu.
+减量|giảm lượng dùng|reduce usage|溶剂用量要减量百分之二十。|Lượng dung môi phải giảm 20%.
+符合性声明|tuyên bố phù hợp|declaration of conformity|供应商签符合性声明。|Nhà cung cấp ký tuyên bố phù hợp.
+承诺书|bản cam kết|letter of commitment|化学品供应商要签承诺书。|Nhà cung cấp hoá chất phải ký bản cam kết.
+供应商审核|đánh giá nhà cung cấp|supplier audit|下个月去做供应商审核。|Tháng sau đi đánh giá nhà cung cấp.
+供应商评估|thẩm định nhà cung cấp|supplier evaluation|新的化学品供应商要先评估。|Nhà cung cấp hoá chất mới phải thẩm định trước.
+合格供应商名录|danh sách nhà cung cấp đạt chuẩn|approved supplier list|只能从合格供应商名录采购。|Chỉ được mua từ danh sách nhà cung cấp đạt chuẩn.
+新化学品|hoá chất mới|new chemical|新化学品进厂前要审批。|Hoá chất mới phải được duyệt trước khi vào nhà máy.
+审批|phê duyệt|approval process|化学品审批要三天。|Phê duyệt hoá chất mất ba ngày.
+引入|đưa vào sử dụng|introduce|引入新胶水前先做测试。|Trước khi đưa keo mới vào phải test.
+试用|dùng thử|trial use|这款处理剂先试用一周。|Chất xử lý này dùng thử một tuần trước.
+技术说明书|bảng dữ liệu kỹ thuật (TDS)|technical data sheet (TDS)|请提供技术说明书。|Vui lòng cung cấp bảng dữ liệu kỹ thuật.
+检测证书|chứng nhận kiểm nghiệm|test certificate|每批化学品附检测证书。|Mỗi lô hoá chất kèm chứng nhận kiểm nghiệm.
+批次证明|chứng nhận lô (CoA)|certificate of analysis|到货要附批次证明。|Hàng về phải kèm chứng nhận lô.
+有效版本|phiên bản còn hiệu lực|current version|安全数据表要用最新有效版本。|Bảng SDS phải dùng phiên bản hiệu lực mới nhất.
+十六个部分|16 mục (của SDS)|16 sections|安全数据表一共有十六个部分。|Bảng SDS có tổng cộng 16 mục.
+理化特性|đặc tính lý hoá|physical and chemical properties|第九部分是理化特性。|Mục 9 là đặc tính lý hoá.
+毒理学信息|thông tin độc học|toxicological information|看第十一部分的毒理学信息。|Xem thông tin độc học ở mục 11.
+运输信息|thông tin vận chuyển|transport information|运输信息里有联合国编号。|Thông tin vận chuyển có số UN.
+联合国编号|số UN|UN number|丙酮的联合国编号是一零九零。|Số UN của axeton là 1090.
+危险类别|loại nguy hiểm|hazard class|这属于第三类易燃液体。|Cái này thuộc loại 3 chất lỏng dễ cháy.
+暴露限值|giới hạn phơi nhiễm|exposure limit|车间浓度不能超过暴露限值。|Nồng độ trong xưởng không được vượt giới hạn phơi nhiễm.
+职业接触限值|giới hạn tiếp xúc nghề nghiệp|occupational exposure limit|甲苯的职业接触限值是多少？|Giới hạn tiếp xúc nghề nghiệp của toluen là bao nhiêu?
+监测|quan trắc|monitoring|工作场所空气要定期监测。|Không khí nơi làm việc phải quan trắc định kỳ.
+采样|lấy mẫu (khí, nước)|sampling|在刷胶工位采样。|Lấy mẫu ở vị trí quét keo.
+气体检测仪|máy đo khí|gas detector|用气体检测仪测浓度。|Dùng máy đo khí để đo nồng độ.
+报警|báo động|alarm|浓度超标会报警。|Nồng độ vượt chuẩn sẽ báo động.
+法律|pháp luật|law|违反法律会被罚款。|Vi phạm pháp luật sẽ bị phạt tiền.
+罚款|phạt tiền|fine; penalty|排污超标被罚款了。|Xả thải vượt chuẩn bị phạt tiền.
+许可证|giấy phép|permit; license|储存危险化学品要许可证。|Lưu trữ hoá chất nguy hiểm phải có giấy phép.
+申报|khai báo|declare; report|每年向政府申报化学品用量。|Hằng năm khai báo lượng hoá chất sử dụng với nhà nước.
+政府|chính phủ, cơ quan nhà nước|government|政府要求工厂登记化学品。|Nhà nước yêu cầu nhà máy đăng ký hoá chất.
+环保局|sở tài nguyên môi trường|environmental protection bureau|环保局下周来检查。|Tuần sau sở môi trường đến kiểm tra.
+消防局|cảnh sát PCCC|fire department|消防局来验收。|Cảnh sát PCCC đến nghiệm thu.
+品牌要求|yêu cầu của thương hiệu|brand requirements|品牌要求每个化学品都要合规。|Thương hiệu yêu cầu mọi hoá chất phải tuân thủ.
+可持续|bền vững|sustainable|品牌越来越重视可持续。|Thương hiệu ngày càng coi trọng tính bền vững.
+绿色|xanh, thân thiện môi trường|green; eco-friendly|我们要用绿色化学品。|Chúng ta phải dùng hoá chất xanh.
+低气味|ít mùi|low odor|工人喜欢低气味的胶。|Công nhân thích keo ít mùi.
+无苯|không chứa benzen|benzene-free|所有胶水必须无苯。|Tất cả keo bắt buộc không chứa benzen.
+无毒|không độc|non-toxic|这个胶号称无毒。|Keo này được quảng cáo là không độc.
+环保胶|keo thân thiện môi trường|eco-friendly adhesive|改用环保胶以后味道小多了。|Đổi sang keo thân thiện môi trường thì mùi giảm nhiều.
+碳排放|phát thải carbon|carbon emissions|品牌要统计碳排放。|Thương hiệu yêu cầu thống kê phát thải carbon.
+能源|năng lượng|energy|节约能源。|Tiết kiệm năng lượng.
+用水|lượng nước sử dụng|water usage|洗水厂用水量很大。|Xưởng giặt dùng rất nhiều nước.
+希格指数|chỉ số Higg|Higg Index|工厂要填希格指数。|Nhà máy phải điền chỉ số Higg.
+自评|tự đánh giá|self-assessment|先做自评再验证。|Tự đánh giá trước rồi mới thẩm tra.
+得分|điểm số|score|今年得分比去年高。|Năm nay điểm cao hơn năm ngoái.
+差距|khoảng cách, chênh lệch|gap|跟品牌要求还有差距。|Vẫn còn khoảng cách so với yêu cầu thương hiệu.
+行动计划|kế hoạch hành động|action plan|针对差距做行动计划。|Lập kế hoạch hành động cho các khoảng cách.
+目标|mục tiêu|target; goal|今年的目标是减少溶剂用量。|Mục tiêu năm nay là giảm lượng dung môi.
+进度|tiến độ|progress|每个月汇报进度。|Báo cáo tiến độ hằng tháng.
+截图|chụp màn hình|screenshot|把网关的截图发给品牌。|Gửi ảnh chụp màn hình cổng cho thương hiệu.
+上传|tải lên|upload|报告已经上传系统。|Báo cáo đã tải lên hệ thống.
+系统|hệ thống|system|在系统里登记化学品。|Đăng ký hoá chất trên hệ thống.
+账号|tài khoản|account|网关账号是我管理的。|Tài khoản cổng do tôi quản lý.
+截止|hết hạn, chốt|close; deadline|报告月底截止。|Báo cáo chốt vào cuối tháng.
+提醒|nhắc nhở|remind|请提醒供应商更新文件。|Vui lòng nhắc nhà cung cấp cập nhật tài liệu.
+氯仿|clorofom|chloroform|氯仿是有毒溶剂。|Clorofom là dung môi độc.
+四氯化碳|cacbon tetraclorua|carbon tetrachloride|四氯化碳早就禁用了。|Cacbon tetraclorua đã bị cấm từ lâu.
+乙二醇|etylen glycol|ethylene glycol|乙二醇有甜味但是有毒。|Etylen glycol có vị ngọt nhưng độc.
+乙二醇醚|ete glycol|glycol ethers|部分乙二醇醚是限用物质。|Một số ete glycol là chất hạn chế.
+石油醚|ete dầu hoả|petroleum ether|用石油醚做萃取。|Dùng ete dầu hoả để chiết.
+松香水|dầu thông pha (white spirit)|white spirit|油漆用松香水稀释。|Sơn được pha loãng bằng dầu thông.
+汽油|xăng|gasoline|不能用汽油擦鞋。|Không được dùng xăng lau giày.
+柴油|dầu diesel|diesel|发电机用柴油。|Máy phát điện dùng dầu diesel.
+煤油|dầu hoả|kerosene|煤油可以去油污。|Dầu hoả có thể tẩy dầu mỡ.
+机油|dầu máy|machine oil|缝纫机要加机油。|Máy may phải tra dầu máy.
+润滑油|dầu bôi trơn|lubricant|润滑油沾到鞋面了。|Dầu bôi trơn dính lên mũ giày.
+油污|vết dầu|oil stain|鞋面有油污。|Mũ giày có vết dầu.
+硅油|dầu silicone|silicone oil|硅油会影响粘合。|Dầu silicone sẽ ảnh hưởng độ dán.
+石蜡|parafin|paraffin wax|皮料打蜡用石蜡。|Đánh sáp da dùng parafin.
+蜡|sáp|wax|鞋面上一层蜡。|Phủ một lớp sáp lên mũ giày.
+鞋油|xi đánh giày|shoe polish|成品擦一点鞋油。|Thành phẩm đánh chút xi.
+氯化|clo hoá|chlorination|橡胶大底要氯化处理。|Đế cao su phải xử lý clo hoá.
+氯化剂|chất clo hoá|chlorinating agent|氯化剂有刺激性气味。|Chất clo hoá có mùi kích ứng.
+卤化|halogen hoá|halogenation|TPR大底要卤化。|Đế TPR phải halogen hoá.
+聚氯乙烯|PVC|polyvinyl chloride (PVC)|聚氯乙烯里可能有邻苯。|PVC có thể chứa phthalate.
+热塑性橡胶|cao su nhiệt dẻo (TPR)|thermoplastic rubber (TPR)|热塑性橡胶大底便宜。|Đế TPR rẻ.
+乙烯醋酸乙烯酯|EVA|ethylene-vinyl acetate (EVA)|中底是乙烯醋酸乙烯酯。|Đế giữa là EVA.
+热塑性聚氨酯|TPU|thermoplastic polyurethane (TPU)|鞋眼片用热塑性聚氨酯。|Miếng ô-dê dùng TPU.
+尼龙|nilon|nylon|尼龙线很结实。|Chỉ nilon rất chắc.
+聚酯|polyester|polyester|面料是百分之百聚酯。|Vải là 100% polyester.
+棉|bông, cotton|cotton|鞋垫面是棉布。|Mặt lót giày là vải cotton.
+可再生材料|vật liệu tái tạo|renewable material|品牌要用可再生材料。|Thương hiệu yêu cầu dùng vật liệu tái tạo.
+再生料|vật liệu tái chế|recycled material|大底加了百分之二十再生料。|Đế ngoài thêm 20% vật liệu tái chế.
+生物基|gốc sinh học|bio-based|这款中底是生物基的。|Đế giữa này có gốc sinh học.
+降解|phân huỷ|degrade|这种材料可以降解。|Vật liệu này có thể phân huỷ.
+气相色谱|sắc ký khí (GC)|gas chromatography|用气相色谱测溶剂残留。|Dùng sắc ký khí đo dung môi tồn dư.
+质谱|khối phổ (MS)|mass spectrometry|气质联用更准确。|GC-MS chính xác hơn.
+液相色谱|sắc ký lỏng (HPLC)|liquid chromatography|甲醛用液相色谱测。|Formaldehyde đo bằng sắc ký lỏng.
+萃取|chiết xuất|extraction|样品先萃取再上机。|Mẫu chiết xuất trước rồi mới chạy máy.
+前处理|xử lý mẫu trước|sample preparation|前处理最花时间。|Xử lý mẫu trước tốn thời gian nhất.
+定量|định lượng|quantitative|这是定量分析。|Đây là phân tích định lượng.
+定性|định tính|qualitative|先做定性筛查。|Làm sàng lọc định tính trước.
+筛查|sàng lọc|screening|快速筛查重金属。|Sàng lọc nhanh kim loại nặng.
+荧光光谱|huỳnh quang tia X (XRF)|X-ray fluorescence (XRF)|用荧光光谱仪筛查铅。|Dùng máy XRF sàng lọc chì.
+单位换算|quy đổi đơn vị|unit conversion|ppm和百分比要单位换算。|ppm và phần trăm phải quy đổi đơn vị.
+百万分之一|một phần triệu (ppm)|parts per million (ppm)|限值是百万分之一百。|Giới hạn là 100 ppm.
+十亿分之一|một phần tỉ (ppb)|parts per billion (ppb)|废水要测到十亿分之一。|Nước thải phải đo đến mức ppb.
+毫克每千克|mg/kg|milligrams per kilogram|结果是五毫克每千克。|Kết quả là 5 mg/kg.
+低于|thấp hơn|below; lower than|结果低于限值。|Kết quả thấp hơn giới hạn.
+高于|cao hơn|above; higher than|甲苯高于要求。|Toluen cao hơn yêu cầu.
+等于|bằng|equal to|大于或等于十。|Lớn hơn hoặc bằng 10.
+约|khoảng|approximately|约五升。|Khoảng năm lít.
+左右|khoảng, chừng|about; around|二十度左右。|Khoảng 20 độ.
+以下|trở xuống|or below|五十ppm以下。|50 ppm trở xuống.
+以上|trở lên|or above|四级以上。|Cấp 4 trở lên.
+倒掉|đổ bỏ|pour away|不能随便倒掉。|Không được tuỳ tiện đổ bỏ.
+扔|vứt|throw away|空瓶不要乱扔。|Chai rỗng đừng vứt bừa.
+收集|thu gom|collect|废溶剂集中收集。|Dung môi thải được thu gom tập trung.
+分类|phân loại|classify; sort|垃圾要分类。|Rác phải được phân loại.
+搬运|vận chuyển, khuân vác|carry; handle|搬运化学桶要用推车。|Vận chuyển thùng hoá chất phải dùng xe đẩy.
+推车|xe đẩy|trolley|推车上要放防漏托盘。|Trên xe đẩy phải đặt khay chống tràn.
+叉车|xe nâng|forklift|叉车不能进化学品仓库。|Xe nâng không được vào kho hoá chất.
+堆放|xếp chồng|stack|桶不能堆放太高。|Thùng không được xếp quá cao.
+倒置|úp ngược|upside down|瓶子不要倒置。|Chai không được úp ngược.
+拧紧|vặn chặt|tighten|盖子要拧紧。|Nắp phải vặn chặt.
+打开|mở|open|打开窗户通风。|Mở cửa sổ cho thông gió.
+关闭|đóng|close|下班关闭电源。|Hết giờ tắt nguồn điện.
+头晕|chóng mặt|dizzy|闻久了会头晕。|Ngửi lâu sẽ bị chóng mặt.
+头痛|đau đầu|headache|工人说调胶后头痛。|Công nhân nói pha keo xong bị đau đầu.
+恶心|buồn nôn|nausea|溶剂味道让人恶心。|Mùi dung môi làm người ta buồn nôn.
+皮肤|da (người)|skin|溶剂会让皮肤干裂。|Dung môi làm da khô nứt.
+眼睛|mắt|eyes|保护好眼睛。|Bảo vệ mắt cho tốt.
+呼吸|hô hấp, thở|breathe|出去呼吸新鲜空气。|Ra ngoài hít thở không khí trong lành.
+呼吸道|đường hô hấp|respiratory tract|长期吸入伤害呼吸道。|Hít lâu ngày hại đường hô hấp.
+烧伤|bỏng|burn|强碱会造成烧伤。|Kiềm mạnh sẽ gây bỏng.
+红肿|sưng đỏ|redness and swelling|手接触胶水后红肿了。|Tay tiếp xúc keo xong bị sưng đỏ.
+晕倒|ngất xỉu|faint|有人在调胶间晕倒了。|Có người ngất trong phòng pha keo.
+送医院|đưa đi bệnh viện|send to hospital|马上送医院。|Đưa đi bệnh viện ngay.
+报警电话|số điện thoại khẩn cấp|emergency number|报警电话贴在门口。|Số điện thoại khẩn cấp dán ở cửa.
+疏散|sơ tán|evacuate|发生泄漏要疏散人员。|Xảy ra rò rỉ phải sơ tán người.
+紧急出口|lối thoát hiểm|emergency exit|紧急出口不能锁。|Lối thoát hiểm không được khoá.
+集合点|điểm tập trung|assembly point|疏散后到集合点集合。|Sơ tán xong tập trung ở điểm tập trung.
+安全培训|đào tạo an toàn|safety training|新员工要上化学品安全培训。|Nhân viên mới phải học đào tạo an toàn hoá chất.
+知道怎么用|biết cách dùng|know how to use|你知道灭火器怎么用吗？|Anh biết dùng bình chữa cháy không?
+看懂|đọc hiểu|understand (by reading)|工人看不懂中文标签。|Công nhân không đọc hiểu nhãn tiếng Trung.
+翻译|dịch|translate|把安全数据表翻译成越南文。|Dịch bảng SDS sang tiếng Việt.
+张贴|niêm yết, dán|post (a notice)|在调胶间张贴安全数据表。|Niêm yết bảng SDS ở phòng pha keo.
+公告栏|bảng thông báo|bulletin board|培训通知贴在公告栏。|Thông báo đào tạo dán trên bảng tin.
+签到表|bảng điểm danh|sign-in sheet|培训要有签到表。|Đào tạo phải có bảng điểm danh.
+照片记录|lưu ảnh làm bằng chứng|photo record|整改前后要有照片记录。|Trước và sau khắc phục phải có ảnh làm bằng chứng.
+证据|bằng chứng|evidence|审核员要看证据。|Chuyên gia đánh giá muốn xem bằng chứng.
+文件|tài liệu, văn bản|document|这份文件要签字。|Tài liệu này phải ký.
+程序文件|thủ tục (quy trình văn bản)|procedure|化学品管理程序文件。|Thủ tục quản lý hoá chất.
+责任人|người chịu trách nhiệm|person in charge|每个区域都有责任人。|Mỗi khu vực đều có người chịu trách nhiệm.
+部门|bộ phận|department|化学品由哪个部门管？|Hoá chất do bộ phận nào quản lý?
+厂长|giám đốc nhà máy|factory manager|厂长同意换胶水了。|Giám đốc nhà máy đã đồng ý đổi keo.
+老板|ông chủ, sếp|boss|老板觉得水性胶太贵。|Sếp thấy keo gốc nước quá đắt.
+价格|giá|price|水性胶价格高一点。|Keo gốc nước giá cao hơn một chút.
+省钱|tiết kiệm tiền|save money|减少浪费可以省钱。|Giảm lãng phí có thể tiết kiệm tiền.
+浪费|lãng phí|waste|胶水浪费太多。|Keo bị lãng phí quá nhiều.
+效果|hiệu quả|effect|新胶水的效果不错。|Keo mới hiệu quả khá tốt.
+粘不住|dán không dính|won't stick|这个胶粘不住橡胶。|Keo này dán không dính cao su.
+粘得牢|dán chắc|stick firmly|换了处理剂以后粘得很牢。|Đổi chất xử lý xong dán rất chắc.
+密闭容器|bình chứa kín|closed container|溶剂要装在密闭容器里。|Dung môi phải đựng trong bình kín.
+安全距离|khoảng cách an toàn|safe distance|易燃品和电源保持安全距离。|Giữ khoảng cách an toàn giữa chất dễ cháy và nguồn điện.
+警戒线|vạch cảnh báo|warning line|化学品区画黄色警戒线。|Khu hoá chất kẻ vạch cảnh báo màu vàng.
+区域|khu vực|area; zone|这个区域禁止进入。|Khu vực này cấm vào.
+闲人免进|người không phận sự miễn vào|authorized personnel only|仓库门口写着闲人免进。|Cửa kho ghi "Người không phận sự miễn vào".
+温度计|nhiệt kế|thermometer|仓库挂一个温度计。|Treo một nhiệt kế trong kho.
+湿度计|ẩm kế|hygrometer|湿度计要每天记录。|Ẩm kế phải ghi hằng ngày.
+空调|điều hoà|air conditioner|化学品仓库要开空调。|Kho hoá chất phải bật điều hoà.
+风扇|quạt|fan|风扇要防爆型的。|Quạt phải loại chống cháy nổ.
+插座|ổ cắm|power socket|化学品旁边不能有插座。|Cạnh hoá chất không được có ổ cắm.
+电线|dây điện|electric wire|电线老化很危险。|Dây điện cũ rất nguy hiểm.
+照明|chiếu sáng|lighting|仓库照明要够亮。|Đèn kho phải đủ sáng.
+地面|mặt sàn|floor|地面要防渗漏。|Mặt sàn phải chống thấm rò.
+围堰|bờ chắn tràn|bund; dike|储罐区要做围堰。|Khu bồn chứa phải làm bờ chắn tràn.
+储罐|bồn chứa|storage tank|储罐每年检测一次。|Bồn chứa kiểm định mỗi năm một lần.
+管道|đường ống|pipeline|管道接头漏了。|Mối nối đường ống bị rò.
+阀门|van|valve|用完关好阀门。|Dùng xong khoá van lại.
+泵|bơm|pump|用泵把溶剂抽出来。|Dùng bơm hút dung môi ra.
+漏斗|phễu|funnel|用漏斗倒溶剂。|Dùng phễu để rót dung môi.
+量杯|cốc đong|measuring cup|用量杯量固化剂。|Dùng cốc đong để đong chất đóng rắn.
+天平|cân tiểu ly|balance|配色用天平称颜料。|Pha màu dùng cân tiểu ly cân bột màu.
+搅拌机|máy khuấy|mixer|大桶胶用搅拌机搅拌。|Thùng keo lớn khuấy bằng máy khuấy.
+过滤|lọc|filter|胶水使用前要过滤。|Keo phải lọc trước khi dùng.
+滤网|lưới lọc|filter mesh|滤网堵了要换。|Lưới lọc bị tắc phải thay.
+样瓶|chai đựng mẫu|sample bottle|取一样瓶送检。|Lấy một chai mẫu đi kiểm.
+留样瓶|chai lưu mẫu|retention sample bottle|每批胶水留一样瓶。|Mỗi lô keo lưu một chai mẫu.
+化学|hoá học|chemistry|他是学化学的。|Anh ấy học ngành hoá.
+化工|công nghiệp hoá chất|chemical industry|这家化工厂在广东。|Nhà máy hoá chất này ở Quảng Đông.
+原料|nguyên liệu thô|raw material|原料涨价了。|Nguyên liệu thô tăng giá.
+供货|cung cấp hàng|supply|供应商供货不稳定。|Nhà cung cấp giao hàng không ổn định.
+到货|hàng về|arrival of goods|胶水明天到货。|Ngày mai keo về.
+缺货|hết hàng|out of stock|处理剂缺货了。|Chất xử lý hết hàng rồi.
+订购|đặt mua|order; purchase|再订购十桶。|Đặt mua thêm mười thùng.
+样品瓶|lọ mẫu (hoá chất)|sample vial|供应商寄来三个样品瓶。|Nhà cung cấp gửi ba lọ mẫu.
+化学反应|phản ứng hoá học|chemical reaction|两种化学品混合会发生化学反应。|Trộn hai loại hoá chất sẽ xảy ra phản ứng hoá học.
+放热|toả nhiệt|exothermic|稀释硫酸会放热。|Pha loãng axit sunfuric sẽ toả nhiệt.
+有害|có hại|harmful|这种气体对人体有害。|Khí này có hại cho cơ thể.
+安全使用|sử dụng an toàn|safe use|培训工人安全使用化学品。|Đào tạo công nhân sử dụng hoá chất an toàn.
+化学品安全|an toàn hoá chất|chemical safety|化学品安全人人有责。|An toàn hoá chất là trách nhiệm của mọi người.
+无害化|xử lý không độc hại|harmless treatment|废液要无害化处理。|Chất lỏng thải phải được xử lý không độc hại.

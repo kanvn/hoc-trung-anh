@@ -15,7 +15,18 @@ ORDER = ['qa', 'solvent', 'shoes', 'textile', 'production', 'sales', 'office', '
 HAN = re.compile(r'[㐀-鿿]')
 
 
+FIX = {}
+_fix = os.path.join(ROOT, 'tools', 'pinyin_fix.txt')
+if os.path.exists(_fix):
+    for _l in open(_fix, encoding='utf-8'):
+        if '|' in _l and not _l.startswith('#'):
+            _a, _b = _l.strip().split('|', 1)
+            FIX[_a] = _b
+
+
 def py(term):
+    if term in FIX:
+        return FIX[term]
     syl = [x[0] for x in pinyin(term, style=Style.TONE, heteronym=False, errors=lambda s: [s])]
     han = [s for s, ch in zip(syl, term) if HAN.match(ch)]
     if len(term) <= 4 and len(han) == len(term):
@@ -42,6 +53,9 @@ def main():
                 problems.append(f'{tid}:{n} trùng "{term}" (đã có ở {seen[term]})')
                 continue
             seen[term] = tid
+            if len(rows) >= 500:
+                problems.append(f'{tid}:{n} quá 500 từ, bỏ "{term}"')
+                continue
             rows.append([term, py(term), p[1], p[2], p[3], p[4]])
         with open(os.path.join(OUT, tid + '.tsv'), 'w', encoding='utf-8') as f:
             for r in rows:
